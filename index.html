@@ -857,7 +857,7 @@ function dayInfoHTML(v, d) {
       " · diubah " + esc(fmtDate(v.updated)) + "</p>" + (v.note ? '<p class="vnote">' + esc(v.note) + "</p>" : "") + "</div>" +
       '<div class="actions">' + (mine ? '<button class="btn" data-act="edit-version">Ubah nama</button>' : "") +
         '<button class="btn" data-act="clear-all">Kosongkan jadwal</button>' +
-        (mine && v.id !== "v-dasar" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div></div>";
+        (v.id !== "v-dasar" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div></div>";
 
     var tabs = [["board", "Itinerary"], ["compare", "Bandingkan"], ["help", "Cara pakai"]];
     if (!tabs.some(function (t) { return t[0] === ui.tab; })) ui.tab = "board";
@@ -937,11 +937,20 @@ function dayInfoHTML(v, d) {
   }
 
   // ---------- aksi ----------
+  function normName(t) { return String(t || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+  function nameTaken(name, exceptId) {
+    var k = normName(name);
+    return list().some(function (x) { return x.id !== exceptId && normName(x.name) === k; });
+  }
+  function freeName(base) {
+    if (!nameTaken(base)) return base;
+    for (var i = 2; ; i++) if (!nameTaken(base + " " + i)) return base + " " + i;
+  }
   function startOwnCopy(fromV, cb) {
     ensureName(function () {
     var n = clone(fromV);
     n.id = uid("v-"); n.author = me; n.created = n.updated = now();
-    n.name = "Versi " + me + (list().filter(function (x) { return x.author === me; }).length ? " " + (list().filter(function (x) { return x.author === me; }).length + 1) : "");
+    n.name = freeName("Versi " + me);
     n.note = "Disalin dari “" + fromV.name + "” (" + fromV.author + ").";
     store.versions[n.id] = n; ui.vid = n.id; save();
     cb(n);
@@ -1181,11 +1190,15 @@ function dayInfoHTML(v, d) {
       });
     }
     else if (act === "edit-version") {
-      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea"),
-        function () { var f = formVals(); v.name = f.name || v.name; v.note = f.note; touch(v); });
+      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea") + '<p id="dlgerr" class="warnt"></p>',
+        function () {
+          var f = formVals(), nm = (f.name || "").trim() || v.name;
+          if (nameTaken(nm, v.id)) { $("#dlgerr").textContent = "Nama versi itu sudah dipakai. Pakai nama lain."; return false; }
+          v.name = nm; v.note = f.note; touch(v);
+        });
     }
     else if (act === "del-version") {
-      askConfirm("Hapus versi?", "Hapus versi “" + v.name + "”?", "Hapus", function () {
+      askConfirm("Hapus versi?", "Hapus versi “" + v.name + "”" + (v.author === me ? "" : " milik " + v.author) + "? Versi ini akan hilang untuk semua orang dan tidak bisa dibatalkan.", "Ya, hapus", function () {
         store.deleted.push(v.id); delete store.versions[v.id]; delete store.votes[v.id];
         ui.vid = "v-dasar"; save();
       });
