@@ -814,8 +814,9 @@ function dayInfoHTML(v, d) {
     $("#vinfo").innerHTML =
       '<div class="vhead"><div><h2>' + esc(v.name) + '</h2><p class="sub">oleh ' + esc(v.author) +
       " · diubah " + esc(fmtDate(v.updated)) + "</p>" + (v.note ? '<p class="vnote">' + esc(v.note) + "</p>" : "") + "</div>" +
-      (mine ? '<div class="actions"><button class="btn" data-act="edit-version">Ubah nama</button>' +
-        (v.id !== "v-dasar" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div>" : "") + "</div>";
+      '<div class="actions">' + (mine ? '<button class="btn" data-act="edit-version">Ubah nama</button>' : "") +
+        '<button class="btn" data-act="clear-all">Kosongkan jadwal</button>' +
+        (mine && v.id !== "v-dasar" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div></div>";
 
     var tabs = [["board", "Itinerary"], ["compare", "Bandingkan"], ["help", "Cara pakai"]];
     if (!tabs.some(function (t) { return t[0] === ui.tab; })) ui.tab = "board";
@@ -1064,6 +1065,16 @@ function dayInfoHTML(v, d) {
       mutateDialog(function (vv) {
         var s = { id: uid("s"), time: "", dur: 60, title: "", tag: "gratis", price: 0 };
         stopDialog(s, function () { s.time = ""; vv.ideas.push(s); touch(vv); });
+      });
+    }
+    else if (act === "clear-all") {
+      mutateDialog(function (vv) {
+        var n = vv.days.reduce(function (a, d) { return a + d.stops.length; }, 0);
+        if (!n) return openDialog("Jadwal sudah kosong", "<p>Tidak ada tempat di Rabu sampai Jumat. Semua tempat ada di daftar Ide.</p>", null);
+        askConfirm("Kosongkan jadwal?", n + " tempat di semua hari dipindah ke daftar Ide dan jamnya dikosongkan. Tidak ada yang dihapus, jadi kamu bisa menyusunnya lagi dari awal.", "Kosongkan", function () {
+          vv.days.forEach(function (d) { d.stops.forEach(function (x) { x.time = ""; vv.ideas.push(x); }); d.stops = []; });
+          touch(vv);
+        });
       });
     }
     else if (act === "m-tab") { ui.mday = b.getAttribute("data-day"); render(); }
