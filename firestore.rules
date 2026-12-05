@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /trips/{trip}/versions/{vid} {
+      allow read: if request.auth != null && trip == 'wina2026';
+      allow create, update: if request.auth != null && trip == 'wina2026'
+        && request.resource.data.keys().hasOnly(['json','updated','author','name','deleted'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 300000
+        && request.resource.data.updated is string
+        && request.resource.data.deleted is bool;
+      allow delete: if false;
+    }
+  }
+}

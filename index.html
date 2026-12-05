@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wina 23–25 Desember 2026 · Itinerary grup</title>
+<style>
+:root {
+  --paper:#FFF6EC; --surface:#FFFFFF; --ink:#18212C; --muted:#5A6676; --line:#EADFD2;
+  --yellow:#E9B72B; --yellow-ink:#3A2C00; --wine:#7A1F2B; --wine-bg:#F6E4E6;
+  --green:#1F6B4A; --green-bg:#DDF0E6; --amber:#8A5A00; --amber-bg:#FBEBC8; --link:#124E8F;
+  --blue-bg:#E3EEFB;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#10151C; --surface:#1A222D; --ink:#EDF0F4; --muted:#A3AEBD; --line:#2C3746;
+    --yellow:#F0C546; --yellow-ink:#2A2000; --wine:#F0A3AD; --wine-bg:#3A1A20;
+    --green:#8FD6B2; --green-bg:#17372A; --amber:#F2C976; --amber-bg:#3A2D10; --link:#8DBCF2; --blue-bg:#17283C;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.5; }
+h1,h2,h3 { font-family:"Fraunces","Iowan Old Style",Georgia,serif; margin:0; line-height:1.15; }
+a { color:var(--link); }
+:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+.wrap { max-width:760px; margin:0 auto; padding:0 14px 64px; }
+.hero { background:var(--yellow); color:var(--yellow-ink); padding:24px 16px 18px; }
+.hero .in { max-width:760px; margin:0 auto; }
+.hero h1 { font-size:clamp(30px,8.5vw,48px); font-weight:700; letter-spacing:-0.01em; }
+.hero p { margin:6px 0 0; font-size:16px; max-width:52ch; }
+.alerts { margin:14px 0; padding:12px 14px; border-left:5px solid var(--wine); background:var(--wine-bg); border-radius:4px; }
+.alerts h2 { font-size:17px; margin-bottom:4px; color:var(--wine); }
+.alerts ul { margin:0; padding-left:18px; } .alerts li { margin:3px 0; }
+.stay { margin:12px 0; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.stay summary { cursor:pointer; } .stay ul { padding-left:18px; margin:8px 0; } .stay li { margin:4px 0; }
+#bar { margin:12px 0 6px; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.vsel { display:flex; gap:8px; align-items:center; font-weight:600; }
+.vsel select { flex:1; min-width:0; padding:9px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; }
+.barbtns { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.barbtns .btn { flex:1 1 auto; }
+.who { margin:8px 0 0; font-size:14px; color:var(--muted); }
+.warnt { color:var(--wine); }
+.link { background:none; border:0; color:var(--link); text-decoration:underline; font:inherit; padding:0; cursor:pointer; }
+#vinfo { margin:14px 0 4px; }
+.vhead { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.vhead h2 { font-size:24px; }
+.vnote { margin:6px 0 0; }
+.editing { margin:8px 0 0; padding:6px 10px; background:var(--blue-bg); border-radius:6px; font-size:14px; font-weight:600; }
+nav[role=tablist] { position:sticky; top:0; z-index:5; padding:10px 0 8px; background:var(--paper); }
+.trow { display:flex; gap:6px; }
+#tabs2 { position:static; padding:12px 0 0; }
+.trow.sec button { padding:7px 8px; font-size:13px; }
+nav button { flex:1 1 0; min-width:0; padding:9px 8px; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink); border-radius:8px; font:600 14px/1.2 inherit; font-family:inherit; cursor:pointer; }
+nav button[aria-selected=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.dayhead { margin:10px 0 16px; }
+.dayhead h2 { font-size:28px; }
+.sub { margin:2px 0 0; color:var(--muted); font-size:15px; }
+.tip { margin:8px 0; color:var(--muted); font-size:15px; }
+.daycost { margin:8px 0 0; font-size:14px; font-weight:600; }
+.leg { margin:-4px 0 10px 60px; padding:6px 10px; border-left:3px dashed var(--line); font-size:13.5px; color:var(--muted); }
+.stop { display:grid; grid-template-columns:50px 1fr; gap:10px; margin-bottom:14px; }
+.stop.idea { grid-template-columns:1fr; }
+.time { font-weight:700; font-size:15px; padding-top:10px; font-variant-numeric:tabular-nums; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.photo[hidden] { display:none; }
+.photo { margin:0; aspect-ratio:16/9; background:var(--line); position:relative; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo figcaption { position:absolute; right:6px; bottom:6px; font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; }
+.body { padding:13px; }
+.head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.head h3 { font-size:19px; }
+.tag { flex:none; font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:99px; background:var(--line); color:var(--ink); }
+.tag.gratis { background:var(--green-bg); color:var(--green); }
+.tag.berbayar { background:var(--amber-bg); color:var(--amber); }
+.body p { margin:7px 0 0; }
+.by { font-size:13px; color:var(--muted); margin-top:2px !important; }
+.hours { color:var(--muted); font-size:14px; }
+.recheck { color:var(--amber); font-size:13px; font-weight:600; }
+.src { color:var(--muted); font-size:12.5px; font-style:italic; }
+.note { background:var(--blue-bg); padding:6px 10px; border-radius:6px; font-size:14px; }
+.warn { background:var(--wine-bg); color:var(--wine); padding:6px 10px; border-radius:6px; font-size:14px; font-weight:600; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.btn { display:inline-block; padding:9px 13px; border-radius:8px; border:1px solid var(--line); text-decoration:none; font:600 14px/1.2 inherit; font-family:inherit;
+  color:var(--ink); background:var(--surface); cursor:pointer; }
+.btn.primary, .btn.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.btn.danger { color:var(--wine); }
+.btn.add { width:100%; padding:12px; border-style:dashed; margin-top:4px; }
+.addrow { display:grid; gap:8px; }
+.btn.wide { width:100%; padding:12px; margin-top:8px; }
+select.btn { max-width:150px; }
+.vote { white-space:nowrap; }
+.empty { color:var(--muted); font-style:italic; }
+.cost { margin-top:26px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.cost h2 { font-size:19px; margin-bottom:8px; }
+.cost table { width:100%; border-collapse:collapse; font-size:15px; }
+.cost td { padding:6px 0; border-bottom:1px solid var(--line); }
+.cost td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.cost tr:last-child td { border-bottom:0; font-weight:700; }
+.checks { display:grid; gap:6px; margin-bottom:12px; }
+.checks label { padding:8px 10px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.cmpwrap { overflow-x:auto; margin-bottom:10px; }
+table.cmp { border-collapse:collapse; min-width:100%; font-size:14px; background:var(--surface); }
+table.cmp th, table.cmp td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; min-width:150px; }
+table.cmp td:first-child { min-width:100px; }
+table.cmp ol { margin:0; padding-left:18px; } table.cmp li { margin:3px 0; }
+li.uniq { color:var(--amber); font-weight:600; }
+.cmpday { font-size:18px; margin:16px 0 6px; }
+.help ol { padding-left:20px; } .help li { margin:8px 0; }
+
+body.wide .wrap { max-width:1500px; }
+.calhint { font-size:14px; color:var(--muted); margin:10px 0; }
+.planner { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:14px; align-items:start; }
+@media (max-width:900px) { .planner { grid-template-columns:1fr; } }
+.cal { background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.calhead, .calbody { display:grid; grid-template-columns:48px repeat(3, minmax(0,1fr)); }
+.calhead { border-bottom:1px solid var(--line); position:sticky; top:0; z-index:6; background:var(--surface); border-radius:10px 10px 0 0; }
+.dh { padding:8px; border-left:1px solid var(--line); min-width:0; }
+.dhl b { font-size:16px; } .dhs { font-size:12.5px; color:var(--muted); }
+.untimed { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+.hours { position:relative; }
+.hr { position:absolute; right:6px; font-size:11px; color:var(--muted); margin-top:-7px; }
+.hr:first-child { margin-top:2px; }
+.daycol { position:relative; border-left:1px solid var(--line); background-image:linear-gradient(to bottom, var(--line) 1px, transparent 1px); cursor:copy; }
+.ev, .idea { border-left:4px solid var(--muted); background:var(--line); color:var(--ink); user-select:none; -webkit-user-select:none; touch-action:none; cursor:grab; }
+@media (pointer:coarse) { .ev, .idea { touch-action:auto; } }
+.ev { position:absolute; border-radius:6px; padding:2px 6px; font-size:12.5px; line-height:1.25; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.12); z-index:1; }
+.ev:hover { z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.ev.chip { position:static; padding:3px 6px; font-size:12px; border-radius:5px; }
+.t-gratis { background:var(--green-bg); border-left-color:var(--green); }
+.t-berbayar { background:var(--amber-bg); border-left-color:var(--amber); }
+.ev.small { padding:0 6px; font-size:11.5px; line-height:17px; }
+.ev.small .evt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.evtime { font-weight:700; font-variant-numeric:tabular-nums; }
+.evp { font-size:11.5px; opacity:.85; }
+.rs { position:absolute; left:0; right:0; bottom:0; height:8px; cursor:ns-resize; }
+.ev.dragging, .idea.dragging { opacity:.35; }
+.preview { position:absolute; left:2px; right:2px; border:2px dashed var(--link); border-radius:6px; background:rgba(18,78,143,.10); font-size:12px; font-weight:700; padding:2px 6px; pointer-events:none; z-index:5; }
+.ghost { position:fixed; z-index:60; pointer-events:none; background:var(--ink); color:var(--paper); padding:5px 9px; border-radius:6px; font-size:13px; max-width:240px; }
+.ideas { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px; position:sticky; top:8px; max-height:calc(100vh - 16px); overflow:auto; }
+.ideas.over { outline:3px dashed var(--link); }
+.ideahead { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ideahead h3 { font-size:19px; }
+.idea { padding:7px 9px; border-radius:6px; margin-top:6px; font-size:13.5px; }
+.hint { font-size:12.5px; color:var(--muted); margin:6px 0; }
+.leg.inline { margin:10px 0 0; }
+
+/* --- kategori ala desain referensi --- */
+:root { --navy:#14214F; --blue:#2340D8; --green2:#2E7D4F; --orange:#E4572E; --peach:#FDE1CC; --peach-ink:#8A3A12; --dayblue:#2340D8; --dayorange:#E4572E; }
+@media (prefers-color-scheme: dark) { :root { --peach:#F6C9A8; --dayblue:#8FA6FF; --dayorange:#FF8A5C; } }
+.c-perjalanan { background:var(--navy); color:#fff; }
+.c-atraksi { background:var(--blue); color:#fff; }
+.c-pasar { background:var(--green2); color:#fff; }
+.c-acara { background:var(--orange); color:#fff; }
+.c-makan { background:var(--peach); color:var(--peach-ink); }
+.c-bebas { background:var(--surface); color:var(--ink); border:2px dashed var(--navy) !important; }
+@media (prefers-color-scheme: dark) { .c-bebas { border-color:var(--muted) !important; } .c-perjalanan { background:#2B3B78; } }
+.legend { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+.lg { display:inline-block; padding:4px 12px; border-radius:99px; font-size:13px; font-weight:700; }
+.ev, .idea { border:0 !important; box-shadow:none; }
+.ev { border-radius:10px; padding:6px 9px; }
+.ev.small { border-radius:7px; padding:0 8px; }
+.ev .evtime { font-size:12px; font-weight:700; opacity:.9; display:block; }
+.ev.small .evtime { display:inline; }
+.ev .evt { font-weight:800; font-size:13.5px; line-height:16.5px; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+.ev.small .evt { font-size:12px; font-weight:700; display:block; line-height:17px; }
+.ev .evp { font-size:12px; font-weight:500; opacity:.9; margin-top:2px; }
+.ev:hover { filter:brightness(1.06); box-shadow:0 3px 10px rgba(0,0,0,.18); }
+.idea { border-radius:10px; padding:8px 10px; }
+.idea .by { color:inherit; opacity:.85; font-weight:500; }
+.ev.c-bebas, .idea.c-bebas, .lg.c-bebas { border:2px dashed var(--navy) !important; }
+@media (prefers-color-scheme: dark) { .ev.c-bebas, .idea.c-bebas, .lg.c-bebas { border-color:var(--muted) !important; } }
+.dname { font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-style:italic; font-weight:800; font-size:26px; color:var(--dayblue); }
+.ddate { color:var(--dayorange); font-weight:800; font-size:14px; letter-spacing:.02em; }
+.dh .dhs { margin-top:2px; }
+.dh, .daycol { border-left:0 !important; }
+.calhead, .cal { background:transparent; border:0; }
+.calhead { background:var(--paper); }
+.cal { border-radius:0; }
+.hr { font-weight:700; font-size:12px; }
+.daycol { background-image:linear-gradient(to bottom, rgba(0,0,0,.06) 1px, transparent 1px); }
+@media (prefers-color-scheme: dark) { .daycol { background-image:linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px); } }
+.ideas { background:var(--surface); }
+.only-cloud { display:none; } body.cloud .only-cloud { display:revert; } body.cloud .only-local { display:none; }
+.foot { margin-top:18px; color:var(--muted); font-size:13px; }
+.static-note { margin:12px 0; padding:10px 12px; background:var(--blue-bg); border-radius:8px; font-size:14px; }
+dialog { width:min(560px,94vw); max-height:90vh; border:1px solid var(--line); border-radius:12px; padding:0; background:var(--surface); color:var(--ink); }
+dialog::backdrop { background:rgba(0,0,0,.45); }
+dialog form { padding:16px; }
+dialog h2 { font-size:21px; margin-bottom:10px; }
+dialog label { display:block; margin:10px 0; font-size:14px; font-weight:600; }
+dialog input, dialog textarea, dialog select { display:block; width:100%; margin-top:4px; padding:9px; border:1px solid var(--line); border-radius:8px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
+.dlgbtns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; position:sticky; bottom:0; background:var(--surface); padding-top:8px; }
+.ok { font-weight:600; color:var(--green); }
+.ok textarea { width:100%; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <h1>Wina, 23–25 Desember</h1>
+  <p>Trip Natal di Wina. Bikin versi kamu<span class="only-local">, lalu kirim filenya ke Kevin</span><span class="only-cloud">. Semua perubahan tersimpan online otomatis</span>.</p>
+</div></div>
+<main class="wrap">
+  <aside class="alerts">
+    <h2>Cek sebelum berangkat</h2>
+    <ul>
+      <li>23 Des: check-in mulai 15:00. Titip koper dulu dan kabari host jam kedatangan.</li>
+      <li>24 Des: toko tutup sekitar 13:00, banyak museum tutup 14:00–16:00. Booking makan malam.</li>
+      <li>25 Des: libur nasional, toko tutup. Check-out paling lambat 10:00. Menurut hasil pencarian, Schönbrunn, Hofburg dan Kaisergruft tetap buka, tapi cek lagi sebelum berangkat.</li>
+      <li><b>Semua harga dan jam buka di sini hasil pencarian Google dan situs lain (dicek 1–3 Des 2026). Bisa berubah.</b> Jam buka 24–25 Des terutama wajib dicek lagi di situs resmi sebelum datang.</li>
+      <li>Batal penginapan gratis sampai 17 Des 23:59.</li>
+      <li>Dingin, sekitar -3 sampai 4°C, mungkin salju. Ini rata-rata, bukan ramalan cuaca.</li>
+    </ul>
+  </aside>
+
+  <div id="static"><div class="static-note">Mode lihat saja. Untuk mengedit dan membandingkan versi, buka file ini di browser (Chrome/Safari) atau laptop.</div><details class="stay"><summary><b>Penginapan:</b> Cozy &amp; New with Balcony View</summary><ul><li>Martinstraße 19, 1180 Wien (Währing). Stasiun terdekat: U6 Alser Straße / Michelbeuern-AKH.</li><li>Check-in: Rab 23 Des, mulai 15:00. Check-out: Jum 25 Des, paling lambat 10:00.</li><li>5 orang, total 305,40 EUR (sekitar 61,08 EUR per orang).</li><li>Batal gratis sampai 17 Des 23:59. Setelah itu biaya 275,40 EUR. Tanggal tidak bisa diubah.</li><li>Wajib kabari host jam kedatangan (nomornya ada di konfirmasi Booking). Tidak ada parkir. WiFi gratis.</li></ul><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Martinstra%C3%9Fe%2019%2C%201180%20Wien" target="_blank" rel="noopener">Google Maps</a></details><section class="panel"><header class="dayhead"><h2>Rabu 23 Des</h2><p class="sub">Tiba, belanja &amp; pasar Natal</p><p class="tip">Tiba jam 09:00. Check-in baru mulai 15:00, jadi titip koper di loker stasiun atau tanya host apakah bisa titip lebih awal. Kabari host jam kedatangan (wajib menurut Booking). Hari ini hari belanja terakhir: 24 Des toko tutup sekitar 13:00, 25 Des tutup. Rute sore mengikuti saran Tamariska: semua satu jalur, jaraknya kira-kira satu halte tram.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Stephansplatz%2C%201010%20Wien&amp;destination=Martinstra%C3%9Fe%2019%2C%201180%20Wien&amp;waypoints=Graben%2C%201010%20Wien%7CK%C3%A4rntner%20Stra%C3%9Fe%2C%201010%20Wien%7CAnkeruhr%2C%20Hoher%20Markt%2010-11%2C%201010%20Wien%7CStephansdom%2C%20Stephansplatz%203%2C%201010%20Wien%7CPeterskirche%2C%20Petersplatz%2C%201010%20Wien%7CGraben%2C%201010%20Wien%7CMaria-Theresien-Platz%2C%201010%20Wien%7CJustizpalast%2C%20Schmerlingplatz%2011%2C%201010%20Wien" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a></div><p class="daycost">Tiket hari ini: 0 EUR / orang + 1 tempat belum ada harga</p></header><div class="stops"><article class="stop" data-id="s099"><div class="time">09:00</div><div class="card"><div class="body"><div class="head"><h3>Tiba di Wina &amp; titip koper</h3><span class="tag cek">Cek dulu</span></div><p>Check-in baru 15:00. Pilihan: titip koper di loker stasiun kedatangan, atau tanya host apakah koper boleh ditaruh lebih awal di apartemen (Martinstraße 19, sekitar 30 menit dari pusat). Lalu naik U-Bahn ke Stephansplatz.</p><p class="warn">Tanyakan ke host sekarang soal titip koper, sekalian kabari jam kedatangan.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Stephansplatz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 3 mnt dari Stephansplatz · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Stephansplatz%2C%201010%20Wien&amp;destination=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s100"><div class="time">09:45</div><div class="card"><div class="body"><div class="head"><h3>Sarapan / kopi</h3><span class="tag berbayar">Berbayar</span></div><p>Sarapan dulu di sekitar Stephansplatz atau Graben sebelum toko buka. Bisa juga coba kafe klasik seperti Café Central atau Demel (ada di tab Ide).</p><p class="hours">Jam buka kafe belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Graben%2C%201010%20Wien&amp;destination=K%C3%A4rntner%20Stra%C3%9Fe%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s104"><div class="time">10:30</div><div class="card"><figure class="photo" hidden data-wiki="Kärntner Straße" data-alt="Belanja di Graben &amp; Kärntner Straße"></figure><div class="body"><div class="head"><h3>Belanja di Graben &amp; Kärntner Straße</h3><span class="tag gratis">Gratis</span></div><p>Jalan utama belanja dan kafe. Belanja pagi ini sampai jam Ankeruhr, lanjut lagi setelah makan siang kalau perlu. Belanja hari ini, karena 24 Des tutup cepat dan 25 Des tutup.</p><p class="hours">Jam tutup toko 23 Des belum dicek. Cek per toko.</p><p class="src">Belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=K%C3%A4rntner%20Stra%C3%9Fe%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 7 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=K%C3%A4rntner%20Stra%C3%9Fe%2C%201010%20Wien&amp;destination=Ankeruhr%2C%20Hoher%20Markt%2010-11%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s101"><div class="time">11:45</div><div class="card"><figure class="photo" hidden data-wiki="Anker Clock" data-alt="Ankeruhr (Hoher Markt)"></figure><div class="body"><div class="head"><h3>Ankeruhr (Hoher Markt)</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Jam Art Nouveau di atas jembatan gedung. Datang sedikit sebelum jam 12 siang, saat semua figurnya berparade.</p><p class="hours">Parade figur setiap hari 12:00.</p><p class="src">Belum dicek ulang untuk Desember.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Ankeruhr%2C%20Hoher%20Markt%2010-11%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 6 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Ankeruhr%2C%20Hoher%20Markt%2010-11%2C%201010%20Wien&amp;destination=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s102"><div class="time">12:15</div><div class="card"><figure class="photo" hidden data-wiki="St. Stephen&#39;s Cathedral, Vienna" data-alt="Stephansplatz: pasar Natal + Stephansdom"></figure><div class="body"><div class="head"><h3>Stephansplatz: pasar Natal + Stephansdom</h3><span class="tag gratis">Gratis</span></div><p>Mulai dari pasar Natal. Jam kunjungan turis di dalam katedral berhenti 11:30–13:00, jadi masuk setelah 13:00. Masuk area utama gratis. Akustiknya bagus (kata Tamariska).</p><p class="hours">Pasar 11:00–21:00. Katedral (turis) 09:00–11:30 dan 13:00–16:30. Menara/katakombe sekitar 8 EUR.</p><p class="src">Dicek: situs pihak ketiga, bukan situs resmi.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 4 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien&amp;destination=Peterskirche%2C%20Petersplatz%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s103"><div class="time">13:30</div><div class="card"><figure class="photo" hidden data-wiki="St. Peter&#39;s Church, Vienna" data-alt="Peterskirche"></figure><div class="body"><div class="head"><h3>Peterskirche</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gereja barok kecil di dekat Graben, 3 menit jalan dari Stephansdom.</p><p class="hours">Jam buka belum dicek.</p><p class="src">Rekomendasi Tamariska.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Peterskirche%2C%20Petersplatz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Peterskirche%2C%20Petersplatz%2C%201010%20Wien&amp;destination=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s104b"><div class="time">13:45</div><div class="card"><div class="body"><div class="head"><h3>Makan siang + belanja lanjutan</h3><span class="tag cek">Cek dulu</span></div><p>Makan siang di sekitar Graben, lalu belanja lagi sebelum jalan ke arah Oper.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 15 mnt<br>🚇 U1 Stephansplatz → Karlsplatz (1 halte), lalu jalan; ±10 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Graben%2C%201010%20Wien&amp;destination=Maria-Theresien-Platz%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s105"><div class="time">14:45</div><div class="card"><figure class="photo" hidden data-wiki="Maria-Theresien-Platz" data-alt="Staatsoper (luar) → Maria-Theresien-Platz"></figure><div class="body"><div class="head"><h3>Staatsoper (luar) → Maria-Theresien-Platz</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Lihat gedung opera dari luar, lalu jalan ke Maria-Theresien-Platz. Di sana ada Kunsthistorisches Museum, Naturhistorisches Museum, dan pasar Natal kecil.</p><p class="hours">Pasar Natal sekitar 11:00–21:00.</p><p class="src">Dicek: situs pihak ketiga.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Maria-Theresien-Platz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 8 mnt<br>🚇 Tram D/1/71 di Ring, 1–2 halte; ±7 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Maria-Theresien-Platz%2C%201010%20Wien&amp;destination=Justizpalast%2C%20Schmerlingplatz%2011%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s106"><div class="time">15:05</div><div class="card"><figure class="photo" hidden data-wiki="Palace of Justice, Vienna" data-alt="Justizpalast (aula)"></figure><div class="body"><div class="head"><h3>Justizpalast (aula)</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gedung pengadilan dengan aula megah. Gratis, tapi ada pemeriksaan keamanan dan tidak boleh bawa ransel (kata Tamariska). Hanya aula dan kafe di lantai atas yang boleh dikunjungi.</p><p class="warn">Hanya hari kerja, sampai sekitar 15:30. Datang sebelum itu.</p><p class="hours">Umum: Sen–Jum 09:30–15:30. Justizcafé 08:00–16:00.</p><p class="src">Dicek: situs pihak ketiga. Situs resmi: &quot;bukan museum&quot;.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Justizpalast%2C%20Schmerlingplatz%2011%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Justizpalast%2C%20Schmerlingplatz%2011%2C%201010%20Wien&amp;destination=Parlament%20%C3%96sterreich%2C%20Dr.-Karl-Renner-Ring%203%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s107"><div class="time">15:40</div><div class="card"><figure class="photo" hidden data-wiki="Austrian Parliament Building" data-alt="Parlament (luar)"></figure><div class="body"><div class="head"><h3>Parlament (luar)</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gedung parlemen bergaya Yunani di Ring, tepat di sebelah Justizpalast.</p><p class="hours">Lihat dari luar.</p><p class="src">Tidak perlu jam buka.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Parlament%20%C3%96sterreich%2C%20Dr.-Karl-Renner-Ring%203%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 4 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Parlament%20%C3%96sterreich%2C%20Dr.-Karl-Renner-Ring%203%2C%201010%20Wien&amp;destination=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s108"><div class="time">16:00</div><div class="card"><figure class="photo" hidden data-wiki="Vienna City Hall" data-alt="Pasar Natal Rathausplatz + makan malam"></figure><div class="body"><div class="head"><h3>Pasar Natal Rathausplatz + makan malam</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Pasar Natal terbesar dan paling ramai di Wina, di depan Balai Kota. Makan dan minum di kios, atau cari restoran di dekatnya.</p><p class="hours">Buka 10:00–22:00.</p><p class="src">Dicek: situs pihak ketiga.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 8 mnt<br>🚇 U2 Rathaus → Schottentor (1 halte); ±6 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Rathausplatz%2C%201010%20Wien&amp;destination=Freyung%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s109"><div class="time">18:45</div><div class="card"><div class="body"><div class="head"><h3>Altwiener Christkindlmarkt (Freyung)</h3><span class="tag gratis">Gratis</span></div><p>Pasar Natal tradisional yang lebih tenang, 5 menit jalan dari Rathaus. 23 Des hari terakhirnya. Mulai 16:30 biasanya ada musik Advent di panggung.</p><p class="hours">14 Nov–23 Des 2026, setiap hari 10:00–21:00.</p><p class="src">Dicek: situs resmi pasar dan wien.info.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Freyung%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 7 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Freyung%2C%201010%20Wien&amp;destination=Votivkirche%2C%20Rooseveltplatz%2C%201090%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s110"><div class="time">19:45</div><div class="card"><figure class="photo" hidden data-wiki="Votivkirche" data-alt="Votivkirche (luar, malam)"></figure><div class="body"><div class="head"><h3>Votivkirche (luar, malam)</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gereja neo-gotik dengan dua menara, cantik saat diterangi lampu. 5 menit dari Freyung.</p><p class="hours">Lihat dari luar.</p><p class="src">Rekomendasi Tamariska.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Votivkirche%2C%20Rooseveltplatz%2C%201090%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 10 mnt<br>🚇 Tram 43/44 Schottentor → Lange Gasse (1 halte); ±5 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Votivkirche%2C%20Rooseveltplatz%2C%201090%20Wien&amp;destination=Weihnachtsdorf%20Campus%20Universit%C3%A4t%20Wien%2C%20Spitalgasse%202%2C%201090%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s111"><div class="time">20:00</div><div class="card"><div class="body"><div class="head"><h3>Weihnachtsdorf Campus Uni Wien (punsch terakhir)</h3><span class="tag gratis">Gratis</span></div><p>Pasar Natal santai di halaman kampus lama (Altes AKH). Searah ke apartemen, jadi pas untuk penutup. Dari sini naik tram/U6 ke apartemen (sekitar 15 menit).</p><p class="hours">13 Nov–23 Des 2026. Sen–Rab 14:00–22:00.</p><p class="src">Dicek: wien.orf.at.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Weihnachtsdorf%20Campus%20Universit%C3%A4t%20Wien%2C%20Spitalgasse%202%2C%201090%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 25 mnt<br>🚇 Tram 43/44 ke Alser Straße (U6), lalu jalan; ±15–20 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Weihnachtsdorf%20Campus%20Universit%C3%A4t%20Wien%2C%20Spitalgasse%202%2C%201090%20Wien&amp;destination=Martinstra%C3%9Fe%2019%2C%201180%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s112"><div class="time">21:30</div><div class="card"><div class="body"><div class="head"><h3>Pulang &amp; check-in</h3><span class="tag gratis">Gratis</span></div><p>Check-in di apartemen (dibuka mulai 15:00). Pastikan host tahu kalian datang malam.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Martinstra%C3%9Fe%2019%2C%201180%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article></div></section><section class="panel"><header class="dayhead"><h2>Kamis 24 Des</h2><p class="sub">Malam Natal: Schönbrunn &amp; Sisi</p><p class="tip">Malam Natal bukan hari libur nasional, tapi toko tutup sekitar 13:00 dan museum tutup lebih awal. Booking slot pertama Schönbrunn (08:30) dan makan malam dari sekarang.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Sch%C3%B6nbrunn%20U-Bahn%2C%201130%20Wien&amp;destination=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien&amp;waypoints=Schloss%20Sch%C3%B6nbrunn%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien%7CSch%C3%B6nbrunn%20Palace%20Christmas%20Market%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien%7CSch%C3%B6nbrunn%20Palace%20Park%2C%201130%20Wien%7CNeuer%20Markt%2C%201010%20Wien%7CKapuzinergruft%2C%20Tegetthoffstra%C3%9Fe%202%2C%201010%20Wien%7CAugustinerkirche%2C%20Augustinerstra%C3%9Fe%203%2C%201010%20Wien%7CPrunksaal%20%C3%96sterreichische%20Nationalbibliothek%2C%20Josefsplatz%201%2C%201010%20Wien%7CRathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a></div><p class="daycost">Tiket hari ini: 92 EUR / orang</p></header><div class="stops"><div class="leg">🚇 Dari apartemen: U6 Alser Straße → Längenfeldgasse, U4 → Schönbrunn; ±25 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Martinstra%C3%9Fe%2019%2C%201180%20Wien&amp;destination=Sch%C3%B6nbrunn%20U-Bahn%2C%201130%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s220"><div class="time">08:00</div><div class="card"><div class="body"><div class="head"><h3>Berangkat ke Schönbrunn</h3><span class="tag gratis">Gratis</span></div><p>Dari apartemen langsung ke Schönbrunn supaya dapat slot pertama sebelum ramai.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20U-Bahn%2C%201130%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 5 mnt dari stasiun U4 · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Sch%C3%B6nbrunn%20U-Bahn%2C%201130%20Wien&amp;destination=Schloss%20Sch%C3%B6nbrunn%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s303"><div class="time">08:30</div><div class="card"><figure class="photo" hidden data-wiki="Schönbrunn Palace" data-alt="Istana Schönbrunn, Palace Ticket"></figure><div class="body"><div class="head"><h3>Istana Schönbrunn, Palace Ticket</h3><span class="tag berbayar">Berbayar · 42 EUR</span></div><p class="by">Usulan Josephine</p><p>Istana musim panas Habsburg. Tur 75 menit ini termasuk kamar pribadi Franz Joseph dan Sisi. Booking slot 08:30 online. Total waktu di Schönbrunn 3–4 jam: tur istana ±75 mnt, pasar Natal ±45 mnt, jalan ke Gloriette ±1 jam. Di musim dingin taman tidak hijau, jadi cenderung lebih cepat (sekitar 3 jam).</p><p class="hours">24 Des: 08:30–17:00. Palace Ticket 42 EUR.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Jam dicek: daftar museum wien.info 2026. Durasi: ulasan pengunjung dan ringkasan Reddit (3–4 jam).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Schloss%20Sch%C3%B6nbrunn%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Schloss%20Sch%C3%B6nbrunn%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien&amp;destination=Sch%C3%B6nbrunn%20Palace%20Christmas%20Market%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s304"><div class="time">10:00</div><div class="card"><figure class="photo" hidden data-wiki="Schönbrunn Palace" data-alt="Pasar Natal Schönbrunn"></figure><div class="body"><div class="head"><h3>Pasar Natal Schönbrunn</h3><span class="tag gratis">Gratis</span></div><p>Sekitar 90 kios di depan istana. Punsch dan camilan hangat setelah tur. Pasar baru buka jam 10.</p><p class="hours">24 Des: 10:00–16:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang.</p><p class="src">Dicek: wien.info dan news.at.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20Palace%20Christmas%20Market%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 10–15 mnt naik ke Gloriette · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Sch%C3%B6nbrunn%20Palace%20Christmas%20Market%2C%20Sch%C3%B6nbrunner%20Schlo%C3%9Fstra%C3%9Fe%2047%2C%201130%20Wien&amp;destination=Sch%C3%B6nbrunn%20Palace%20Park%2C%201130%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="i04"><div class="time">10:45</div><div class="card"><figure class="photo" hidden data-wiki="Schönbrunn Palace Gardens" data-alt="Taman Schönbrunn &amp; bukit Gloriette"></figure><div class="body"><div class="head"><h3>Taman Schönbrunn &amp; bukit Gloriette</h3><span class="tag gratis">Gratis</span></div><p>Jalan lewat taman barok, lalu naik pelan ke Gloriette untuk pemandangan kota (gratis dari luar). Air mancur mati di musim dingin. Selesai sekitar 11:45.</p><p class="hours">Taman 06:30–17:30.</p><p class="src">Dicek: situs resmi.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20Palace%20Park%2C%201130%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚇 U4 Schönbrunn → Karlsplatz, lalu jalan; ±20 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Sch%C3%B6nbrunn%20Palace%20Park%2C%201130%20Wien&amp;destination=Neuer%20Markt%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s221"><div class="time">12:15</div><div class="card"><div class="body"><div class="head"><h3>Makan siang (bebas)</h3><span class="tag cek">Cek dulu</span></div><p>Cari makan di sekitar Kärntner Straße / Neuer Markt. Banyak restoran tutup cepat hari ini.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Neuer%20Markt%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Neuer%20Markt%2C%201010%20Wien&amp;destination=Kapuzinergruft%2C%20Tegetthoffstra%C3%9Fe%202%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s206"><div class="time">13:15</div><div class="card"><figure class="photo" hidden data-wiki="Imperial Crypt" data-alt="Kaisergruft"></figure><div class="body"><div class="head"><h3>Kaisergruft</h3><span class="tag berbayar">Berbayar · 15 EUR</span></div><p class="by">Usulan Josephine</p><p>Makam keluarga Habsburg, tempat Sisi dan Franz Joseph dimakamkan. Gereja Kapusin di atasnya gratis. Tiket mahasiswa di bawah 27 tahun 13 EUR.</p><p class="hours">24 Des: 10:00–16:00, masuk terakhir 15:30. Tiket 15 EUR.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi (kaisergruft.at).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Kapuzinergruft%2C%20Tegetthoffstra%C3%9Fe%202%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 5 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Kapuzinergruft%2C%20Tegetthoffstra%C3%9Fe%202%2C%201010%20Wien&amp;destination=Augustinerkirche%2C%20Augustinerstra%C3%9Fe%203%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s203"><div class="time">14:00</div><div class="card"><figure class="photo" hidden data-wiki="Augustinian Church, Vienna" data-alt="Augustinerkirche"></figure><div class="body"><div class="head"><h3>Augustinerkirche</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gereja istana tempat Sisi dan Franz Joseph menikah tahun 1854. Tepat di sebelah Hofburg.</p><p class="hours">Jam buka belum dicek.</p><p class="src">Rekomendasi Tamariska.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Augustinerkirche%2C%20Augustinerstra%C3%9Fe%203%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 2 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Augustinerkirche%2C%20Augustinerstra%C3%9Fe%203%2C%201010%20Wien&amp;destination=Prunksaal%20%C3%96sterreichische%20Nationalbibliothek%2C%20Josefsplatz%201%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s204"><div class="time">14:15</div><div class="card"><figure class="photo" hidden data-wiki="Austrian National Library" data-alt="Prunksaal, Perpustakaan Nasional"></figure><div class="body"><div class="head"><h3>Prunksaal, Perpustakaan Nasional</h3><span class="tag berbayar">Berbayar · ±10 EUR</span></div><p class="by">Usulan Tamariska</p><p>Aula perpustakaan barok yang luar biasa, di Josefsplatz. 2 menit dari Augustinerkirche.</p><p class="hours">24 Des: sampai 15:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi (onb.ac.at) dan wien.info 2026. Harga belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Prunksaal%20%C3%96sterreichische%20Nationalbibliothek%2C%20Josefsplatz%201%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 15 mnt<br>🚇 Tram 1/71 di Ring ke Rathausplatz/Burgtheater; ±10 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Prunksaal%20%C3%96sterreichische%20Nationalbibliothek%2C%20Josefsplatz%201%2C%201010%20Wien&amp;destination=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s208"><div class="time">15:30</div><div class="card"><figure class="photo" hidden data-wiki="Vienna City Hall" data-alt="Pasar Natal Rathausplatz"></figure><div class="body"><div class="head"><h3>Pasar Natal Rathausplatz</h3><span class="tag gratis">Gratis</span></div><p>Pasar Natal terbesar, sudah menyala saat gelap. Pasar Stephansplatz dan Schönbrunn tutup 16:00 hari ini.</p><p class="hours">24 Des: 10:00–18:30.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang.</p><p class="src">Dicek: situs pihak ketiga.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 20 mnt<br>🚇 U2 Rathaus → Schottentor, lalu tram/jalan; ±15 mnt (cek Google Maps) · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Rathausplatz%2C%201010%20Wien&amp;destination=Figlm%C3%BCller%2C%20Wollzeile%205%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s209"><div class="time">19:00</div><div class="card"><div class="body"><div class="head"><h3>Makan malam: Figlmüller (schnitzel)</h3><span class="tag berbayar">Berbayar · ±25 EUR</span></div><p class="by">Usulan Tamariska</p><p>Schnitzel terkenal di Wina. Harus booking: kalau antre bisa 1,5–2 jam (kata Tamariska). Satu booking maksimal 8 orang.</p><p class="warn">Jam buka 24 Des belum dicek. Booking secepatnya.</p><p class="hours">Biasanya setiap hari 11:00–22:30, dapur sampai 21:30.</p><p class="recheck">⚠ Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi (jam biasa).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Figlm%C3%BCller%2C%20Wollzeile%205%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 5 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Figlm%C3%BCller%2C%20Wollzeile%205%2C%201010%20Wien&amp;destination=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s210"><div class="time">20:45</div><div class="card"><div class="body"><div class="head"><h3>Jalan malam: lampu Natal Graben &amp; Kärntner Straße</h3><span class="tag gratis">Gratis</span></div><p>Figlmüller dekat Stephansdom. Jalan santai lihat lampu Natal di Graben dan Kärntner Straße. Toko dan pasar sudah tutup, tapi jalanan tetap terang dan sepi, bagus untuk foto.</p><p class="hours">Bebas kapan saja.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Graben%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 3 mnt<br>🚇 Pulang malam: U3 Stephansplatz → Westbahnhof, U6 → Alser Straße; ±25 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Graben%2C%201010%20Wien&amp;destination=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s211"><div class="time">21:45</div><div class="card"><figure class="photo" hidden data-wiki="St. Stephen&#39;s Cathedral, Vienna" data-alt="Misa Malam Natal di Stephansdom (opsional)"></figure><div class="body"><div class="head"><h3>Misa Malam Natal di Stephansdom (opsional)</h3><span class="tag cek">Cek dulu</span></div><p>Banyak warga Wina menutup malam Natal dengan misa di katedral. Bisa jadi momen pisah grup: yang ikut misa tetap di sini, yang capek pulang duluan. Datang lebih awal karena ramai.</p><p class="warn">Jam misa malam Natal belum dicek. Cek situs Stephansdom. Pulang larut: cek jadwal U-Bahn/Nightline di WienMobil.</p><p class="hours">Jam belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article></div></section><section class="panel"><header class="dayhead"><h2>Jumat 25 Des</h2><p class="sub">Hari Natal: Hofburg, KBRI, pulang</p><p class="tip">Libur nasional, toko tutup. Check-out paling lambat 10:00, jadi bawa koper ke loker dulu. Hofburg tetap buka hari ini.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin=Martinstra%C3%9Fe%2019%2C%201180%20Wien&amp;destination=Wien%20Westbahnhof&amp;waypoints=Wien%20Westbahnhof%7CKaiserappartements%20Hofburg%2C%20Michaelerkuppel%2C%201010%20Wien%7CRathausplatz%2C%201010%20Wien%7CKBRI%20Wina%2C%20Gustav-Tschermak-Gasse%205-7%2C%201180%20Wien" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a></div><p class="daycost">Tiket hari ini: 20 EUR / orang</p></header><div class="stops"><article class="stop" data-id="s301"><div class="time">09:30</div><div class="card"><div class="body"><div class="head"><h3>Check-out apartemen</h3><span class="tag gratis">Gratis</span></div><p>Check-out paling lambat 10:00. Naik U6 dari Alser Straße.</p><p class="hours">Check-out sampai 10:00.</p><p class="src">Dari konfirmasi Booking.com.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Martinstra%C3%9Fe%2019%2C%201180%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 8 mnt ke U6<br>🚇 U6 Alser Straße → Westbahnhof (4 halte); ±15 mnt total · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Martinstra%C3%9Fe%2019%2C%201180%20Wien&amp;destination=Wien%20Westbahnhof" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s302"><div class="time">10:00</div><div class="card"><div class="body"><div class="head"><h3>Titip koper di loker stasiun</h3><span class="tag cek">Cek dulu</span></div><p>Titip di stasiun tempat kalian berangkat pulang. Westbahnhof searah U6 dan dekat Schönbrunn.</p><p class="hours">Ukuran dan harga loker belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Wien%20Westbahnhof" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚇 U3 Westbahnhof → Herrengasse; ±12 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Wien%20Westbahnhof&amp;destination=Kaiserappartements%20Hofburg%2C%20Michaelerkuppel%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s202"><div class="time">10:30</div><div class="card"><figure class="photo" hidden data-wiki="Hofburg" data-alt="Hofburg: Imperial Apartments + Sisi Museum"></figure><div class="body"><div class="head"><h3>Hofburg: Imperial Apartments + Sisi Museum</h3><span class="tag berbayar">Berbayar · ±20 EUR</span></div><p class="by">Usulan Josephine</p><p>Kamar asli Franz Joseph dan Sisi, plus Sisi Museum yang baru direnovasi. Booking slot online. Siapkan 1,5–2 jam.</p><p class="hours">25 Des: 10:00–16:30, masuk terakhir 16:00. Tiket sekitar 20 EUR.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Jam dicek: daftar museum wien.info 2026. Harga dari wien.info.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Kaiserappartements%20Hofburg%2C%20Michaelerkuppel%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚶 10 mnt · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Kaiserappartements%20Hofburg%2C%20Michaelerkuppel%2C%201010%20Wien&amp;destination=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s320"><div class="time">12:30</div><div class="card"><figure class="photo" hidden data-wiki="Vienna City Hall" data-alt="Makan siang di pasar Natal Rathausplatz"></figure><div class="body"><div class="head"><h3>Makan siang di pasar Natal Rathausplatz</h3><span class="tag gratis">Gratis</span></div><p>Pasar Natal terbesar masih buka di Hari Natal. 10 menit jalan dari Hofburg.</p><p class="hours">25 Des: 10:00–22:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang.</p><p class="src">Dicek: news.at.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rathausplatz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚇 Tram 43/44 / U6 ke Währing, lalu bus/jalan; ±30 mnt (cek Google Maps) · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=Rathausplatz%2C%201010%20Wien&amp;destination=KBRI%20Wina%2C%20Gustav-Tschermak-Gasse%205-7%2C%201180%20Wien" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s305"><div class="time">13:30</div><div class="card"><div class="body"><div class="head"><h3>Acara Natal di KBRI Wina</h3><span class="tag cek">Cek dulu</span></div><p class="by">Usulan Tamariska</p><p>Kabarnya ada acara (makan-makan) di gedung KBRI. Lokasinya di distrik yang sama dengan apartemen, sekitar 30–40 menit dari Schönbrunn.</p><p class="warn">Jam acara belum pasti. Kalau bentrok dengan jadwal pulang, pilih salah satu.</p><p class="hours">Jam belum diketahui.</p><p class="src">Alamat dicek: situs resmi KBRI.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=KBRI%20Wina%2C%20Gustav-Tschermak-Gasse%205-7%2C%201180%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><div class="leg">🚇 Tram/bus + U6 ke Westbahnhof; ±30 mnt (cek Google Maps) · <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;origin=KBRI%20Wina%2C%20Gustav-Tschermak-Gasse%205-7%2C%201180%20Wien&amp;destination=Wien%20Westbahnhof" target="_blank" rel="noopener">Rute transportasi umum</a></div><article class="stop" data-id="s306"><div class="time">15:00</div><div class="card"><div class="body"><div class="head"><h3>Ambil koper &amp; pulang</h3><span class="tag gratis">Gratis</span></div><p>Ambil koper di loker lalu berangkat pulang.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Wien%20Westbahnhof" target="_blank" rel="noopener">Google Maps</a></div></div></div></article></div></section><section class="panel"><header class="dayhead"><h2>Daftar ide</h2><p class="sub">Tempat cadangan. </p></header><div class="stops"><article class="stop idea" data-id="i01"><div class="card"><div class="body"><div class="head"><h3>Ketemu Ko Jackie (beberapa jam)</h3><span class="tag gratis">Gratis</span></div><p>Dia punya itinerary sendiri, tapi bisa meetup beberapa jam. Tentukan hari dan tempatnya bareng.</p><p class="src">Dari Josephine.</p><div class="actions"></div></div></div></article><article class="stop idea" data-id="i02"><div class="card"><div class="body"><div class="head"><h3>Waktu bebas / pisah grup</h3><span class="tag gratis">Gratis</span></div><p>Kalau ada keinginan masing-masing, pisah beberapa jam lalu kumpul lagi.</p><div class="actions"></div></div></div></article><article class="stop idea" data-id="s201"><div class="card"><figure class="photo" hidden data-wiki="Jesuit Church, Vienna" data-alt="Jesuitenkirche"></figure><div class="body"><div class="head"><h3>Jesuitenkirche</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Gereja barok dengan langit-langit ilusi yang terkenal. 15 menit jalan ke Hofburg.</p><p class="hours">Jam buka belum dicek.</p><p class="src">Rekomendasi Tamariska.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Jesuitenkirche%2C%20Dr.-Ignaz-Seipel-Platz%201%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="s207"><div class="card"><div class="body"><div class="head"><h3>Gerstner (kue Austria)</h3><span class="tag berbayar">Berbayar · ±12 EUR</span></div><p class="by">Usulan Tamariska</p><p>Kafe dan toko kue kerajaan, banyak kue khas Austria. Juga bagus untuk oleh-oleh. 5 menit dari Kaisergruft.</p><p class="warn">Jam buka 24 Des belum dicek.</p><p class="hours">Biasanya toko setiap hari 08:00–22:00.</p><p class="recheck">⚠ Harga perkiraan, bisa berubah.</p><p class="src">Dicek: wien.info (jam biasa).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Gerstner%2C%20K%C3%A4rntner%20Stra%C3%9Fe%2051%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i03"><div class="card"><figure class="photo" hidden data-wiki="Belvedere, Vienna" data-alt="Belvedere + Christmas Village"></figure><div class="body"><div class="head"><h3>Belvedere + Christmas Village</h3><span class="tag gratis">Gratis</span></div><p class="by">Usulan Tamariska</p><p>Istana dengan pasar Natal di depannya. Taman dan pasar gratis, museum berbayar.</p><p class="hours">Pasar 25 Des: 11:00–20:00. Upper Belvedere 24 Des: 09:00–14:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang.</p><p class="src">Dicek: pihak ketiga dan wien.info (data tahun lalu).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Schloss%20Belvedere%2C%20Prinz-Eugen-Stra%C3%9Fe%2027%2C%201030%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i05"><div class="card"><div class="body"><div class="head"><h3>Imperial Lights (pertunjukan cahaya)</h3><span class="tag berbayar">Berbayar · 24 EUR</span></div><p>Pertunjukan cahaya dan musik di taman Schönbrunn. Perlu slot waktu.</p><p class="hours">Setiap hari 16:30–22:00, masuk terakhir 20:30. Mulai 24 EUR.</p><p class="recheck">⚠ Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20Palace%20Park%2C%201130%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i06"><div class="card"><figure class="photo" hidden data-wiki="Kunsthistorisches Museum" data-alt="Kunsthistorisches Museum"></figure><div class="body"><div class="head"><h3>Kunsthistorisches Museum</h3><span class="tag berbayar">Berbayar · 22 EUR</span></div><p class="by">Usulan Tamariska</p><p>Museum seni besar dengan koleksi Habsburg.</p><p class="hours">24 Des: 10:00–15:00. Tiket 22 EUR online.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Kunsthistorisches%20Museum%2C%20Maria-Theresien-Platz%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i07"><div class="card"><figure class="photo" hidden data-wiki="Natural History Museum, Vienna" data-alt="Naturhistorisches Museum"></figure><div class="body"><div class="head"><h3>Naturhistorisches Museum</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Museum sejarah alam, di seberang Kunsthistorisches Museum.</p><p class="hours">Jam dan harga belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Naturhistorisches%20Museum%2C%20Burgring%207%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i08"><div class="card"><div class="body"><div class="head"><h3>Rumah Beethoven (Pasqualatihaus)</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Salah satu rumah Beethoven, dekat Votivkirche. Wina punya banyak rumah komponis (Schubert, Strauss, Beethoven).</p><p class="hours">Jam dan harga belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Beethoven%20Pasqualatihaus%2C%20M%C3%B6lker%20Bastei%208%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i09"><div class="card"><div class="body"><div class="head"><h3>Johann Strauss Museum</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Museum Johann Strauss.</p><p class="hours">Tahun lalu tutup 24 Des, buka 25 Des 10:00–18:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang.</p><p class="src">Dicek: daftar Vienna Pass (data tahun lalu).</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Johann%20Strauss%20Museum%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i10"><div class="card"><figure class="photo" hidden data-wiki="Albertina" data-alt="Albertina"></figure><div class="body"><div class="head"><h3>Albertina</h3><span class="tag berbayar">Berbayar · 19,90 EUR</span></div><p>Museum seni di sebelah Staatsoper.</p><p class="hours">23 Des: 10:00–21:00. 24 Des: 10:00–14:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Dicek: situs resmi.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Albertina%2C%20Albertinaplatz%201%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i11"><div class="card"><div class="body"><div class="head"><h3>Haus der Musik</h3><span class="tag berbayar">Berbayar · 20 EUR</span></div><p>Museum suara dan musik yang interaktif. Buka sampai malam.</p><p class="hours">24 Des: 10:00–18:00.</p><p class="recheck">⚠ Jam libur Natal: cek lagi di situs resmi sebelum datang. Harga perkiraan, bisa berubah.</p><p class="src">Dicek: wien.info.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Haus%20der%20Musik%2C%20Seilerst%C3%A4tte%2030%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i12"><div class="card"><div class="body"><div class="head"><h3>Café Central</h3><span class="tag berbayar">Berbayar</span></div><p>Kafe bersejarah yang terkenal, dekat Hofburg.</p><p class="hours">Jam liburan belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Central%2C%20Herrengasse%2014%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i13"><div class="card"><div class="body"><div class="head"><h3>Demel</h3><span class="tag berbayar">Berbayar</span></div><p>Toko kue kerajaan klasik.</p><p class="hours">Jam liburan belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Demel%2C%20Kohlmarkt%2014%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i14"><div class="card"><div class="body"><div class="head"><h3>Konser Advent di Stephansdom (23 Des 20:30)</h3><span class="tag berbayar">Berbayar</span></div><p>Konser Mozart, Bach, Schubert dan lagu Natal di dalam katedral. Alternatif malam 23 Des menggantikan Freyung/Votivkirche.</p><p class="hours">Rab 23 Des 20:30. Harga belum dicek, perlu tiket.</p><p class="src">Dicek: wien.info.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Stephansdom%2C%20Stephansplatz%203%2C%201010%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i18"><div class="card"><div class="body"><div class="head"><h3>Weihnachtsmarkt Spittelberg</h3><span class="tag gratis">Gratis</span></div><p>Pasar Natal di gang-gang kecil bergaya Biedermeier, konsep ramah lingkungan. 23 Des hari terakhir.</p><p class="hours">Sen–Jum 14:00–21:30.</p><p class="src">Dicek: wien.orf.at.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Spittelberggasse%2C%201070%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i15"><div class="card"><div class="body"><div class="head"><h3>Makan: Chen&#39;s (Chinese)</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Rekomendasi Tamariska untuk makanan Chinese.</p><p class="hours">Alamat dan jam belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Chen&#39;s%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i16"><div class="card"><div class="body"><div class="head"><h3>Makan: Tofu and Chilli (Chinese)</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Alternatif makanan Chinese.</p><p class="hours">Alamat dan jam belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Tofu%20and%20Chilli%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article><article class="stop idea" data-id="i17"><div class="card"><div class="body"><div class="head"><h3>Makan: All Reis (Thai)</h3><span class="tag berbayar">Berbayar</span></div><p class="by">Usulan Tamariska</p><p>Rekomendasi untuk makanan Thai.</p><p class="hours">Alamat dan jam belum dicek.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=All%20Reis%20Wien" target="_blank" rel="noopener">Google Maps</a></div></div></div></article></div></section></div>
+
+  <div id="app" hidden>
+    <div id="bar"></div>
+    <nav role="tablist" aria-label="Menu" id="tabs2"></nav>
+    <div id="vinfo"></div>
+    <section id="panel" class="panel"></section>
+    <section class="cost" id="cost"></section>
+  </div>
+
+  <template id="helptpl">
+    <div class="help">
+      <header class="dayhead"><h2>Cara pakai</h2></header>
+      <ol>
+        <li><b>Paling enak dibuka di laptop.</b> Di HP tetap bisa, tapi layarnya sempit.</li>
+        <li>Isi nama saat diminta. Pertama kali kamu mengubah versi orang lain, otomatis dibuat salinan atas nama kamu.</li>
+        <li><b>Pindah jam atau hari:</b> tarik blok ke jam/kolom lain. Kotak putus-putus menunjukkan jam barunya.</li>
+        <li><b>Ubah durasi:</b> tarik ujung bawah blok.</li>
+        <li><b>Tambah tempat:</b> klik slot kosong di kalender. <b>Tambah ide:</b> tombol “+ Tambah ide” di kolom Ide.</li>
+        <li><b>Pakai ide:</b> tarik ide dari kolom kanan ke kalender. Tarik blok ke kolom Ide untuk menyimpannya lagi sebagai ide.</li>
+        <li><b>Detail, ubah, hapus:</b> klik bloknya. Klik “info” di samping tanggal untuk catatan hari dan rute.</li>
+        <li><b>Buat versi baru</b> kalau mau bikin beberapa alternatif. Tab <b>Bandingkan</b> menampilkan bedanya.</li>
+        <li class="only-local">Selesai? Tekan <b>Kirim file</b> lalu kirim file itu ke Kevin.</li>
+        <li class="only-cloud">Tidak perlu kirim apa-apa: semua perubahan tersimpan online otomatis dan langsung terlihat oleh semua orang. Cek tulisan ☁️ di bawah tombol.</li>
+      </ol>
+      <p class="tip">Kalau tombol tidak jalan saat dibuka dari preview WhatsApp, simpan file dulu lalu buka di browser (Chrome/Safari) atau laptop. Perubahan disimpan di browser itu saja, jadi kirim file setelah selesai edit.</p>
+    </div>
+  </template>
+
+  <p class="foot">Jam buka dan harga ditandai sumbernya di tiap kartu (situs resmi, pihak ketiga, atau belum dicek). Data dicek 1–3 Des 2026 dari hasil pencarian dan bisa berubah, terutama harga dan jam libur Natal. Foto dimuat dari Wikipedia saat online.</p>
+</main>
+
+<dialog id="dlg">
+  <form id="dlgform" method="dialog">
+    <h2 id="dlgtitle"></h2>
+    <div id="dlgbody"></div>
+    <div class="dlgbtns">
+      <button type="button" class="btn" data-act="close-dlg">Tutup</button>
+      <button type="submit" class="btn primary" id="dlgsave">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="firebase-config.js"></script>
+<script type="application/json" id="seed">{"app":"vienna-trip-2026","v":1,"versions":[{"id":"v-dasar","name":"Versi Kevin & Josephine","author":"Kevin & Josephine","created":"2026-12-01T10:00:00Z","updated":"2026-12-03T21:30:00Z","note":"Rencana Kevin & Josephine. Salin versi ini dengan “Buat versi baru” lalu ubah sesuai keinginan kamu.","days":[{"id":"d1","date":"2026-12-23","label":"Rab 23","title":"Rabu 23 Des","sub":"Tiba, belanja & pasar Natal","tip":"Tiba jam 09:00. Check-in baru mulai 15:00, jadi titip koper di loker stasiun atau tanya host apakah bisa titip lebih awal. Kabari host jam kedatangan (wajib menurut Booking). Hari ini hari belanja terakhir: 24 Des toko tutup sekitar 13:00, 25 Des tutup. Rute sore mengikuti saran Tamariska: semua satu jalur, jaraknya kira-kira satu halte tram.","stops":[{"id":"s099","time":"09:00","title":"Tiba di Wina & titip koper","tag":"cek","price":null,"desc":"Check-in baru 15:00. Pilihan: titip koper di loker stasiun kedatangan, atau tanya host apakah koper boleh ditaruh lebih awal di apartemen (Martinstraße 19, sekitar 30 menit dari pusat). Lalu naik U-Bahn ke Stephansplatz.","warn":"Tanyakan ke host sekarang soal titip koper, sekalian kabari jam kedatangan.","hours":"","src":"","place":"Stephansplatz, 1010 Wien","dur":45,"cat":"perjalanan"},{"id":"s100","leg":{"from":"s099","walk":"3 mnt dari Stephansplatz"},"time":"09:45","title":"Sarapan / kopi","tag":"berbayar","price":null,"desc":"Sarapan dulu di sekitar Stephansplatz atau Graben sebelum toko buka. Bisa juga coba kafe klasik seperti Café Central atau Demel (ada di tab Ide).","hours":"Jam buka kafe belum dicek.","src":"","place":"Graben, 1010 Wien","dur":45,"cat":"makan"},{"id":"s104","leg":{"from":"s100","walk":"2 mnt"},"time":"10:30","title":"Belanja di Graben & Kärntner Straße","tag":"gratis","price":0,"desc":"Jalan utama belanja dan kafe. Belanja pagi ini sampai jam Ankeruhr, lanjut lagi setelah makan siang kalau perlu. Belanja hari ini, karena 24 Des tutup cepat dan 25 Des tutup.","hours":"Jam tutup toko 23 Des belum dicek. Cek per toko.","src":"Belum dicek.","place":"Kärntner Straße, 1010 Wien","wiki":"Kärntner Straße","dur":75,"cat":"atraksi"},{"id":"s101","leg":{"from":"s104","walk":"7 mnt"},"time":"11:45","title":"Ankeruhr (Hoher Markt)","tag":"gratis","price":0,"desc":"Jam Art Nouveau di atas jembatan gedung. Datang sedikit sebelum jam 12 siang, saat semua figurnya berparade.","hours":"Parade figur setiap hari 12:00.","src":"Belum dicek ulang untuk Desember.","place":"Ankeruhr, Hoher Markt 10-11, 1010 Wien","wiki":"Anker Clock","by":"Tamariska","dur":30,"cat":"atraksi"},{"id":"s102","leg":{"from":"s101","walk":"6 mnt"},"time":"12:15","title":"Stephansplatz: pasar Natal + Stephansdom","tag":"gratis","price":0,"desc":"Mulai dari pasar Natal. Jam kunjungan turis di dalam katedral berhenti 11:30–13:00, jadi masuk setelah 13:00. Masuk area utama gratis. Akustiknya bagus (kata Tamariska).","hours":"Pasar 11:00–21:00. Katedral (turis) 09:00–11:30 dan 13:00–16:30. Menara/katakombe sekitar 8 EUR.","src":"Dicek: situs pihak ketiga, bukan situs resmi.","place":"Stephansdom, Stephansplatz 3, 1010 Wien","wiki":"St. Stephen's Cathedral, Vienna","dur":75,"cat":"pasar"},{"id":"s103","leg":{"from":"s102","walk":"4 mnt"},"time":"13:30","title":"Peterskirche","tag":"gratis","price":0,"desc":"Gereja barok kecil di dekat Graben, 3 menit jalan dari Stephansdom.","hours":"Jam buka belum dicek.","src":"Rekomendasi Tamariska.","place":"Peterskirche, Petersplatz, 1010 Wien","wiki":"St. Peter's Church, Vienna","by":"Tamariska","dur":15,"cat":"atraksi"},{"id":"s104b","leg":{"from":"s103","walk":"2 mnt"},"time":"13:45","title":"Makan siang + belanja lanjutan","tag":"cek","price":null,"desc":"Makan siang di sekitar Graben, lalu belanja lagi sebelum jalan ke arah Oper.","hours":"","src":"","place":"Graben, 1010 Wien","dur":60,"cat":"makan"},{"id":"s105","leg":{"from":"s104b","walk":"15 mnt","transit":"U1 Stephansplatz → Karlsplatz (1 halte), lalu jalan; ±10 mnt"},"time":"14:45","title":"Staatsoper (luar) → Maria-Theresien-Platz","tag":"gratis","price":0,"desc":"Lihat gedung opera dari luar, lalu jalan ke Maria-Theresien-Platz. Di sana ada Kunsthistorisches Museum, Naturhistorisches Museum, dan pasar Natal kecil.","hours":"Pasar Natal sekitar 11:00–21:00.","src":"Dicek: situs pihak ketiga.","place":"Maria-Theresien-Platz, 1010 Wien","wiki":"Maria-Theresien-Platz","by":"Tamariska","dur":20,"cat":"atraksi"},{"id":"s106","leg":{"from":"s105","walk":"8 mnt","transit":"Tram D/1/71 di Ring, 1–2 halte; ±7 mnt"},"time":"15:05","title":"Justizpalast (aula)","tag":"gratis","price":0,"desc":"Gedung pengadilan dengan aula megah. Gratis, tapi ada pemeriksaan keamanan dan tidak boleh bawa ransel (kata Tamariska). Hanya aula dan kafe di lantai atas yang boleh dikunjungi.","warn":"Hanya hari kerja, sampai sekitar 15:30. Datang sebelum itu.","hours":"Umum: Sen–Jum 09:30–15:30. Justizcafé 08:00–16:00.","src":"Dicek: situs pihak ketiga. Situs resmi: \"bukan museum\".","place":"Justizpalast, Schmerlingplatz 11, 1010 Wien","wiki":"Palace of Justice, Vienna","by":"Tamariska","dur":25,"cat":"atraksi"},{"id":"s107","leg":{"from":"s106","walk":"2 mnt"},"time":"15:40","title":"Parlament (luar)","tag":"gratis","price":0,"desc":"Gedung parlemen bergaya Yunani di Ring, tepat di sebelah Justizpalast.","hours":"Lihat dari luar.","src":"Tidak perlu jam buka.","place":"Parlament Österreich, Dr.-Karl-Renner-Ring 3, 1010 Wien","wiki":"Austrian Parliament Building","by":"Tamariska","dur":20,"cat":"atraksi"},{"id":"s108","leg":{"from":"s107","walk":"4 mnt"},"time":"16:00","title":"Pasar Natal Rathausplatz + makan malam","tag":"gratis","price":0,"desc":"Pasar Natal terbesar dan paling ramai di Wina, di depan Balai Kota. Makan dan minum di kios, atau cari restoran di dekatnya.","hours":"Buka 10:00–22:00.","src":"Dicek: situs pihak ketiga.","place":"Rathausplatz, 1010 Wien","wiki":"Vienna City Hall","by":"Tamariska","dur":165,"cat":"pasar"},{"id":"s109","leg":{"from":"s108","walk":"8 mnt","transit":"U2 Rathaus → Schottentor (1 halte); ±6 mnt"},"time":"18:45","title":"Altwiener Christkindlmarkt (Freyung)","tag":"gratis","price":0,"desc":"Pasar Natal tradisional yang lebih tenang, 5 menit jalan dari Rathaus. 23 Des hari terakhirnya. Mulai 16:30 biasanya ada musik Advent di panggung.","hours":"14 Nov–23 Des 2026, setiap hari 10:00–21:00.","src":"Dicek: situs resmi pasar dan wien.info.","place":"Freyung, 1010 Wien","dur":60,"cat":"pasar"},{"id":"s110","leg":{"from":"s109","walk":"7 mnt"},"time":"19:45","title":"Votivkirche (luar, malam)","tag":"gratis","price":0,"desc":"Gereja neo-gotik dengan dua menara, cantik saat diterangi lampu. 5 menit dari Freyung.","hours":"Lihat dari luar.","src":"Rekomendasi Tamariska.","place":"Votivkirche, Rooseveltplatz, 1090 Wien","wiki":"Votivkirche","by":"Tamariska","dur":15,"cat":"atraksi"},{"id":"s111","leg":{"from":"s110","walk":"10 mnt","transit":"Tram 43/44 Schottentor → Lange Gasse (1 halte); ±5 mnt"},"time":"20:00","title":"Weihnachtsdorf Campus Uni Wien (punsch terakhir)","tag":"gratis","price":0,"desc":"Pasar Natal santai di halaman kampus lama (Altes AKH). Searah ke apartemen, jadi pas untuk penutup. Dari sini naik tram/U6 ke apartemen (sekitar 15 menit).","hours":"13 Nov–23 Des 2026. Sen–Rab 14:00–22:00.","src":"Dicek: wien.orf.at.","place":"Weihnachtsdorf Campus Universität Wien, Spitalgasse 2, 1090 Wien","dur":90,"cat":"pasar"},{"id":"s112","leg":{"from":"s111","walk":"25 mnt","transit":"Tram 43/44 ke Alser Straße (U6), lalu jalan; ±15–20 mnt"},"time":"21:30","title":"Pulang & check-in","tag":"gratis","price":0,"desc":"Check-in di apartemen (dibuka mulai 15:00). Pastikan host tahu kalian datang malam.","hours":"","src":"","place":"Martinstraße 19, 1180 Wien","dur":30,"cat":"perjalanan"}]},{"id":"d2","date":"2026-12-24","label":"Kam 24","title":"Kamis 24 Des","sub":"Malam Natal: Schönbrunn & Sisi","tip":"Malam Natal bukan hari libur nasional, tapi toko tutup sekitar 13:00 dan museum tutup lebih awal. Booking slot pertama Schönbrunn (08:30) dan makan malam dari sekarang.","stops":[{"id":"s220","time":"08:00","title":"Berangkat ke Schönbrunn","tag":"gratis","price":0,"desc":"Dari apartemen langsung ke Schönbrunn supaya dapat slot pertama sebelum ramai.","hours":"","src":"","place":"Schönbrunn U-Bahn, 1130 Wien","leg":{"from":"home","transit":"Dari apartemen: U6 Alser Straße → Längenfeldgasse, U4 → Schönbrunn; ±25 mnt"},"dur":30,"cat":"perjalanan"},{"id":"s303","leg":{"from":"s220","walk":"5 mnt dari stasiun U4"},"time":"08:30","title":"Istana Schönbrunn, Palace Ticket","tag":"berbayar","price":42,"desc":"Istana musim panas Habsburg. Tur 75 menit ini termasuk kamar pribadi Franz Joseph dan Sisi. Booking slot 08:30 online. Total waktu di Schönbrunn 3–4 jam: tur istana ±75 mnt, pasar Natal ±45 mnt, jalan ke Gloriette ±1 jam. Di musim dingin taman tidak hijau, jadi cenderung lebih cepat (sekitar 3 jam).","hours":"24 Des: 08:30–17:00. Palace Ticket 42 EUR.","src":"Jam dicek: daftar museum wien.info 2026. Durasi: ulasan pengunjung dan ringkasan Reddit (3–4 jam).","place":"Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien","wiki":"Schönbrunn Palace","by":"Josephine","dur":90,"cat":"atraksi"},{"id":"s304","leg":{"from":"s303","walk":"2 mnt"},"time":"10:00","title":"Pasar Natal Schönbrunn","tag":"gratis","price":0,"desc":"Sekitar 90 kios di depan istana. Punsch dan camilan hangat setelah tur. Pasar baru buka jam 10.","hours":"24 Des: 10:00–16:00.","src":"Dicek: wien.info dan news.at.","place":"Schönbrunn Palace Christmas Market, Schönbrunner Schloßstraße 47, 1130 Wien","wiki":"Schönbrunn Palace","dur":45,"cat":"pasar"},{"id":"i04","title":"Taman Schönbrunn & bukit Gloriette","tag":"gratis","price":0,"desc":"Jalan lewat taman barok, lalu naik pelan ke Gloriette untuk pemandangan kota (gratis dari luar). Air mancur mati di musim dingin. Selesai sekitar 11:45.","hours":"Taman 06:30–17:30.","src":"Dicek: situs resmi.","place":"Schönbrunn Palace Park, 1130 Wien","wiki":"Schönbrunn Palace Gardens","time":"10:45","leg":{"from":"s304","walk":"10–15 mnt naik ke Gloriette"},"dur":60,"cat":"atraksi"},{"id":"s221","time":"12:15","title":"Makan siang (bebas)","tag":"cek","price":null,"desc":"Cari makan di sekitar Kärntner Straße / Neuer Markt. Banyak restoran tutup cepat hari ini.","hours":"","src":"","place":"Neuer Markt, 1010 Wien","leg":{"from":"i04","transit":"U4 Schönbrunn → Karlsplatz, lalu jalan; ±20 mnt"},"dur":60,"cat":"makan"},{"id":"s206","leg":{"from":"s221","walk":"2 mnt"},"time":"13:15","title":"Kaisergruft","tag":"berbayar","price":15,"desc":"Makam keluarga Habsburg, tempat Sisi dan Franz Joseph dimakamkan. Gereja Kapusin di atasnya gratis. Tiket mahasiswa di bawah 27 tahun 13 EUR.","hours":"24 Des: 10:00–16:00, masuk terakhir 15:30. Tiket 15 EUR.","src":"Dicek: situs resmi (kaisergruft.at).","place":"Kapuzinergruft, Tegetthoffstraße 2, 1010 Wien","wiki":"Imperial Crypt","by":"Josephine","dur":45,"cat":"atraksi"},{"id":"s203","leg":{"from":"s206","walk":"5 mnt"},"time":"14:00","title":"Augustinerkirche","tag":"gratis","price":0,"desc":"Gereja istana tempat Sisi dan Franz Joseph menikah tahun 1854. Tepat di sebelah Hofburg.","hours":"Jam buka belum dicek.","src":"Rekomendasi Tamariska.","place":"Augustinerkirche, Augustinerstraße 3, 1010 Wien","wiki":"Augustinian Church, Vienna","by":"Tamariska","dur":15,"cat":"atraksi"},{"id":"s204","leg":{"from":"s203","walk":"2 mnt"},"time":"14:15","title":"Prunksaal, Perpustakaan Nasional","tag":"berbayar","price":10,"priceNote":"perkiraan, belum dicek","desc":"Aula perpustakaan barok yang luar biasa, di Josefsplatz. 2 menit dari Augustinerkirche.","hours":"24 Des: sampai 15:00.","src":"Dicek: situs resmi (onb.ac.at) dan wien.info 2026. Harga belum dicek.","place":"Prunksaal Österreichische Nationalbibliothek, Josefsplatz 1, 1010 Wien","wiki":"Austrian National Library","by":"Tamariska","dur":40,"cat":"atraksi"},{"id":"s208","leg":{"from":"s204","walk":"15 mnt","transit":"Tram 1/71 di Ring ke Rathausplatz/Burgtheater; ±10 mnt"},"time":"15:30","title":"Pasar Natal Rathausplatz","tag":"gratis","price":0,"desc":"Pasar Natal terbesar, sudah menyala saat gelap. Pasar Stephansplatz dan Schönbrunn tutup 16:00 hari ini.","hours":"24 Des: 10:00–18:30.","src":"Dicek: situs pihak ketiga.","place":"Rathausplatz, 1010 Wien","wiki":"Vienna City Hall","dur":165,"cat":"pasar"},{"id":"s209","leg":{"from":"s208","walk":"20 mnt","transit":"U2 Rathaus → Schottentor, lalu tram/jalan; ±15 mnt (cek Google Maps)"},"time":"19:00","title":"Makan malam: Figlmüller (schnitzel)","tag":"berbayar","price":25,"priceNote":"perkiraan","desc":"Schnitzel terkenal di Wina. Harus booking: kalau antre bisa 1,5–2 jam (kata Tamariska). Satu booking maksimal 8 orang.","warn":"Jam buka 24 Des belum dicek. Booking secepatnya.","hours":"Biasanya setiap hari 11:00–22:30, dapur sampai 21:30.","src":"Dicek: situs resmi (jam biasa).","place":"Figlmüller, Wollzeile 5, 1010 Wien","by":"Tamariska","dur":105,"cat":"makan"},{"id":"s210","leg":{"from":"s209","walk":"5 mnt"},"time":"20:45","title":"Jalan malam: lampu Natal Graben & Kärntner Straße","tag":"gratis","price":0,"desc":"Figlmüller dekat Stephansdom. Jalan santai lihat lampu Natal di Graben dan Kärntner Straße. Toko dan pasar sudah tutup, tapi jalanan tetap terang dan sepi, bagus untuk foto.","hours":"Bebas kapan saja.","src":"","place":"Graben, 1010 Wien","dur":60,"cat":"atraksi"},{"id":"s211","leg":{"from":"s210","walk":"3 mnt","transit":"Pulang malam: U3 Stephansplatz → Westbahnhof, U6 → Alser Straße; ±25 mnt"},"time":"21:45","title":"Misa Malam Natal di Stephansdom (opsional)","tag":"cek","price":0,"desc":"Banyak warga Wina menutup malam Natal dengan misa di katedral. Bisa jadi momen pisah grup: yang ikut misa tetap di sini, yang capek pulang duluan. Datang lebih awal karena ramai.","warn":"Jam misa malam Natal belum dicek. Cek situs Stephansdom. Pulang larut: cek jadwal U-Bahn/Nightline di WienMobil.","hours":"Jam belum dicek.","src":"","place":"Stephansdom, Stephansplatz 3, 1010 Wien","wiki":"St. Stephen's Cathedral, Vienna","dur":75,"cat":"acara"}]},{"id":"d3","date":"2026-12-25","label":"Jum 25","title":"Jumat 25 Des","sub":"Hari Natal: Hofburg, KBRI, pulang","tip":"Libur nasional, toko tutup. Check-out paling lambat 10:00, jadi bawa koper ke loker dulu. Hofburg tetap buka hari ini.","stops":[{"id":"s301","time":"09:30","title":"Check-out apartemen","tag":"gratis","price":0,"desc":"Check-out paling lambat 10:00. Naik U6 dari Alser Straße.","hours":"Check-out sampai 10:00.","src":"Dari konfirmasi Booking.com.","place":"Martinstraße 19, 1180 Wien","dur":30,"cat":"perjalanan"},{"id":"s302","leg":{"from":"s301","walk":"8 mnt ke U6","transit":"U6 Alser Straße → Westbahnhof (4 halte); ±15 mnt total"},"time":"10:00","title":"Titip koper di loker stasiun","tag":"cek","price":null,"desc":"Titip di stasiun tempat kalian berangkat pulang. Westbahnhof searah U6 dan dekat Schönbrunn.","hours":"Ukuran dan harga loker belum dicek.","src":"","place":"Wien Westbahnhof","dur":30,"cat":"perjalanan"},{"id":"s202","leg":{"from":"s302","transit":"U3 Westbahnhof → Herrengasse; ±12 mnt"},"time":"10:30","title":"Hofburg: Imperial Apartments + Sisi Museum","tag":"berbayar","price":20,"priceNote":"perkiraan","desc":"Kamar asli Franz Joseph dan Sisi, plus Sisi Museum yang baru direnovasi. Booking slot online. Siapkan 1,5–2 jam.","warn":"","hours":"25 Des: 10:00–16:30, masuk terakhir 16:00. Tiket sekitar 20 EUR.","src":"Jam dicek: daftar museum wien.info 2026. Harga dari wien.info.","place":"Kaiserappartements Hofburg, Michaelerkuppel, 1010 Wien","wiki":"Hofburg","by":"Josephine","dur":105,"cat":"atraksi"},{"id":"s320","time":"12:30","title":"Makan siang di pasar Natal Rathausplatz","tag":"gratis","price":0,"desc":"Pasar Natal terbesar masih buka di Hari Natal. 10 menit jalan dari Hofburg.","hours":"25 Des: 10:00–22:00.","src":"Dicek: news.at.","place":"Rathausplatz, 1010 Wien","wiki":"Vienna City Hall","leg":{"from":"s202","walk":"10 mnt"},"dur":60,"cat":"makan"},{"id":"s305","leg":{"from":"s320","transit":"Tram 43/44 / U6 ke Währing, lalu bus/jalan; ±30 mnt (cek Google Maps)"},"time":"13:30","title":"Acara Natal di KBRI Wina","tag":"cek","price":0,"desc":"Kabarnya ada acara (makan-makan) di gedung KBRI. Lokasinya di distrik yang sama dengan apartemen, sekitar 30–40 menit dari Schönbrunn.","warn":"Jam acara belum pasti. Kalau bentrok dengan jadwal pulang, pilih salah satu.","hours":"Jam belum diketahui.","src":"Alamat dicek: situs resmi KBRI.","place":"KBRI Wina, Gustav-Tschermak-Gasse 5-7, 1180 Wien","by":"Tamariska","dur":75,"cat":"acara"},{"id":"s306","leg":{"from":"s305","transit":"Tram/bus + U6 ke Westbahnhof; ±30 mnt (cek Google Maps)"},"time":"15:00","title":"Ambil koper & pulang","tag":"gratis","price":0,"desc":"Ambil koper di loker lalu berangkat pulang.","hours":"","src":"","place":"Wien Westbahnhof","dur":30,"cat":"perjalanan"}]}],"ideas":[{"id":"i01","title":"Ketemu Ko Jackie (beberapa jam)","tag":"gratis","price":0,"desc":"Dia punya itinerary sendiri, tapi bisa meetup beberapa jam. Tentukan hari dan tempatnya bareng.","hours":"","src":"Dari Josephine.","place":"","dur":60,"cat":"acara"},{"id":"i02","title":"Waktu bebas / pisah grup","tag":"gratis","price":0,"desc":"Kalau ada keinginan masing-masing, pisah beberapa jam lalu kumpul lagi.","hours":"","src":"","place":"","dur":60,"cat":"bebas"},{"id":"s201","title":"Jesuitenkirche","tag":"gratis","price":0,"desc":"Gereja barok dengan langit-langit ilusi yang terkenal. 15 menit jalan ke Hofburg.","hours":"Jam buka belum dicek.","src":"Rekomendasi Tamariska.","place":"Jesuitenkirche, Dr.-Ignaz-Seipel-Platz 1, 1010 Wien","wiki":"Jesuit Church, Vienna","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"s207","title":"Gerstner (kue Austria)","tag":"berbayar","price":12,"priceNote":"perkiraan","desc":"Kafe dan toko kue kerajaan, banyak kue khas Austria. Juga bagus untuk oleh-oleh. 5 menit dari Kaisergruft.","warn":"Jam buka 24 Des belum dicek.","hours":"Biasanya toko setiap hari 08:00–22:00.","src":"Dicek: wien.info (jam biasa).","place":"Gerstner, Kärntner Straße 51, 1010 Wien","by":"Tamariska","dur":60,"cat":"makan"},{"id":"i03","title":"Belvedere + Christmas Village","tag":"gratis","price":0,"desc":"Istana dengan pasar Natal di depannya. Taman dan pasar gratis, museum berbayar.","hours":"Pasar 25 Des: 11:00–20:00. Upper Belvedere 24 Des: 09:00–14:00.","src":"Dicek: pihak ketiga dan wien.info (data tahun lalu).","place":"Schloss Belvedere, Prinz-Eugen-Straße 27, 1030 Wien","wiki":"Belvedere, Vienna","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"i05","title":"Imperial Lights (pertunjukan cahaya)","tag":"berbayar","price":24,"desc":"Pertunjukan cahaya dan musik di taman Schönbrunn. Perlu slot waktu.","hours":"Setiap hari 16:30–22:00, masuk terakhir 20:30. Mulai 24 EUR.","src":"Dicek: situs resmi.","place":"Schönbrunn Palace Park, 1130 Wien","dur":60,"cat":"atraksi"},{"id":"i06","title":"Kunsthistorisches Museum","tag":"berbayar","price":22,"desc":"Museum seni besar dengan koleksi Habsburg.","hours":"24 Des: 10:00–15:00. Tiket 22 EUR online.","src":"Dicek: situs resmi.","place":"Kunsthistorisches Museum, Maria-Theresien-Platz, 1010 Wien","wiki":"Kunsthistorisches Museum","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"i07","title":"Naturhistorisches Museum","tag":"berbayar","price":null,"desc":"Museum sejarah alam, di seberang Kunsthistorisches Museum.","hours":"Jam dan harga belum dicek.","src":"","place":"Naturhistorisches Museum, Burgring 7, 1010 Wien","wiki":"Natural History Museum, Vienna","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"i08","title":"Rumah Beethoven (Pasqualatihaus)","tag":"berbayar","price":null,"desc":"Salah satu rumah Beethoven, dekat Votivkirche. Wina punya banyak rumah komponis (Schubert, Strauss, Beethoven).","hours":"Jam dan harga belum dicek.","src":"","place":"Beethoven Pasqualatihaus, Mölker Bastei 8, 1010 Wien","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"i09","title":"Johann Strauss Museum","tag":"berbayar","price":null,"desc":"Museum Johann Strauss.","hours":"Tahun lalu tutup 24 Des, buka 25 Des 10:00–18:00.","src":"Dicek: daftar Vienna Pass (data tahun lalu).","place":"Johann Strauss Museum Wien","by":"Tamariska","dur":60,"cat":"atraksi"},{"id":"i10","title":"Albertina","tag":"berbayar","price":19.9,"desc":"Museum seni di sebelah Staatsoper.","hours":"23 Des: 10:00–21:00. 24 Des: 10:00–14:00.","src":"Dicek: situs resmi.","place":"Albertina, Albertinaplatz 1, 1010 Wien","wiki":"Albertina","dur":60,"cat":"atraksi"},{"id":"i11","title":"Haus der Musik","tag":"berbayar","price":20,"desc":"Museum suara dan musik yang interaktif. Buka sampai malam.","hours":"24 Des: 10:00–18:00.","src":"Dicek: wien.info.","place":"Haus der Musik, Seilerstätte 30, 1010 Wien","dur":60,"cat":"atraksi"},{"id":"i12","title":"Café Central","tag":"berbayar","price":null,"desc":"Kafe bersejarah yang terkenal, dekat Hofburg.","hours":"Jam liburan belum dicek.","src":"","place":"Café Central, Herrengasse 14, 1010 Wien","dur":60,"cat":"makan"},{"id":"i13","title":"Demel","tag":"berbayar","price":null,"desc":"Toko kue kerajaan klasik.","hours":"Jam liburan belum dicek.","src":"","place":"Demel, Kohlmarkt 14, 1010 Wien","dur":60,"cat":"makan"},{"id":"i14","title":"Konser Advent di Stephansdom (23 Des 20:30)","tag":"berbayar","price":null,"desc":"Konser Mozart, Bach, Schubert dan lagu Natal di dalam katedral. Alternatif malam 23 Des menggantikan Freyung/Votivkirche.","hours":"Rab 23 Des 20:30. Harga belum dicek, perlu tiket.","src":"Dicek: wien.info.","place":"Stephansdom, Stephansplatz 3, 1010 Wien","dur":60,"cat":"acara"},{"id":"i18","title":"Weihnachtsmarkt Spittelberg","tag":"gratis","price":0,"desc":"Pasar Natal di gang-gang kecil bergaya Biedermeier, konsep ramah lingkungan. 23 Des hari terakhir.","hours":"Sen–Jum 14:00–21:30.","src":"Dicek: wien.orf.at.","place":"Spittelberggasse, 1070 Wien","dur":60,"cat":"pasar"},{"id":"i15","title":"Makan: Chen's (Chinese)","tag":"berbayar","price":null,"desc":"Rekomendasi Tamariska untuk makanan Chinese.","hours":"Alamat dan jam belum dicek.","src":"","place":"Chen's Wien","by":"Tamariska","dur":60,"cat":"makan"},{"id":"i16","title":"Makan: Tofu and Chilli (Chinese)","tag":"berbayar","price":null,"desc":"Alternatif makanan Chinese.","hours":"Alamat dan jam belum dicek.","src":"","place":"Tofu and Chilli Wien","by":"Tamariska","dur":60,"cat":"makan"},{"id":"i17","title":"Makan: All Reis (Thai)","tag":"berbayar","price":null,"desc":"Rekomendasi untuk makanan Thai.","hours":"Alamat dan jam belum dicek.","src":"","place":"All Reis Wien","by":"Tamariska","dur":60,"cat":"makan"}]}],"votes":{},"deleted":[]}</script>
+<script>
+// Fungsi render murni (tanpa DOM) — dipakai di browser dan untuk pre-render statis
+var STAY = {
+  name: "Cozy & New with Balcony View",
+  address: "Martinstraße 19, 1180 Wien (Währing)",
+  place: "Martinstraße 19, 1180 Wien",
+  checkin: "Rab 23 Des, mulai 15:00",
+  checkout: "Jum 25 Des, paling lambat 10:00",
+  guests: 5,
+  total: 305.40
+};
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function eur(n) {
+  if (n == null || isNaN(n)) return "";
+  var r = Math.round(n * 100) / 100;
+  return (r % 1 === 0 ? String(r) : r.toFixed(2).replace(".", ",")) + " EUR";
+}
+function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+function routeUrl(day) {
+  var pts = day.stops.filter(function (s) { return s.place; }).map(function (s) { return s.place; });
+  var uniq = [];
+  pts.forEach(function (p) { if (uniq[uniq.length - 1] !== p) uniq.push(p); });
+  if (uniq.length < 2) return null;
+  var u = "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(uniq[0]) +
+    "&destination=" + encodeURIComponent(uniq[uniq.length - 1]);
+  var mid = uniq.slice(1, -1).slice(0, 8);
+  if (mid.length) u += "&waypoints=" + encodeURIComponent(mid.join("|"));
+  return u;
+}
+var TAGS = { gratis: "Gratis", berbayar: "Berbayar", cek: "Cek dulu" };
+
+function dayCost(day) {
+  var t = 0, unknown = 0;
+  day.stops.forEach(function (s) {
+    if (s.tag === "berbayar" && (s.price == null || s.price === "")) unknown++;
+    else t += Number(s.price) || 0;
+  });
+  return { total: t, unknown: unknown };
+}
+function versionCost(v) {
+  var t = 0, unknown = 0;
+  v.days.forEach(function (d) { var c = dayCost(d); t += c.total; unknown += c.unknown; });
+  return { total: t, unknown: unknown, stay: STAY.total / STAY.guests };
+}
+function stopCount(v) { return v.days.reduce(function (a, d) { return a + d.stops.length; }, 0); }
+
+function stopCard(s, o) {
+  o = o || {};
+  var edit = o.edit, isIdea = o.idea;
+  var h = '<article class="stop' + (isIdea ? " idea" : "") + '" data-id="' + esc(s.id) + '">';
+  if (!isIdea) h += '<div class="time">' + esc(s.time || "–") + "</div>";
+  h += '<div class="card">';
+  if (s.wiki) h += '<figure class="photo" hidden data-wiki="' + esc(s.wiki) + '" data-alt="' + esc(s.title) + '"></figure>';
+  h += '<div class="body"><div class="head"><h3>' + esc(s.title) + '</h3><span class="tag ' + esc(s.tag || "cek") + '">' +
+    esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></div>";
+  if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
+  if (s.desc) h += "<p>" + esc(s.desc) + "</p>";
+  if (s.warn) h += '<p class="warn">' + esc(s.warn) + "</p>";
+  if (s.hours) h += '<p class="hours">' + esc(s.hours) + "</p>";
+  var holiday = /2[45]\.? ?Des|24\.12|25\.12/i.test(s.hours || "");
+  if (holiday || (s.tag === "berbayar" && s.price)) h += '<p class="recheck">⚠ ' +
+    (holiday ? "Jam libur Natal: cek lagi di situs resmi sebelum datang." : "") +
+    (holiday && s.tag === "berbayar" && s.price ? " " : "") +
+    (s.tag === "berbayar" && s.price ? "Harga perkiraan, bisa berubah." : "") + "</p>";
+  if (s.src) h += '<p class="src">' + esc(s.src) + "</p>";
+  if (s.note) h += '<p class="note"><b>Catatan:</b> ' + esc(s.note) + "</p>";
+  h += '<div class="actions">';
+  if (s.place) h += '<a class="btn primary" href="' + esc(mapsUrl(s.place)) + '" target="_blank" rel="noopener">Google Maps</a>';
+  if (isIdea && !edit && !o.static && o.days && o.days.length) {
+    h += '<select class="btn pick" data-act="move-stop" data-id="' + esc(s.id) + '" aria-label="Masukkan ke hari">' +
+      '<option value="">+ Masukkan ke hari…</option>';
+    o.days.forEach(function (d) { h += '<option value="' + esc(d.id) + '">' + esc(d.label) + "</option>"; });
+    h += "</select>";
+  }
+  if (edit) {
+    h += '<button class="btn" data-act="edit-stop" data-id="' + esc(s.id) + '">Ubah</button>';
+    if (o.days && o.days.length) {
+      h += '<select class="btn" data-act="move-stop" data-id="' + esc(s.id) + '" aria-label="Pindahkan">' +
+        '<option value="">' + (isIdea ? "+ Masukkan ke hari…" : "Pindah ke…") + "</option>";
+      o.days.forEach(function (d) { if (d.id !== o.dayId) h += '<option value="' + esc(d.id) + '">' + esc(d.label) + "</option>"; });
+      if (!isIdea) h += '<option value="ideas">Daftar ide</option>';
+      h += "</select>";
+    }
+    h += '<button class="btn danger" data-act="del-stop" data-id="' + esc(s.id) + '">Hapus</button>';
+  }
+  h += "</div></div></div></article>";
+  return h;
+}
+
+function transitUrl(a, b) {
+  return "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b);
+}
+function legRow(prev, s) {
+  if (!s.place) return "";
+  var leg = s.leg || {};
+  var fromHome = !prev && leg.from === "home";
+  var origin = fromHome ? STAY.place : (prev && prev.place);
+  if (!origin || origin === s.place) return "";
+  var valid = fromHome || (prev && leg.from === prev.id);
+  var parts = [];
+  if (valid && leg.walk) parts.push("🚶 " + esc(leg.walk));
+  if (valid && leg.transit) parts.push("🚇 " + esc(leg.transit));
+  return '<div class="leg">' + (parts.length ? parts.join("<br>") + " · " : "") +
+    '<a href="' + esc(transitUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute transportasi umum</a></div>';
+}
+
+function dayPanel(v, day, o) {
+  o = o || {};
+  var c = dayCost(day);
+  var h = '<header class="dayhead"><h2>' + esc(day.title) + "</h2>";
+  if (day.sub) h += '<p class="sub">' + esc(day.sub) + "</p>";
+  if (day.tip) h += '<p class="tip">' + esc(day.tip) + "</p>";
+  h += '<div class="actions">';
+  var r = routeUrl(day);
+  if (r) h += '<a class="btn primary" href="' + esc(r) + '" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a>';
+  if (o.edit) h += '<button class="btn" data-act="edit-day" data-day="' + esc(day.id) + '">Ubah judul & catatan hari</button>';
+  h += '</div><p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" +
+    (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p></header>";
+  h += '<div class="stops">';
+  if (!day.stops.length) h += '<p class="empty">Belum ada tempat.</p>';
+  day.stops.forEach(function (s, i) {
+    h += legRow(i ? day.stops[i - 1] : null, s);
+    h += stopCard(s, { edit: o.edit, days: v.days, dayId: day.id });
+  });
+  h += "</div>";
+  if (!o.static) {
+    h += '<div class="addrow">';
+    if (v.ideas.length) h += '<button class="btn add" data-act="pick-idea" data-day="' + esc(day.id) + '">+ Pilih dari daftar ide</button>';
+    if (o.edit) h += '<button class="btn add" data-act="add-stop" data-day="' + esc(day.id) + '">+ Tambah tempat baru</button>';
+    h += "</div>";
+  }
+  return h;
+}
+
+function ideasPanel(v, o) {
+  o = o || {};
+  var h = '<header class="dayhead"><h2>Daftar ide</h2><p class="sub">Tempat cadangan. ' +
+    (o.static ? "" : "Pilih “+ Masukkan ke hari…” untuk memasukkan ke jadwal versi kamu, atau tambah ide baru.") + "</p></header>";
+  h += '<div class="stops">';
+  if (!v.ideas.length) h += '<p class="empty">Daftar ide kosong.</p>';
+  v.ideas.forEach(function (s) { h += stopCard(s, { edit: o.edit, idea: true, days: v.days, dayId: "ideas", static: o.static }); });
+  h += "</div>";
+  if (!o.static) h += '<button class="btn add" data-act="add-stop" data-day="ideas">+ Tambah ide baru</button>';
+  return h;
+}
+
+function stayCard() {
+  return '<details class="stay"><summary><b>Penginapan:</b> ' + esc(STAY.name) + "</summary>" +
+    "<ul><li>" + esc(STAY.address) + ". Stasiun terdekat: U6 Alser Straße / Michelbeuern-AKH.</li>" +
+    "<li>Check-in: " + esc(STAY.checkin) + ". Check-out: " + esc(STAY.checkout) + ".</li>" +
+    "<li>" + STAY.guests + " orang, total " + eur(STAY.total) + " (sekitar " + eur(STAY.total / STAY.guests) + " per orang).</li>" +
+    "<li>Batal gratis sampai 17 Des 23:59. Setelah itu biaya 275,40 EUR. Tanggal tidak bisa diubah.</li>" +
+    "<li>Wajib kabari host jam kedatangan (nomornya ada di konfirmasi Booking). Tidak ada parkir. WiFi gratis.</li></ul>" +
+    '<a class="btn primary" href="' + esc(mapsUrl(STAY.place)) + '" target="_blank" rel="noopener">Google Maps</a></details>';
+}
+
+function staticPage(v) {
+  var h = '<div class="static-note">Mode lihat saja. Untuk mengedit dan membandingkan versi, buka file ini di browser (Chrome/Safari) atau laptop.</div>';
+  h += stayCard();
+  v.days.forEach(function (d) { h += '<section class="panel">' + dayPanel(v, d, { static: true }) + "</section>"; });
+  h += '<section class="panel">' + ideasPanel(v, { static: true }) + "</section>";
+  return h;
+}
+
+if (typeof module !== "undefined") module.exports = { staticPage: staticPage };
+
+// ---------- Kalender (gaya Google Calendar) ----------
+var CAL = { start: 7 * 60, end: 24 * 60, px: 1.25 }; // px per menit
+function toMin(t) { if (!t || !/^\d{1,2}:\d{2}$/.test(t)) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+function fromMin(m) { m = Math.max(0, Math.min(m, 24 * 60 - 1)); var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
+var CATS = [["atraksi", "Atraksi"], ["makan", "Makan & kopi"], ["pasar", "Pasar Natal"], ["perjalanan", "Perjalanan"], ["acara", "Acara"], ["bebas", "Bebas / opsional"]];
+function catOf(s) {
+  if (s.cat && CATS.some(function (c) { return c[0] === s.cat; })) return s.cat;
+  var t = s.title || "";
+  if (/tiba|koper|check-?out|check-?in|berangkat|pulang|bandara|stasiun/i.test(t)) return "perjalanan";
+  if (/makan|sarapan|kopi|caf[eé]|kue|brunch|dinner|lunch|schnitzel|restoran/i.test(t)) return "makan";
+  if (/pasar|markt|christkindl|weihnachts/i.test(t)) return "pasar";
+  if (/bebas|opsional|santai/i.test(t)) return "bebas";
+  return "atraksi";
+}
+function legendHTML() {
+  return '<div class="legend">' + CATS.map(function (c) { return '<span class="lg c-' + c[0] + '">' + c[1] + "</span>"; }).join("") + "</div>";
+}
+var DAYNAME = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+function dayName(d) {
+  var p = (d.date || "").split("-");
+  if (p.length !== 3) return { name: d.label, date: "" };
+  var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return { name: DAYNAME[dt.getUTCDay()], date: p[2] + "." + p[1] + "." };
+}
+function durOf(s) { return Math.max(15, Number(s.dur) || 60); }
+
+function layoutDay(stops) {
+  var ev = stops.filter(function (s) { return toMin(s.time) != null; })
+    .map(function (s) { var a = toMin(s.time); return { s: s, a: a, b: a + durOf(s) }; })
+    .sort(function (x, y) { return x.a - y.a || y.b - x.b; });
+  var groups = [], g = null, gEnd = -1;
+  ev.forEach(function (e) {
+    if (!g || e.a >= gEnd) { g = []; groups.push(g); gEnd = e.b; } else gEnd = Math.max(gEnd, e.b);
+    g.push(e);
+  });
+  groups.forEach(function (grp) {
+    var lanes = [];
+    grp.forEach(function (e) {
+      var i = 0; while (lanes[i] != null && lanes[i] > e.a) i++;
+      lanes[i] = e.b; e.lane = i;
+    });
+    grp.forEach(function (e) { e.lanes = lanes.length; });
+  });
+  return ev;
+}
+
+function evHTML(e, prev) {
+  var s = e.s, top = (e.a - CAL.start) * CAL.px, h = Math.max(18, (Math.min(e.b, CAL.end) - e.a) * CAL.px - 2);
+  var w = 100 / e.lanes, left = e.lane * w;
+  var small = h < 40;
+  var leg = s.leg && prev && s.leg.from === prev.id && s.leg.transit ? " 🚇" : "";
+  var big = h >= 58;
+  var price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
+  return '<div class="ev c-' + catOf(s) + (small ? " small" : "") + '" data-id="' + esc(s.id) + '" tabindex="0" role="button"' +
+    ' style="top:' + (top + 1) + 'px;height:' + (h - 2) + 'px;left:calc(' + left + '% + 3px);width:calc(' + w + '% - 6px)"' +
+    ' title="' + esc(s.time + "–" + fromMin(e.b) + " " + s.title) + '">' +
+    (small ? '<div class="evt"><span class="evtime">' + esc(s.time) + "</span> " + esc(s.title) + leg + "</div>"
+      : (function () {
+          var avail = (h - 2) - 12 - 15, lines = Math.max(1, Math.floor(avail / 16.5));
+          var showP = price && big && (avail - 16) / 16.5 >= 1.5;
+          if (showP) lines = Math.max(1, Math.floor((avail - 16) / 16.5));
+          return '<div class="evtime">' + esc(s.time) + "–" + fromMin(e.b) + leg + '</div><div class="evt" style="-webkit-line-clamp:' + lines + '">' + esc(s.title) + "</div>" +
+            (showP ? '<div class="evp">' + price + "</div>" : "");
+        })()) +
+    '<div class="rs" title="Tarik untuk ubah durasi"></div></div>';
+}
+
+function calRange(v) {
+  var lo = 7 * 60, hi = 24 * 60;
+  v.days.forEach(function (d) { d.stops.forEach(function (s) {
+    var a = toMin(s.time); if (a == null) return;
+    lo = Math.min(lo, Math.floor(a / 60) * 60);
+  }); });
+  CAL.start = lo; CAL.end = hi;
+}
+function calendarHTML(v) {
+  calRange(v);
+  var H = (CAL.end - CAL.start) * CAL.px;
+  var h = legendHTML() + '<div class="planner"><div class="cal"><div class="calhead"><div class="gut"></div>';
+  v.days.forEach(function (d) {
+    var untimed = d.stops.filter(function (s) { return toMin(s.time) == null; });
+    var dn = dayName(d);
+    h += '<div class="dh" data-col="' + esc(d.id) + '"><div class="dhl"><span class="dname">' + esc(dn.name) + '</span> <button class="link" data-act="day-info" data-day="' + esc(d.id) + '">info</button></div>' +
+      '<div class="ddate">' + esc(dn.date) + "</div>" +
+      '<div class="dhs">' + esc(d.sub || "") + "</div>" +
+      (untimed.length ? '<div class="untimed">' + untimed.map(function (s) {
+        return '<div class="ev chip c-' + catOf(s) + '" data-id="' + esc(s.id) + '" role="button" tabindex="0">' + esc(s.title) + "</div>";
+      }).join("") + "</div>" : "") + "</div>";
+  });
+  h += '</div><div class="calbody"><div class="hours" style="height:' + H + 'px">';
+  for (var m = CAL.start; m < CAL.end; m += 60) h += '<div class="hr" style="top:' + (m - CAL.start) * CAL.px + 'px">' + fromMin(m) + "</div>";
+  h += "</div>";
+  v.days.forEach(function (d) {
+    h += '<div class="daycol" data-col="' + esc(d.id) + '" style="height:' + H + 'px;background-size:100% ' + 60 * CAL.px + 'px">';
+    var ev = layoutDay(d.stops), byStart = ev.slice().sort(function (x, y) { return x.a - y.a; });
+    byStart.forEach(function (e, i) { h += evHTML(e, i ? byStart[i - 1].s : null); });
+    h += "</div>";
+  });
+  h += "</div></div>";
+  h += '<aside class="ideas" data-col="ideas"><div class="ideahead"><h3>Ide</h3><button class="btn" data-act="add-idea">+ Tambah ide</button></div>' +
+    '<p class="hint">Tarik ide ke kalender. Tarik blok dari kalender ke sini untuk menyimpannya sebagai ide.</p><div class="idealist">';
+  if (!v.ideas.length) h += '<p class="empty">Belum ada ide.</p>';
+  v.ideas.forEach(function (s) {
+    h += '<div class="idea c-' + catOf(s) + '" data-id="' + esc(s.id) + '" role="button" tabindex="0"><b>' + esc(s.title) + "</b>" +
+      (s.price ? ' <span class="evp">' + eur(Number(s.price)) + "</span>" : "") + (s.by ? '<span class="by"> · ' + esc(s.by) + "</span>" : "") + "</div>";
+  });
+  h += "</div></aside></div>";
+  return h;
+}
+
+function detailHTML(v, s) {
+  var day = null, prev = null;
+  v.days.forEach(function (d) {
+    var arr = d.stops.filter(function (x) { return toMin(x.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
+    var i = arr.indexOf(s); if (i >= 0) { day = d; prev = i ? arr[i - 1] : null; }
+  });
+  var a = toMin(s.time);
+  var h = '<p class="sub">' + (day ? esc(day.title) + " · " : "Daftar ide · ") + (a != null ? esc(s.time) + "–" + fromMin(a + durOf(s)) : "tanpa jam") +
+    ' · <span class="lg c-' + catOf(s) + '">' + esc((CATS.find(function (c) { return c[0] === catOf(s); }) || [0, ""])[1]) + '</span> · <span class="tag ' + esc(s.tag || "cek") + '">' + esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></p>";
+  if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
+  if (s.desc) h += "<p>" + esc(s.desc) + "</p>";
+  if (s.warn) h += '<p class="warn">' + esc(s.warn) + "</p>";
+  if (s.hours) h += '<p class="hours">' + esc(s.hours) + "</p>";
+  var holiday = /2[45]\.? ?Des|24\.12|25\.12/i.test(s.hours || "");
+  if (holiday || (s.tag === "berbayar" && s.price)) h += '<p class="recheck">⚠ ' + (holiday ? "Jam libur Natal: cek lagi di situs resmi sebelum datang. " : "") +
+    (s.tag === "berbayar" && s.price ? "Harga perkiraan, bisa berubah." : "") + "</p>";
+  if (s.src) h += '<p class="src">' + esc(s.src) + "</p>";
+  if (s.note) h += '<p class="note"><b>Catatan:</b> ' + esc(s.note) + "</p>";
+  if (day) h += legRow(prev, s).replace('class="leg"', 'class="leg inline"');
+  h += '<div class="actions">';
+  if (s.place) h += '<a class="btn primary" href="' + esc(mapsUrl(s.place)) + '" target="_blank" rel="noopener">Google Maps</a>';
+  h += '<button type="button" class="btn" data-act="edit-stop" data-id="' + esc(s.id) + '">Ubah</button>';
+  if (day) h += '<button type="button" class="btn" data-act="to-ideas" data-id="' + esc(s.id) + '">Pindah ke Ide</button>';
+  h += '<button type="button" class="btn danger" data-act="del-stop" data-id="' + esc(s.id) + '">Hapus</button></div>';
+  return h;
+}
+
+function dayInfoHTML(v, d) {
+  var c = dayCost(d), r = routeUrl(d);
+  return (d.sub ? '<p class="sub">' + esc(d.sub) + "</p>" : "") + (d.tip ? '<p class="tip">' + esc(d.tip) + "</p>" : "") +
+    '<p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" + (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p>" +
+    '<div class="actions">' + (r ? '<a class="btn primary" href="' + esc(r) + '" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a>' : "") +
+    '<button type="button" class="btn" data-act="edit-day" data-day="' + esc(d.id) + '">Ubah judul & catatan</button></div>';
+}
+
+</script>
+<script>
+(function () {
+  var KEY = "itinerary-wina-natal-2026", ME_KEY = "vienna-trip-2026-me";
+  var ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  var canStore = true;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { canStore = false; return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { canStore = false; } }
+
+  var seed = JSON.parse(document.getElementById("seed").textContent);
+  var store = { versions: {}, votes: {}, deleted: [] };
+  var me = lsGet(ME_KEY) || "";
+  var ui = { vid: null, tab: "board", cmp: null };
+
+  function now() { return new Date().toISOString(); }
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function merge(payload) {
+    var added = 0, updated = 0;
+    (payload.deleted || []).forEach(function (id) {
+      if (store.deleted.indexOf(id) < 0) store.deleted.push(id);
+      delete store.versions[id];
+    });
+    var incoming = payload.versions || [];
+    if (!Array.isArray(incoming)) incoming = Object.keys(incoming).map(function (k) { return incoming[k]; });
+    incoming.forEach(function (v) {
+      if (!v || !v.id || !v.days || store.deleted.indexOf(v.id) >= 0) return;
+      var cur = store.versions[v.id];
+      if (!cur) { store.versions[v.id] = v; added++; }
+      else if ((v.updated || "") > (cur.updated || "")) { store.versions[v.id] = v; updated++; }
+    });
+    var votes = payload.votes || {};
+    Object.keys(votes).forEach(function (vid) {
+      var a = store.votes[vid] || (store.votes[vid] = []);
+      votes[vid].forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); });
+    });
+    return { added: added, updated: updated };
+  }
+  function save() { lsSet(KEY, JSON.stringify(store)); if (typeof schedulePush === "function") schedulePush(); }
+  function payload(onlyVid) {
+    return {
+      app: "vienna-trip-2026", v: 1,
+      versions: onlyVid ? [store.versions[onlyVid]] : list(),
+      votes: store.votes, deleted: store.deleted
+    };
+  }
+  function list() {
+    return Object.keys(store.versions).map(function (k) { return store.versions[k]; })
+      .sort(function (a, b) { return a.id === "v-dasar" ? -1 : b.id === "v-dasar" ? 1 : (a.created < b.created ? -1 : 1); });
+  }
+  function cur() { return store.versions[ui.vid]; }
+  function touch(v) { v.updated = now(); save(); }
+  function sortStops(day) {
+    day.stops.sort(function (a, b) { return (a.time || "99") < (b.time || "99") ? -1 : (a.time || "99") > (b.time || "99") ? 1 : 0; });
+  }
+  function findStop(v, id) {
+    for (var i = 0; i < v.days.length; i++) {
+      var j = v.days[i].stops.findIndex(function (s) { return s.id === id; });
+      if (j >= 0) return { arr: v.days[i].stops, idx: j, day: v.days[i] };
+    }
+    var k = v.ideas.findIndex(function (s) { return s.id === id; });
+    return k >= 0 ? { arr: v.ideas, idx: k, day: null } : null;
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return iso; }
+  }
+
+  // ---------- nama ----------
+  function ensureName(cb) {
+    if (me) return cb();
+    askText("Nama kamu", "Nama (dipakai untuk nama versi)", "", function (n) {
+      me = n.slice(0, 30); lsSet(ME_KEY, me); cb();
+    });
+  }
+  function askText(title, label, def, cb) {
+    openDialog(title, '<label>' + esc(label) + '<input name="ask" value="' + esc(def) + '" autocomplete="off"></label><p id="dlgerr" class="warnt"></p>',
+      function () { var n = formVals().ask; if (!n) { $("#dlgerr").textContent = "Wajib diisi."; return false; } cb(n); });
+  }
+  function askConfirm(title, msg, label, cb) {
+    openDialog(title, "<p>" + esc(msg) + "</p>", function () { cb(); }, label);
+  }
+
+  // ---------- render ----------
+  var $ = function (s) { return document.querySelector(s); };
+  function render() {
+    var v = cur();
+    if (!v) { ui.vid = list()[0].id; v = cur(); }
+    var mine = v.author === me;
+    // bar
+    var opts = list().map(function (x) {
+      var n = (store.votes[x.id] || []).length;
+      return '<option value="' + esc(x.id) + '"' + (x.id === ui.vid ? " selected" : "") + ">" +
+        esc(x.name) + " — " + esc(x.author) + "</option>";
+    }).join("");
+    $("#bar").innerHTML =
+      '<label class="vsel">Versi <select data-act="pick">' + opts + "</select></label>" +
+      '<div class="barbtns">' +
+      '<button class="btn" data-act="new-version">Buat versi baru</button>' +
+      '<button class="btn ' + (cloud.on ? "" : "primary") + '" data-act="share-html">' + (cloud.on ? "Unduh cadangan" : "Kirim file") + "</button></div>" +
+      '<p class="who"><span id="syncst">' + statusText() + "</span></p>" +
+      '<p class="who">Kamu: <b>' + (me ? esc(me) : "belum isi nama") + '</b> <button class="link" data-act="rename-me">ganti</button>' +
+      (canStore ? "" : ' · <span class="warnt">Browser ini tidak bisa menyimpan. Tekan “Kirim file” sebelum menutup.</span>') + "</p>";
+
+    $("#vinfo").innerHTML =
+      '<div class="vhead"><div><h2>' + esc(v.name) + '</h2><p class="sub">oleh ' + esc(v.author) +
+      " · diubah " + esc(fmtDate(v.updated)) + "</p>" + (v.note ? '<p class="vnote">' + esc(v.note) + "</p>" : "") + "</div>" +
+      (mine ? '<div class="actions"><button class="btn" data-act="edit-version">Ubah nama</button>' +
+        (v.id !== "v-dasar" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div>" : "") + "</div>";
+
+    var tabs = [["board", "Itinerary"], ["compare", "Bandingkan"], ["help", "Cara pakai"]];
+    if (!tabs.some(function (t) { return t[0] === ui.tab; })) ui.tab = "board";
+    $("#tabs2").innerHTML = '<div class="trow sec">' + tabs.map(function (t) {
+      return '<button role="tab" aria-selected="' + (t[0] === ui.tab) + '" data-act="tab" data-tab="' + t[0] + '">' + esc(t[1]) + "</button>";
+    }).join("") + "</div>";
+
+    var html;
+    if (ui.tab === "board") html = '<p class="calhint">' + (mine ? "" : "Ini versi " + esc(v.author) + ". Begitu kamu mengubah sesuatu, otomatis dibuat salinan atas nama kamu. ") +
+      "Tarik blok untuk pindah jam/hari · tarik ujung bawah untuk ubah durasi · klik slot kosong untuk tambah · klik blok untuk detail.</p>" + calendarHTML(v);
+    else if (ui.tab === "compare") html = compareHTML();
+    else html = $("#helptpl").innerHTML;
+    $("#panel").innerHTML = html;
+    document.body.classList.toggle("wide", ui.tab === "board");
+
+    var c = versionCost(v);
+    $("#cost").innerHTML = "<h2>Perkiraan biaya per orang (versi ini)</h2><table>" +
+      "<tr><td>Tiket & makan yang diberi harga</td><td>" + eur(c.total) + "</td></tr>" +
+      "<tr><td>Apartemen (305,40 EUR ÷ 5)</td><td>" + eur(c.stay) + "</td></tr>" +
+      "<tr><td>Total</td><td>≈ " + eur(c.total + c.stay) + "</td></tr></table>" +
+      '<p class="sub">' + (c.unknown ? c.unknown + " tempat berbayar belum ada harga. " : "") +
+      "Harga hasil pencarian Google dan situs lain, bisa berubah. Tanpa transport. Alternatif: Sisi Pass 60 EUR (Schönbrunn + Hofburg + Möbelmuseum), lebih murah dari tiket terpisah kalau ke keduanya.</p>";
+  }
+
+  function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function compareHTML() {
+    var all = list();
+    if (!ui.cmp) ui.cmp = all.slice(0, 4).map(function (v) { return v.id; });
+    var sel = all.filter(function (v) { return ui.cmp.indexOf(v.id) >= 0; });
+    var h = '<header class="dayhead"><h2>Bandingkan versi</h2><p class="sub">Pilih sampai 4 versi. Tempat bertanda ★ hanya ada di satu versi.</p></header>';
+    h += '<div class="checks">' + all.map(function (v) {
+      return '<label><input type="checkbox" data-act="cmp" value="' + esc(v.id) + '"' + (ui.cmp.indexOf(v.id) >= 0 ? " checked" : "") + "> " +
+        esc(v.name) + " — " + esc(v.author) + "</label>";
+    }).join("") + "</div>";
+    if (!sel.length) return h + '<p class="empty">Pilih minimal satu versi.</p>';
+    if (all.length < 2) h += '<p class="tip">Baru ada satu versi. Tekan “Buat versi baru” untuk membuat alternatif.</p>';
+    // ringkasan
+    h += '<div class="cmpwrap"><table class="cmp"><tr><th></th>' + sel.map(function (v) { return "<th>" + esc(v.name) + "<br><small>" + esc(v.author) + "</small></th>"; }).join("") + "</tr>";
+    h += "<tr><td>Jumlah tempat</td>" + sel.map(function (v) { return "<td>" + stopCount(v) + "</td>"; }).join("") + "</tr>";
+    h += "<tr><td>Biaya / orang</td>" + sel.map(function (v) { var c = versionCost(v); return "<td>≈ " + eur(c.total + c.stay) + (c.unknown ? "<br><small>+" + c.unknown + " tanpa harga</small>" : "") + "</td>"; }).join("") + "</tr>";
+    h += "</table></div>";
+    // per hari
+    var days = sel[0].days;
+    days.forEach(function (d0, i) {
+      h += '<h3 class="cmpday">' + esc(d0.title) + '</h3><div class="cmpwrap"><table class="cmp"><tr>';
+      var cols = sel.map(function (v) { return v.days[i] ? v.days[i].stops : []; });
+      var counts = {};
+      cols.forEach(function (st) { var seen = {}; st.forEach(function (s) { var k = norm(s.title); if (!seen[k]) { seen[k] = 1; counts[k] = (counts[k] || 0) + 1; } }); });
+      cols.forEach(function (st) {
+        h += "<td><ol>" + st.map(function (s) {
+          var uniq = sel.length > 1 && counts[norm(s.title)] === 1;
+          return '<li class="' + (uniq ? "uniq" : "") + '"><b>' + esc(s.time || "–") + "</b> " + esc(s.title) + (uniq ? " ★" : "") + "</li>";
+        }).join("") + "</ol>" + (st.length ? "" : '<p class="empty">Kosong</p>') + "</td>";
+      });
+      h += "</tr></table></div>";
+    });
+    return h;
+  }
+
+  // ---------- foto Wikipedia ----------
+  var photoCache = {};
+  function loadPhotos() {
+    document.querySelectorAll(".photo[data-wiki]").forEach(function (fig) {
+      var t = fig.getAttribute("data-wiki");
+      var p = photoCache[t] || (photoCache[t] = fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && j.thumbnail ? j.thumbnail.source.replace(/[0-9]+px-/, "640px-") : null; })
+        .catch(function () { return null; }));
+      p.then(function (src) {
+        if (!src || !fig.isConnected) return;
+        var img = new Image(); img.alt = fig.getAttribute("data-alt") || ""; img.loading = "lazy";
+        img.onload = function () { fig.innerHTML = ""; fig.appendChild(img); var c = document.createElement("figcaption"); c.textContent = "Wikipedia"; fig.appendChild(c); fig.hidden = false; };
+        img.src = src;
+      });
+    });
+  }
+
+  // ---------- aksi ----------
+  function startOwnCopy(fromV, cb) {
+    ensureName(function () {
+    var n = clone(fromV);
+    n.id = uid("v-"); n.author = me; n.created = n.updated = now();
+    n.name = "Versi " + me + (list().filter(function (x) { return x.author === me; }).length ? " " + (list().filter(function (x) { return x.author === me; }).length + 1) : "");
+    n.note = "Disalin dari “" + fromV.name + "” (" + fromV.author + ").";
+    store.versions[n.id] = n; ui.vid = n.id; save();
+    cb(n);
+    });
+  }
+  function needOwn(cb) {
+    var v = cur();
+    ensureName(function () {
+      if (v.author === me) return cb();
+      askConfirm("Buat salinan?", "Versi ini milik " + v.author + ". Buat salinan atas nama kamu supaya bisa diedit?", "Buat salinan", function () { startOwnCopy(v, cb); });
+    });
+  }
+
+  var dlg = $("#dlg"), dlgForm = $("#dlgform");
+  var dlgDone = null, dlgCount = 0;
+  function openDialog(title, bodyHTML, onSave, saveLabel) {
+    $("#dlgtitle").textContent = title;
+    $("#dlgbody").innerHTML = bodyHTML;
+    $("#dlgsave").textContent = saveLabel || "Simpan";
+    $("#dlgsave").hidden = !onSave;
+    dlgDone = onSave; dlgCount++;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  function closeDialog() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); dlgDone = null; }
+  dlg.addEventListener("cancel", function () { setTimeout(render, 0); });
+  dlgForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fn = dlgDone, before = dlgCount;
+    if (!fn) return closeDialog();
+    var ok = fn();
+    if (ok === false) return;
+    if (dlgCount === before) closeDialog();
+    render();
+  });
+  function field(name, label, val, type, extra) {
+    if (type === "textarea") return '<label>' + label + '<textarea name="' + name + '" rows="3">' + esc(val) + "</textarea></label>";
+    if (type === "select") return '<label>' + label + '<select name="' + name + '">' + extra.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === val ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>";
+    return '<label>' + label + '<input name="' + name + '" type="' + (type || "text") + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + "></label>";
+  }
+  function formVals() {
+    var o = {}; new FormData(dlgForm).forEach(function (v, k) { o[k] = String(v).trim(); }); return o;
+  }
+
+  function stopDialog(s, onSave, opts) {
+    openDialog(s.title ? "Ubah tempat" : "Tempat baru",
+      (opts && opts.dayField ? field("day", "Hari", opts.dayField, "select", cur().days.map(function (d) { return [d.id, dayName(d).name + " " + dayName(d).date]; }).concat([["ideas", "Daftar ide"]])) : "") +
+      field("time", "Jam mulai (kosongkan = tanpa jam)", s.time, "time") +
+      field("dur", "Durasi (menit)", s.dur || 60, "number", ' min="15" step="15" inputmode="numeric"') +
+      field("title", "Nama tempat / kegiatan", s.title, "text", ' autocomplete="off"') +
+      field("cat", "Kategori (warna)", catOf(s), "select", CATS) +
+      field("tag", "Tiket", s.tag || "gratis", "select", [["gratis", "Gratis"], ["berbayar", "Berbayar"], ["cek", "Cek dulu"]]) +
+      field("price", "Harga per orang (EUR, kosongkan kalau belum tahu)", s.price == null ? "" : String(s.price).replace(".", ","), "text", ' inputmode="decimal" autocomplete="off"') +
+      field("desc", "Deskripsi", s.desc, "textarea") +
+      field("hours", "Jam buka / info", s.hours, "textarea") +
+      field("place", "Alamat untuk Google Maps", s.place) +
+      field("note", "Catatan untuk grup", s.note, "textarea") + '<p id="dlgerr" class="warnt"></p>',
+      function () {
+        var f = formVals();
+        if (!f.title) { $("#dlgerr").textContent = "Nama tempat wajib diisi."; return false; }
+        var pr = f.price.replace(/eur|€|\s/gi, "").replace(",", ".");
+        var p = pr === "" ? null : Number(pr);
+        if (p != null && (isNaN(p) || p < 0)) { $("#dlgerr").textContent = "Harga harus angka, contoh 12,5"; return false; }
+        var du = parseInt(f.dur, 10); s.dur = isNaN(du) ? 60 : Math.max(15, Math.min(du, 600));
+        s.time = f.time; s.title = f.title; s.tag = f.tag; s.cat = f.cat; s.desc = f.desc; s.hours = f.hours; s.place = f.place; s.note = f.note;
+        if (p !== s.price) { s.price = p; delete s.priceNote; }
+        if (!s.by && me) s.by = me;
+        onSave(s, f.day);
+      });
+  }
+
+  function shareFile(name, text, mime, title) {
+    var blob = new Blob([text], { type: mime });
+    var file;
+    try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: title }).catch(function () { download(blob, name); });
+    }
+    download(blob, name);
+  }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function htmlExport() {
+    var json = JSON.stringify(payload()).replace(/</g, "\\u003c");
+    return ORIGINAL.replace(/(<script type="application\/json" id="seed">)[\s\S]*?(<\/script>)/, function (m, a, b) { return a + json + b; });
+  }
+  function toCode(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return "VIENNA1:" + btoa(bin);
+  }
+  function parseAny(text) {
+    text = String(text || "").trim();
+    if (!text) throw new Error("kosong");
+    if (text.indexOf("VIENNA1:") === 0) {
+      var bin = atob(text.slice(8).replace(/\s/g, "")), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(arr));
+    }
+    if (text[0] === "{") return JSON.parse(text);
+    var m = text.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);
+    if (m) return JSON.parse(m[1]);
+    throw new Error("format");
+  }
+  function doImport(text) {
+    try {
+      var p = parseAny(text);
+      if (!p.versions) throw new Error("format");
+      var r = merge(p); save(); render();
+      return "Berhasil: " + r.added + " versi baru, " + r.updated + " versi diperbarui. Vote ikut digabung.";
+    } catch (e) { return "Gagal membaca. Pastikan itu file HTML/JSON itinerary ini atau kode yang diawali VIENNA1:"; }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (!b || b.tagName === "SELECT" || b.type === "checkbox") return;
+    var act = b.getAttribute("data-act"), v = cur();
+    if (act === "tab") { ui.tab = b.getAttribute("data-tab"); render(); }
+    else if (act === "close-dlg") { closeDialog(); render(); }
+    else if (act === "new-version") { startOwnCopy(v, function () { render(); }); }
+    else if (act === "rename-me") {
+      askText("Ganti nama", "Nama kamu", me, function (n) {
+        var old = me; me = n.slice(0, 30); lsSet(ME_KEY, me);
+        if (old && old !== me) list().forEach(function (x) { if (x.author === old) { x.author = me; x.updated = now(); } });
+        save();
+      });
+    }
+    else if (act === "vote") {
+      if (!me) return;
+      var vid = b.getAttribute("data-vid"), a = store.votes[vid] || (store.votes[vid] = []), i = a.indexOf(me);
+      if (i >= 0) a.splice(i, 1); else a.push(me);
+      save(); render();
+    }
+    else if (act === "edit-stop") {
+      var eid = b.getAttribute("data-id");
+      mutateDialog(function (vv) {
+        var f = findStop(vv, eid); if (!f) return;
+        var cur0 = f.day ? f.day.id : "ideas";
+        stopDialog(f.arr[f.idx], function (s, nd) {
+          if (nd && nd !== cur0) {
+            var g = findStop(vv, eid); var x = g.arr.splice(g.idx, 1)[0];
+            if (nd === "ideas") vv.ideas.push(x); else vv.days.find(function (d) { return d.id === nd; }).stops.push(x);
+          }
+          vv.days.forEach(sortStops); touch(vv);
+        }, { dayField: cur0 });
+      });
+    }
+    else if (act === "del-stop") {
+      var did0 = b.getAttribute("data-id");
+      mutateDialog(function (vv) {
+        var g = findStop(vv, did0); if (!g) return;
+        askConfirm("Hapus tempat?", "Hapus “" + g.arr[g.idx].title + "”?", "Hapus", function () { g.arr.splice(g.idx, 1); touch(vv); });
+      });
+    }
+    else if (act === "to-ideas") {
+      var tid = b.getAttribute("data-id"); closeDialog();
+      mutate(function (vv) { var g = findStop(vv, tid); if (g) vv.ideas.push(g.arr.splice(g.idx, 1)[0]); });
+    }
+    else if (act === "add-idea") {
+      mutateDialog(function (vv) {
+        var s = { id: uid("s"), time: "", dur: 60, title: "", tag: "gratis", price: 0 };
+        stopDialog(s, function () { s.time = ""; vv.ideas.push(s); touch(vv); });
+      });
+    }
+    else if (act === "day-info") {
+      var di = v.days.find(function (x) { return x.id === b.getAttribute("data-day"); });
+      openDialog(di.title, dayInfoHTML(v, di), null);
+    }
+    else if (act === "edit-day") {
+      var dd = b.getAttribute("data-day");
+      mutateDialog(function (vv) {
+        var d = vv.days.find(function (x) { return x.id === dd; });
+        openDialog("Ubah hari", field("title", "Judul", d.title) + field("sub", "Tema", d.sub) + field("tip", "Catatan hari", d.tip, "textarea"),
+          function () { var f = formVals(); d.title = f.title || d.title; d.sub = f.sub; d.tip = f.tip; touch(vv); });
+      });
+    }
+    else if (act === "edit-version") {
+      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea"),
+        function () { var f = formVals(); v.name = f.name || v.name; v.note = f.note; touch(v); });
+    }
+    else if (act === "del-version") {
+      askConfirm("Hapus versi?", "Hapus versi “" + v.name + "”?", "Hapus", function () {
+        store.deleted.push(v.id); delete store.versions[v.id]; delete store.votes[v.id];
+        ui.vid = "v-dasar"; save();
+      });
+    }
+    else if (act === "open-share") {
+      openDialog("Bagikan ke grup",
+        '<p>Pilih salah satu:</p>' +
+        '<button type="button" class="btn primary wide" data-act="share-html">Kirim file HTML (semua versi)</button>' +
+        '<p class="sub">Paling gampang. File berisi semua versi dan vote yang ada di HP kamu. Teman cukup buka file terbaru, atau impor ke file mereka.</p>' +
+        '<button type="button" class="btn wide" data-act="copy-code">Salin kode versi ini</button>' +
+        '<p class="sub">Kode teks untuk ditempel di chat WhatsApp. Teman menempelnya di “Impor”.</p>' +
+        '<p id="sharemsg" class="ok"></p>', null);
+    }
+    else if (act === "share-html") {
+      var d8 = new Date().toISOString().slice(0, 10);
+      shareFile("Itinerary_Wina_Natal_2026_" + d8 + ".html", htmlExport(), "text/html", "Itinerary Wina");
+    }
+    else if (act === "copy-code") {
+      var code = toCode(payload(ui.vid));
+      var msg = $("#sharemsg");
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+        .then(function () { msg.textContent = "Kode disalin. Tempel di chat grup."; })
+        .catch(function () { msg.innerHTML = 'Salin manual:<textarea rows="4" readonly>' + esc(code) + "</textarea>"; });
+    }
+    else if (act === "open-import") {
+      openDialog("Impor versi teman",
+        '<label>Pilih file dari teman (.html atau .json)<input type="file" id="impfile" accept=".html,.htm,.json,.txt,text/html,application/json"></label>' +
+        '<label>atau tempel kode (VIENNA1:…)<textarea id="impcode" rows="4"></textarea></label>' +
+        '<button type="button" class="btn primary wide" data-act="do-import">Gabungkan</button><p id="impmsg" class="ok"></p>' +
+        '<p class="sub">Versi yang sama akan diambil yang paling baru. Tidak ada yang tertimpa versi lama.</p>', null);
+    }
+    else if (act === "do-import") {
+      var fi = $("#impfile"), out = $("#impmsg");
+      if (fi.files && fi.files[0]) fi.files[0].text().then(function (t) { out.textContent = doImport(t); });
+      else out.textContent = doImport($("#impcode").value);
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target, act = t.getAttribute && t.getAttribute("data-act");
+    if (act === "pick") { ui.vid = t.value; render(); }
+    else if (act === "cmp") {
+      var id = t.value;
+      if (t.checked) { if (ui.cmp.length >= 4) { t.checked = false; return; } ui.cmp.push(id); }
+      else ui.cmp = ui.cmp.filter(function (x) { return x !== id; });
+      render();
+    }
+  });
+
+  // ---------- ubah data (otomatis salin kalau versi orang lain) ----------
+  function mutate(fn) { needOwn(function () { var vv = cur(); fn(vv); vv.days.forEach(sortStops); touch(vv); render(); }); }
+  function mutateDialog(fn) { needOwn(function () { fn(cur()); }); }
+  function openDetail(id) {
+    var v = cur(), f = findStop(v, id); if (!f) return;
+    openDialog(f.arr[f.idx].title, detailHTML(v, f.arr[f.idx]), null);
+  }
+
+  // ---------- drag & drop (pointer: mouse + sentuh) ----------
+  var drag = null;
+  function snap(m) { return Math.round(m / 15) * 15; }
+  function colAt(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].classList.contains("daycol")) return els[i];
+      if (els[i].classList.contains("ideas")) return els[i];
+      if (els[i].classList.contains("dh")) return document.querySelector('.daycol[data-col="' + els[i].getAttribute("data-col") + '"]');
+    }
+    return null;
+  }
+  function clearPreview() { document.querySelectorAll(".preview").forEach(function (p) { p.remove(); }); document.querySelectorAll(".ideas.over").forEach(function (p) { p.classList.remove("over"); }); }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    var el = e.target.closest(".ev, .idea");
+    if (el && e.pointerType === "touch") { drag = { touch: true, id: el.getAttribute("data-id"), x: e.clientX, y: e.clientY, el: el }; return; }
+    if (!el || e.target.closest("button, a, select, input")) return;
+    var v = cur(), f = findStop(v, el.getAttribute("data-id")); if (!f) return;
+    var s = f.arr[f.idx], r = el.getBoundingClientRect();
+    var timed = el.classList.contains("ev") && !el.classList.contains("chip");
+    drag = { id: s.id, el: el, x: e.clientY !== undefined ? e.clientX : 0, y: e.clientY, moved: false,
+      resize: !!e.target.closest(".rs"), dur: durOf(s), start: toMin(s.time), offMin: timed ? (e.clientY - r.top) / CAL.px : 0, title: s.title };
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  function autoScroll() {
+    if (!drag || !drag.moved) return;
+    var y = drag.cy, edge = 70, sp = 0;
+    if (drag.overIdeas) return requestAnimationFrame(autoScroll);
+    if (y < edge) sp = -Math.ceil((edge - y) / 4);
+    else if (y > window.innerHeight - edge) sp = Math.ceil((y - (window.innerHeight - edge)) / 4);
+    if (sp) {
+      var body = document.querySelector(".calbody");
+      if (body) {
+        var r = body.getBoundingClientRect();
+        if (sp < 0 && r.top > 90) sp = 0;                       // jangan lewat atas kalender
+        if (sp > 0 && r.bottom < window.innerHeight - 20) sp = 0; // jangan lewat bawah kalender
+      }
+      if (sp) { window.scrollBy(0, sp); update(drag.cx, drag.cy); }
+    }
+    requestAnimationFrame(autoScroll);
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (drag.touch) { if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 10) drag = null; return; }
+    if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true; drag.el.classList.add("dragging");
+      if (!drag.resize) { drag.ghost = document.createElement("div"); drag.ghost.className = "ghost"; drag.ghost.textContent = drag.title; document.body.appendChild(drag.ghost); }
+      requestAnimationFrame(autoScroll);
+    }
+    e.preventDefault();
+    drag.cx = e.clientX; drag.cy = e.clientY;
+    update(e.clientX, e.clientY);
+  });
+  function update(cx, cy) {
+    var e = { clientX: cx, clientY: cy };
+    if (drag.resize) {
+      var col = drag.el.parentElement.getBoundingClientRect();
+      var end = snap((e.clientY - col.top) / CAL.px + CAL.start);
+      drag.newDur = Math.max(15, Math.min(end, CAL.end) - drag.start);
+      drag.el.style.height = (drag.newDur * CAL.px - 2) + "px";
+      drag.el.querySelector(".evtime").textContent = fromMin(drag.start) + "–" + fromMin(drag.start + drag.newDur);
+      return;
+    }
+    drag.ghost.style.left = (e.clientX + 12) + "px"; drag.ghost.style.top = (e.clientY + 8) + "px";
+    clearPreview(); drag.target = null;
+    var c = colAt(e.clientX, e.clientY);
+    drag.overIdeas = !!(c && c.classList.contains("ideas")) || !!document.elementsFromPoint(e.clientX, e.clientY).some(function (x) { return x.classList && x.classList.contains("ideas"); });
+    if (!c) return;
+    if (c.classList.contains("ideas")) { c.classList.add("over"); drag.target = { col: "ideas" }; return; }
+    var rr = c.getBoundingClientRect();
+    var st = snap((e.clientY - rr.top) / CAL.px - drag.offMin + CAL.start);
+    st = Math.max(CAL.start, Math.min(st, CAL.end - drag.dur));
+    var p = document.createElement("div"); p.className = "preview";
+    p.style.top = ((st - CAL.start) * CAL.px) + "px"; p.style.height = (drag.dur * CAL.px - 2) + "px";
+    p.textContent = fromMin(st) + "–" + fromMin(st + drag.dur);
+    c.appendChild(p);
+    drag.target = { col: c.getAttribute("data-col"), time: fromMin(st) };
+  }
+  function endDrag(e, cancel) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.touch) { if (!cancel) openDetail(d.id); return; }
+    if (d.ghost) d.ghost.remove();
+    clearPreview(); d.el.classList.remove("dragging");
+    if (cancel) return render();
+    if (!d.moved) return openDetail(d.id);
+    if (d.resize) {
+      if (!d.newDur || d.newDur === d.dur) return render();
+      return mutate(function (vv) { var f = findStop(vv, d.id); if (f) f.arr[f.idx].dur = d.newDur; });
+    }
+    if (!d.target) return render();
+    mutate(function (vv) {
+      var f = findStop(vv, d.id); if (!f) return;
+      var s = f.arr.splice(f.idx, 1)[0];
+      if (d.target.col === "ideas") { vv.ideas.push(s); return; }
+      var day = vv.days.find(function (x) { return x.id === d.target.col; });
+      s.time = d.target.time; if (!s.dur) s.dur = 60;
+      day.stops.push(s);
+    });
+  }
+  document.addEventListener("pointerup", function (e) { endDrag(e, false); if (cloud.pending) { cloud.pending = false; render(); } });
+  document.addEventListener("pointercancel", function (e) { endDrag(e, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drag) return endDrag(e, true);
+    var el = e.target.closest && e.target.closest(".ev, .idea");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(el.getAttribute("data-id")); }
+  });
+  // klik slot kosong = tambah tempat
+  document.addEventListener("click", function (e) {
+    var c = e.target.classList && e.target.classList.contains("daycol") ? e.target : null;
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    var st = Math.max(CAL.start, Math.min(Math.floor(((e.clientY - r.top) / CAL.px + CAL.start) / 30) * 30, CAL.end - 60));
+    var col = c.getAttribute("data-col");
+    mutateDialog(function (vv) {
+      var s = { id: uid("s"), time: fromMin(st), dur: 60, title: "", tag: "gratis", price: 0 };
+      stopDialog(s, function () { var day = vv.days.find(function (x) { return x.id === col; }); day.stops.push(s); sortStops(day); touch(vv); });
+    });
+  });
+
+  // ---------- sinkron online (Firebase) ----------
+  var cloud = { on: false, ready: false, status: "lokal", remote: {}, timer: null, pending: false, db: null, F: null, trip: window.TRIP_ID || "wina2026" };
+  function statusText() {
+    return { lokal: "💾 Tersimpan di perangkat ini", conn: "⏳ Menyambung ke server…", ok: "☁️ Tersimpan online, semua orang bisa lihat",
+      saving: "⏳ Menyimpan…", offline: "⚠️ Offline: perubahan disimpan di perangkat dan dikirim saat online lagi",
+      err: "⚠️ Gagal menyimpan online. Perubahan aman di perangkat ini, coba muat ulang halaman." }[cloud.status] || "";
+  }
+  function setStatus(s) { cloud.status = s; var el = document.getElementById("syncst"); if (el) el.textContent = statusText(); }
+  function safeRender() { if (drag) cloud.pending = true; else render(); }
+  function applyRemote(snap) {
+    var changed = false;
+    snap.docs.forEach(function (d) {
+      var x = d.data() || {};
+      cloud.remote[d.id] = { updated: x.updated || "", deleted: !!x.deleted };
+      if (x.deleted) {
+        if (store.versions[d.id] || store.deleted.indexOf(d.id) < 0) {
+          delete store.versions[d.id]; if (store.deleted.indexOf(d.id) < 0) store.deleted.push(d.id); changed = true;
+        }
+        return;
+      }
+      if (store.deleted.indexOf(d.id) >= 0) return;
+      try {
+        var v = JSON.parse(x.json), cv = store.versions[d.id];
+        if (v && v.id && v.days && (!cv || (v.updated || "") > (cv.updated || ""))) { store.versions[d.id] = v; changed = true; }
+      } catch (e) {}
+    });
+    if (changed) {
+      lsSet(KEY, JSON.stringify(store));
+      if (!store.versions[ui.vid]) ui.vid = list()[0].id;
+      safeRender();
+    }
+    cloud.ready = true;
+    schedulePush();
+    if (!navigator.onLine) setStatus("offline");
+    else if (cloud.status !== "saving") setStatus("ok");
+  }
+  function schedulePush() {
+    if (!cloud.on || !cloud.ready) return;
+    clearTimeout(cloud.timer); cloud.timer = setTimeout(push, 400);
+  }
+  function push() {
+    var F = cloud.F, writes = [];
+    list().forEach(function (v) {
+      var r = cloud.remote[v.id];
+      var allowed = v.author === me || v.id === "v-dasar";
+      if (allowed && (!r || r.deleted === false && (v.updated || "") > r.updated)) {
+        writes.push([v.id, { json: JSON.stringify(v), updated: v.updated || now(), author: v.author || "", name: v.name || "", deleted: false }]);
+      }
+    });
+    store.deleted.forEach(function (id) {
+      var r = cloud.remote[id];
+      if (r && !r.deleted) writes.push([id, { json: "", updated: now(), author: me || "", name: "", deleted: true }]);
+    });
+    if (!writes.length) return;
+    setStatus(navigator.onLine ? "saving" : "offline");
+    Promise.all(writes.map(function (w) {
+      cloud.remote[w[0]] = { updated: w[1].updated, deleted: w[1].deleted };
+      return F.setDoc(F.doc(cloud.db, "trips", cloud.trip, "versions", w[0]), w[1]);
+    })).then(function () { setStatus("ok"); }).catch(function (e) {
+      writes.forEach(function (w) { delete cloud.remote[w[0]]; });
+      setStatus("err"); if (window.console) console.warn("sync", e);
+    });
+  }
+  function startCloud() {
+    var cfg = window.FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || location.protocol === "file:") return;
+    cloud.on = true; document.body.classList.add("cloud"); setStatus("conn"); render();
+    import("./firebase-sdk.js").then(function (F) {
+      cloud.F = F;
+      var app = F.initializeApp(cfg), auth = F.getAuth(app);
+      cloud.db = F.getFirestore(app);
+      if (cfg.useEmulator) {
+        F.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+        F.connectFirestoreEmulator(cloud.db, "127.0.0.1", 8085);
+      }
+      return F.signInAnonymously(auth).then(function () {
+        F.onSnapshot(F.collection(cloud.db, "trips", cloud.trip, "versions"), applyRemote, function (e) { setStatus("err"); if (window.console) console.warn("snapshot", e); });
+      });
+    }).catch(function (e) { setStatus("err"); if (window.console) console.warn("cloud", e); });
+    window.addEventListener("offline", function () { setStatus("offline"); });
+    window.addEventListener("online", function () { setStatus("ok"); schedulePush(); });
+  }
+
+  // ---------- mulai ----------
+  merge(seed);
+  var saved = lsGet(KEY);
+  var loadFailed = false;
+  if (saved) { try { merge(JSON.parse(saved)); } catch (e) { loadFailed = true; lsSet(KEY + "-backup-" + Date.now(), saved); } }
+  if (!loadFailed) save();
+  ui.vid = list().some(function (v) { return v.author === me; }) ? list().filter(function (v) { return v.author === me; }).pop().id : list()[0].id;
+  document.body.classList.add("js");
+  $("#app").hidden = false; $("#static").remove();
+  render();
+  startCloud();
+})();
+
+</script>
+</body>
+</html>
