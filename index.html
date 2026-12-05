@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9B72B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F0C546" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <title>Wina 23–25 Desember 2026 · Itinerary grup</title>
 <style>
 :root {
@@ -20,37 +25,44 @@
   }
 }
 * { box-sizing:border-box; }
+html { scroll-padding-top:84px; }
+button, .btn, [role=button], select, summary, label { touch-action:manipulation; -webkit-tap-highlight-color:rgba(35,64,216,.18); }
+.skip { position:absolute; left:8px; top:-80px; z-index:50; padding:10px 14px; border-radius:8px; background:var(--ink); color:var(--paper); font-weight:700; text-decoration:none; }
+.skip:focus-visible { top:8px; }
+#main { scroll-margin-top:84px; }
+#main:focus { outline:none; }
 body { margin:0; background:var(--paper); color:var(--ink);
   font-family:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.5; }
-h1,h2,h3 { font-family:"Fraunces","Iowan Old Style",Georgia,serif; margin:0; line-height:1.15; }
+h1,h2,h3 { text-wrap:balance; font-family:"Fraunces","Iowan Old Style",Georgia,serif; margin:0; line-height:1.15; }
 a { color:var(--link); }
 :focus-visible { outline:3px solid var(--link); outline-offset:2px; }
 .wrap { max-width:1500px; margin:0 auto; padding:0 14px 64px; }
-.hero { background:linear-gradient(135deg,var(--yellow) 0%,#F4CF5E 100%); color:var(--yellow-ink); padding:30px 14px 56px; position:relative; overflow:hidden; }
-.hero::after { content:""; position:absolute; right:-60px; top:-70px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.28); }
-.hero::before { content:""; position:absolute; right:110px; bottom:-90px; width:180px; height:180px; border-radius:50%; background:rgba(20,33,79,.10); }
-.hero .in { max-width:1500px; margin:0 auto; position:relative; z-index:1; }
-.eyebrow { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:4px 11px; border-radius:99px; background:var(--navy); color:#fff; }
-.hero h1 { font-size:clamp(34px,7vw,56px); font-weight:800; letter-spacing:-0.02em; margin-top:12px; }
-.hero p { margin:10px 0 0; font-size:17px; max-width:56ch; }
-.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-.chips span { font-size:13.5px; font-weight:700; padding:6px 13px; border-radius:99px; background:rgba(255,255,255,.55); color:var(--yellow-ink); }
-.wrap { margin-top:-34px; position:relative; z-index:2; }
-.alerts { margin:0 0 14px; padding:16px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:0 6px 22px rgba(0,0,0,.08); }
-.alerts summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.hero { background:var(--yellow); color:var(--yellow-ink); padding:40px 14px 76px; }
+.hero .in { max-width:1500px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr); gap:24px 56px; align-items:end; }
+.hero h1 { font-size:clamp(38px,6.6vw,76px); font-weight:800; letter-spacing:-0.03em; line-height:1; }
+.hero p { margin:14px 0 0; font-size:17px; max-width:42ch; }
+.board { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.board:empty { display:none; }
+.board button { width:100%; display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:baseline; text-align:left; padding:13px 16px; border:0; border-radius:4px; background:var(--navy); color:#fff; font:inherit; cursor:pointer; }
+.board button:hover { background:#1E3070; }
+.board button:focus-visible { outline:3px solid var(--yellow-ink); outline-offset:2px; }
+.board .bd { font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-weight:700; font-size:21px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.board .bt { font-size:14.5px; line-height:1.35; color:rgba(255,255,255,.84); }
+.wrap { margin-top:-44px; position:relative; z-index:2; }
+.alerts { margin:0 0 14px; padding:18px 18px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.08); }
+.alerts summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
 .alerts summary::-webkit-details-marker { display:none; }
 .alerts summary::after { content:"–"; font-weight:800; font-size:22px; color:var(--muted); }
 .alerts:not([open]) summary { margin-bottom:0; }
 .alerts:not([open]) summary::after { content:"+"; }
-.alerts h2 { font-size:19px; color:var(--wine); }
-.alerts h2::before { content:"!"; display:inline-grid; place-items:center; width:22px; height:22px; margin-right:8px; border-radius:50%; background:var(--wine); color:var(--surface); font:800 14px/1 sans-serif; vertical-align:2px; }
-.dgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.dcard { padding:12px 13px; border-radius:10px; background:var(--wine-bg); border-top:4px solid var(--wine); }
-.dcard h3 { font-size:15px; color:var(--wine); font-family:inherit; font-weight:800; }
+.alerts h2 { font-size:21px; color:var(--wine); }
+.dgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.dcard { padding:2px 0 2px 13px; border-left:3px solid var(--wine); }
+.dcard h3 { font-size:15px; color:var(--wine); font-family:inherit; font-weight:700; }
 .dcard p { margin:6px 0 0; font-size:14px; }
-.facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.facts span { font-size:13.5px; padding:5px 12px; border-radius:99px; background:var(--blue-bg); }
-.disc { margin:12px 0 0; padding:9px 12px; font-size:13.5px; border-radius:8px; background:var(--amber-bg); color:var(--amber); }
+.facts { display:grid; gap:8px; margin-top:16px; }
+.facts span { font-size:14px; padding:2px 0 2px 13px; border-left:3px solid var(--link); }
+.disc { margin:16px 0 0; padding:10px 13px; font-size:13.5px; border-left:3px solid var(--amber); border-radius:0 8px 8px 0; background:var(--amber-bg); color:var(--amber); }
 @media (max-width:760px) { .dgrid { grid-template-columns:1fr; } }
 .stay { margin:12px 0; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
 .stay summary { cursor:pointer; } .stay ul { padding-left:18px; margin:8px 0; } .stay li { margin:4px 0; }
@@ -107,6 +119,10 @@ nav button[aria-selected=true] { background:var(--surface); color:var(--ink); bo
 .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .btn { display:inline-block; padding:9px 13px; border-radius:8px; border:1px solid var(--line); text-decoration:none; font:600 14px/1.2 inherit; font-family:inherit;
   color:var(--ink); background:var(--surface); cursor:pointer; }
+.btn:hover { background:var(--line); border-color:var(--muted); }
+.btn.primary:hover, .btn.on:hover { background:var(--ink); opacity:.88; }
+nav button:not([aria-selected=true]):hover, .mdays button:not([aria-selected=true]):hover { color:var(--ink); background:rgba(127,127,127,.18); }
+.schips button:not(.on):hover, .step button:hover { background:var(--line); border-color:var(--muted); }
 .btn.primary, .btn.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .btn.danger { color:var(--wine); }
 .btn.add { width:100%; padding:12px; border-style:dashed; margin-top:4px; }
@@ -124,9 +140,10 @@ select.btn { max-width:150px; }
 .checks { display:grid; gap:6px; margin-bottom:12px; }
 .checks label { padding:8px 10px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
 .cmpwrap { overflow-x:auto; margin-bottom:10px; }
-table.cmp { border-collapse:collapse; min-width:100%; font-size:14px; background:var(--surface); }
-table.cmp th, table.cmp td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; min-width:150px; }
-table.cmp td:first-child { min-width:100px; }
+table.cmp { border-collapse:collapse; width:100%; table-layout:fixed; font-size:14px; background:var(--surface); }
+table.cmp col.c0 { width:112px; }
+table.cmp th, table.cmp td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; overflow-wrap:anywhere; }
+table.cmp th.rowh, table.cmp td.rowh { background:var(--paper); font-size:13px; font-weight:700; }
 table.cmp ol { margin:0; padding-left:18px; } table.cmp li { margin:3px 0; }
 li.uniq { color:var(--amber); font-weight:600; }
 .cmpday { font-size:18px; margin:16px 0 6px; }
@@ -210,6 +227,7 @@ li.uniq { color:var(--amber); font-weight:600; }
 .static-note { margin:12px 0; padding:10px 12px; background:var(--blue-bg); border-radius:8px; font-size:14px; }
 dialog { width:min(560px,94vw); max-height:90vh; border:1px solid var(--line); border-radius:12px; padding:0; background:var(--surface); color:var(--ink); }
 dialog::backdrop { background:rgba(0,0,0,.45); }
+dialog { overscroll-behavior:contain; }
 dialog form { padding:16px; }
 dialog h2 { font-size:21px; margin-bottom:10px; }
 dialog label { display:block; margin:10px 0; font-size:14px; font-weight:600; }
@@ -233,7 +251,10 @@ dialog.sheet #dlgsave { flex:1; min-height:48px; }
 .mtime small { display:block; font-weight:600; color:var(--muted); font-size:12px; }
 .mcard { border-radius:12px; padding:10px 12px; display:grid; gap:4px; cursor:pointer; }
 .mcard .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
-.mcard b { font-size:15px; line-height:1.3; }
+.mcard b { font-size:15px; line-height:1.3; overflow-wrap:anywhere; }
+.mcard .mtitle { all:unset; display:inline; cursor:pointer; }
+.mcard .mtitle:focus-visible { outline:3px solid currentColor; outline-offset:3px; border-radius:4px; }
+table.cmp b { font-variant-numeric:tabular-nums; }
 .mcard .by { color:inherit; opacity:.85; }
 .mcard .mbtns { margin-top:6px; }
 .mcard .mbtns button { width:100%; min-height:42px; border:0; border-radius:10px; font-family:inherit; font-weight:700; font-size:14px; background:rgba(127,127,127,.22); color:inherit; cursor:pointer; }
@@ -253,27 +274,31 @@ dialog.sheet #dlgsave { flex:1; min-height:48px; }
 .opt { display:inline-block; padding:1px 7px; margin-right:4px; border-radius:99px; background:rgba(127,127,127,.28); font-size:11.5px; font-weight:800; vertical-align:1px; }
 @media (max-width:720px) {
   dialog { width:100%; max-width:none; margin:auto 0 0; border-radius:16px 16px 0 0; max-height:88vh; }
-  .hero { padding:18px 14px 44px; }
-  .hero h1 { font-size:32px; margin-top:8px; }
-  .hero p { font-size:15px; margin-top:6px; }
-  .chips { flex-wrap:nowrap; overflow-x:auto; margin-top:12px; }
-  .chips span { flex:none; font-size:12.5px; padding:5px 11px; }
+  .hero { padding:22px 14px 56px; }
+  .hero .in { grid-template-columns:minmax(0,1fr); gap:0; }
+  .hero h1 { font-size:34px; }
+  .hero p { font-size:15px; margin-top:8px; }
+  .board { display:none; }
   .alerts { padding:12px; }
   .dgrid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -12px; padding:0 12px 4px; }
-  .dcard { flex:0 0 80%; scroll-snap-align:start; }
+  .dcard { flex:0 0 78%; scroll-snap-align:start; }
+  .dgrid { gap:16px; }
+  .vhead { flex-direction:column; }
   .vhead h2 { font-size:24px; }
   .barbtns, .barbtns .btn { flex:1 1 100%; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Lompat ke jadwal</a>
 <div class="hero"><div class="in">
-  <span class="eyebrow">Trip Natal 2026</span>
-  <h1>Wina, 23–25 Desember</h1>
-  <p>Trip Natal di Wina. Bikin versi kamu<span class="only-local">, lalu kirim filenya ke Kevin</span><span class="only-cloud">. Semua perubahan tersimpan online otomatis</span>.</p>
-  <div class="chips"><span>3 hari · Rab–Jum</span><span>Wina, Austria</span><span>Rencana bareng</span></div>
+  <div>
+    <h1>Wina, 23–25 Desember</h1>
+    <p>Trip Natal di Wina. Bikin versi kamu<span class="only-local">, lalu kirim filenya ke Kevin</span><span class="only-cloud">. Semua perubahan tersimpan online otomatis</span>.</p>
+  </div>
+  <ul class="board" id="board" aria-label="Tiga hari di Wina"></ul>
 </div></div>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <details class="alerts" id="alerts" open>
     <summary><h2>Cek sebelum berangkat</h2></summary>
     <div class="dgrid">
@@ -350,7 +375,7 @@ function esc(s) {
 function eur(n) {
   if (n == null || isNaN(n)) return "";
   var r = Math.round(n * 100) / 100;
-  return (r % 1 === 0 ? String(r) : r.toFixed(2).replace(".", ",")) + " EUR";
+  return new Intl.NumberFormat("id-ID", { minimumFractionDigits: r % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(r) + " EUR";
 }
 function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 function routeUrl(day) {
@@ -740,7 +765,7 @@ function dayInfoHTML(v, d) {
     });
   }
   function askText(title, label, def, cb) {
-    openDialog(title, '<label>' + esc(label) + '<input name="ask" value="' + esc(def) + '" autocomplete="off"></label><p id="dlgerr" class="warnt"></p>',
+    openDialog(title, '<label>' + esc(label) + '<input name="ask" value="' + esc(def) + '" autocomplete="off"></label><p id="dlgerr" class="warnt" role="alert"></p>',
       function () { var n = formVals().ask; if (!n) { $("#dlgerr").textContent = "Wajib diisi."; return false; } cb(n); });
   }
   function askConfirm(title, msg, label, cb) {
@@ -760,8 +785,8 @@ function dayInfoHTML(v, d) {
   function mrowHTML(s, btn, opt) {
     var a = toMin(s.time), price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
     return '<li class="mrow"><div class="mtime">' + (a != null ? esc(s.time) + "<small>" + fromMin(a + durOf(s)) + "</small>" : "–") + "</div>" +
-      '<div class="mcard c-' + catOf(s) + '" data-act="m-detail" data-id="' + esc(s.id) + '" role="button" tabindex="0">' +
-      '<div class="top"><b>' + (opt ? '<span class="opt">' + opt + "</span> " : "") + esc(s.title) + "</b>" + (price ? '<span class="evp">' + price + "</span>" : "") + "</div>" +
+      '<div class="mcard c-' + catOf(s) + '" data-act="m-detail" data-id="' + esc(s.id) + '">' +
+      '<div class="top"><b>' + (opt ? '<span class="opt">' + opt + "</span> " : "") + '<button type="button" class="mtitle" data-act="m-detail" data-id="' + esc(s.id) + '">' + esc(s.title) + "</button></b>" + (price ? '<span class="evp">' + price + "</span>" : "") + "</div>" +
       (s.by ? '<span class="by">Usulan ' + esc(s.by) + "</span>" : "") +
       '<div class="mbtns"><button type="button" data-act="m-sheet" data-id="' + esc(s.id) + '">' + btn + "</button></div></div></li>";
   }
@@ -831,6 +856,15 @@ function dayInfoHTML(v, d) {
   var alertsEl = document.getElementById("alerts");
   if (alertsEl && isPhone()) alertsEl.open = false;
 
+  function renderBoard(v) {
+    var el = $("#board"); if (!el) return;
+    el.innerHTML = v.days.map(function (d) {
+      var n = dayName(d);
+      return '<li><button type="button" data-act="goto-day" data-day="' + esc(d.id) + '"><span class="bd">' + esc(n.name.slice(0, 3)) + " " + esc(n.date.slice(0, 2)) +
+        '</span><span class="bt">' + esc(d.sub || d.title) + "</span></button></li>";
+    }).join("");
+  }
+
   // ---------- render ----------
   var $ = function (s) { return document.querySelector(s); };
   function render() {
@@ -848,10 +882,11 @@ function dayInfoHTML(v, d) {
       '<div class="barbtns">' +
       '<button class="btn" data-act="new-version">Buat versi baru</button>' +
       '<button class="btn ' + (cloud.on ? "" : "primary") + '" data-act="share-html">' + (cloud.on ? "Unduh cadangan" : "Kirim file") + "</button></div></div>" +
-      '<div class="barmeta"><span class="pill" id="syncst">' + statusText() + "</span>" +
+      '<div class="barmeta"><span class="pill" id="syncst" role="status" aria-live="polite">' + statusText() + "</span>" +
       '<p class="who">Kamu: <b>' + (me ? esc(me) : "belum isi nama") + '</b> <button class="link" data-act="rename-me">ganti</button>' +
       (canStore ? "" : ' · <span class="warnt">Browser ini tidak bisa menyimpan. Tekan “Kirim file” sebelum menutup.</span>') + "</p></div>";
 
+    renderBoard(v);
     $("#vinfo").innerHTML =
       '<div class="vhead"><div><h2>' + esc(v.name) + '</h2><p class="sub">oleh ' + esc(v.author) +
       " · diubah " + esc(fmtDate(v.updated)) + "</p>" + (v.note ? '<p class="vnote">' + esc(v.note) + "</p>" : "") + "</div>" +
@@ -896,14 +931,16 @@ function dayInfoHTML(v, d) {
     if (!sel.length) return h + '<p class="empty">Pilih minimal satu versi.</p>';
     if (all.length < 2) h += '<p class="tip">Baru ada satu versi. Tekan “Buat versi baru” untuk membuat alternatif.</p>';
     // ringkasan
-    h += '<div class="cmpwrap"><table class="cmp"><tr><th></th>' + sel.map(function (v) { return "<th>" + esc(v.name) + "<br><small>" + esc(v.author) + "</small></th>"; }).join("") + "</tr>";
-    h += "<tr><td>Jumlah tempat</td>" + sel.map(function (v) { return "<td>" + stopCount(v) + "</td>"; }).join("") + "</tr>";
-    h += "<tr><td>Biaya / orang</td>" + sel.map(function (v) { var c = versionCost(v); return "<td>≈ " + eur(c.total + c.stay) + (c.unknown ? "<br><small>+" + c.unknown + " tanpa harga</small>" : "") + "</td>"; }).join("") + "</tr>";
+    var cg = '<colgroup><col class="c0">' + sel.map(function () { return "<col>"; }).join("") + "</colgroup>";
+    var tw = ' style="min-width:' + (112 + sel.length * 190) + 'px"';
+    h += '<div class="cmpwrap"><table class="cmp"' + tw + ">" + cg + '<tr><th class="rowh"></th>' + sel.map(function (v) { return "<th>" + esc(v.name) + "<br><small>" + esc(v.author) + "</small></th>"; }).join("") + "</tr>";
+    h += '<tr><td class="rowh">Jumlah tempat</td>' + sel.map(function (v) { return "<td>" + stopCount(v) + "</td>"; }).join("") + "</tr>";
+    h += '<tr><td class="rowh">Biaya / orang</td>' + sel.map(function (v) { var c = versionCost(v); return "<td>≈ " + eur(c.total + c.stay) + (c.unknown ? "<br><small>+" + c.unknown + " tanpa harga</small>" : "") + "</td>"; }).join("") + "</tr>";
     h += "</table></div>";
     // per hari
     var days = sel[0].days;
     days.forEach(function (d0, i) {
-      h += '<h3 class="cmpday">' + esc(d0.title) + '</h3><div class="cmpwrap"><table class="cmp"><tr>';
+      h += '<h3 class="cmpday">' + esc(d0.title) + '</h3><div class="cmpwrap"><table class="cmp"' + tw + ">" + cg + '<tr><td class="rowh">' + esc(d0.label || d0.title) + "</td>";
       var cols = sel.map(function (v) { return v.days[i] ? v.days[i].stops : []; });
       var counts = {};
       cols.forEach(function (st) { var seen = {}; st.forEach(function (s) { var k = norm(s.title); if (!seen[k]) { seen[k] = 1; counts[k] = (counts[k] || 0) + 1; } }); });
@@ -990,7 +1027,7 @@ function dayInfoHTML(v, d) {
     if (type === "textarea") return '<label>' + label + '<textarea name="' + name + '" rows="3">' + esc(val) + "</textarea></label>";
     if (type === "select") return '<label>' + label + '<select name="' + name + '">' + extra.map(function (o) {
       return '<option value="' + o[0] + '"' + (o[0] === val ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>";
-    return '<label>' + label + '<input name="' + name + '" type="' + (type || "text") + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + "></label>";
+    return '<label>' + label + '<input name="' + name + '" type="' + (type || "text") + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + (/autocomplete/.test(extra || "") ? "" : ' autocomplete="off"') + "></label>";
   }
   function formVals() {
     var o = {}; new FormData(dlgForm).forEach(function (v, k) { o[k] = String(v).trim(); }); return o;
@@ -1008,7 +1045,7 @@ function dayInfoHTML(v, d) {
       field("desc", "Deskripsi", s.desc, "textarea") +
       field("hours", "Jam buka / info", s.hours, "textarea") +
       field("place", "Alamat untuk Google Maps", s.place) +
-      field("note", "Catatan untuk grup", s.note, "textarea") + '<p id="dlgerr" class="warnt"></p>',
+      field("note", "Catatan untuk grup", s.note, "textarea") + '<p id="dlgerr" class="warnt" role="alert"></p>',
       function () {
         var f = formVals();
         if (!f.title) { $("#dlgerr").textContent = "Nama tempat wajib diisi."; return false; }
@@ -1131,6 +1168,12 @@ function dayInfoHTML(v, d) {
         });
       });
     }
+    else if (act === "goto-day") {
+      ui.tab = "board"; if (isPhone()) ui.mday = b.getAttribute("data-day");
+      render();
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("#tabs2").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    }
     else if (act === "m-tab") { ui.mday = b.getAttribute("data-day"); render(); }
     else if (act === "m-detail") { openDetail(b.getAttribute("data-id")); }
     else if (act === "m-sheet") {
@@ -1190,7 +1233,7 @@ function dayInfoHTML(v, d) {
       });
     }
     else if (act === "edit-version") {
-      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea") + '<p id="dlgerr" class="warnt"></p>',
+      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea") + '<p id="dlgerr" class="warnt" role="alert"></p>',
         function () {
           var f = formVals(), nm = (f.name || "").trim() || v.name;
           if (nameTaken(nm, v.id)) { $("#dlgerr").textContent = "Nama versi itu sudah dipakai. Pakai nama lain."; return false; }
