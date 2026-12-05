@@ -215,6 +215,8 @@ dialog h2 { font-size:21px; margin-bottom:10px; }
 dialog label { display:block; margin:10px 0; font-size:14px; font-weight:600; }
 dialog input, dialog textarea, dialog select { display:block; width:100%; margin-top:4px; padding:9px; border:1px solid var(--line); border-radius:8px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
 #dlgsave[hidden] { display:none; }
+dialog.sheet [data-act=close-dlg] { display:none; }
+dialog.sheet #dlgsave { flex:1; min-height:48px; }
 .dlgbtns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; position:sticky; bottom:0; background:var(--surface); padding-top:8px; }
 .ok { font-weight:600; color:var(--green); }
 .ok textarea { width:100%; margin-top:6px; }
@@ -232,6 +234,7 @@ dialog input, dialog textarea, dialog select { display:block; width:100%; margin
 .mcard { border-radius:12px; padding:10px 12px; display:grid; gap:4px; cursor:pointer; }
 .mcard .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
 .mcard b { font-size:15px; line-height:1.3; }
+.mcard .by { color:inherit; opacity:.85; }
 .mcard .mbtns { margin-top:6px; }
 .mcard .mbtns button { width:100%; min-height:42px; border:0; border-radius:10px; font-family:inherit; font-weight:700; font-size:14px; background:rgba(127,127,127,.22); color:inherit; cursor:pointer; }
 .mhead { margin:16px 0 6px; font-size:13px; font-weight:700; color:var(--muted); }
@@ -241,6 +244,13 @@ dialog input, dialog textarea, dialog select { display:block; width:100%; margin
 .schips button.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
 .step .val { flex:1; min-width:84px; text-align:center; font-weight:800; font-size:17px; }
 .step input[type=time] { flex:1; min-width:0; width:auto; margin:0; padding:10px; text-align:center; font-weight:800; font-size:17px; }
+.mslot { list-style:none; padding:10px; border-radius:14px; border:2px solid var(--line); background:var(--surface); }
+.mslothead { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; margin:0 2px 8px; }
+.mslothead b { font-variant-numeric:tabular-nums; }
+.mslothead span { font-size:12.5px; color:var(--muted); font-weight:600; }
+.mslot .mag { gap:8px; }
+.mslot .btn.add { margin-top:8px; }
+.opt { display:inline-block; padding:1px 7px; margin-right:4px; border-radius:99px; background:rgba(127,127,127,.28); font-size:11.5px; font-weight:800; vertical-align:1px; }
 @media (max-width:720px) {
   dialog { width:100%; max-width:none; margin:auto 0 0; border-radius:16px 16px 0 0; max-height:88vh; }
   .hero { padding:18px 14px 44px; }
@@ -517,6 +527,23 @@ function dayName(d) {
 }
 function durOf(s) { return Math.max(15, Number(s.dur) || 60); }
 
+var MAXOPT = 3, FULL_MSG = "Jam itu sudah penuh. Satu jam maksimal 3 pilihan.";
+function clusters(stops) {
+  var out = [], g = null, end = -1;
+  layoutDay(stops).forEach(function (e) {
+    if (!g || e.a >= end) { g = []; out.push(g); end = e.b; } else end = Math.max(end, e.b);
+    g.push(e);
+  });
+  return out;
+}
+function maxLanes(stops) { var m = 0; layoutDay(stops).forEach(function (e) { m = Math.max(m, e.lanes); }); return m; }
+function fitsDay(v, dayId, s) {
+  var d = v.days.find(function (x) { return x.id === dayId; });
+  if (!d) return true;
+  var rest = d.stops.filter(function (x) { return x.id !== s.id; });
+  var after = maxLanes(rest.concat([s]));
+  return after <= MAXOPT || after <= maxLanes(rest);
+}
 function layoutDay(stops) {
   var ev = stops.filter(function (s) { return toMin(s.time) != null; })
     .map(function (s) { var a = toMin(s.time); return { s: s, a: a, b: a + durOf(s) }; })
@@ -730,11 +757,11 @@ function dayInfoHTML(v, d) {
     day.stops.forEach(function (x) { var a = toMin(x.time); if (a != null) end = Math.max(end, a + durOf(x)); });
     return end ? fromMin(Math.min(end, 22 * 60)) : "10:00";
   }
-  function mrowHTML(s, btn) {
+  function mrowHTML(s, btn, opt) {
     var a = toMin(s.time), price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
     return '<li class="mrow"><div class="mtime">' + (a != null ? esc(s.time) + "<small>" + fromMin(a + durOf(s)) + "</small>" : "–") + "</div>" +
       '<div class="mcard c-' + catOf(s) + '" data-act="m-detail" data-id="' + esc(s.id) + '" role="button" tabindex="0">' +
-      '<div class="top"><b>' + esc(s.title) + "</b>" + (price ? '<span class="evp">' + price + "</span>" : "") + "</div>" +
+      '<div class="top"><b>' + (opt ? '<span class="opt">' + opt + "</span> " : "") + esc(s.title) + "</b>" + (price ? '<span class="evp">' + price + "</span>" : "") + "</div>" +
       (s.by ? '<span class="by">Usulan ' + esc(s.by) + "</span>" : "") +
       '<div class="mbtns"><button type="button" data-act="m-sheet" data-id="' + esc(s.id) + '">' + btn + "</button></div></div></li>";
   }
@@ -758,7 +785,14 @@ function dayInfoHTML(v, d) {
     h += '<div class="mdh"><span class="dname">' + esc(dn.name) + '</span> <span class="ddate">' + esc(dn.date) + "</span>" +
       '<div class="dhs">' + esc(d.sub || "") + '</div><button type="button" class="link" data-act="day-info" data-day="' + esc(d.id) + '">Info hari ini &amp; rute</button></div><ul class="mag">';
     if (!timed.length && !untimed.length) h += '<li class="empty">Belum ada tempat di hari ini.</li>';
-    timed.forEach(function (x) { h += mrowHTML(x, "Atur jadwal"); });
+    clusters(timed).forEach(function (grp) {
+      if (grp.length === 1) { h += mrowHTML(grp[0].s, "Atur jadwal"); return; }
+      var a0 = Math.min.apply(null, grp.map(function (e) { return e.a; })), b0 = Math.max.apply(null, grp.map(function (e) { return e.b; }));
+      h += '<li class="mslot"><div class="mslothead"><b>' + fromMin(a0) + "–" + fromMin(b0) + "</b> <span>" + (grp.length === grp[0].lanes ? "Pilih salah satu · " + grp.length + " dari " + MAXOPT + " opsi" : "Jamnya saling beririsan · " + grp.length + " tempat") + '</span></div><ul class="mag">';
+      grp.forEach(function (e) { h += mrowHTML(e.s, "Atur jadwal", "Opsi " + String.fromCharCode(65 + e.lane)); });
+      h += "</ul>" + (maxLanes(grp.map(function (e) { return e.s; })) < MAXOPT ?
+        '<button type="button" class="btn add" data-act="m-addopt" data-day="' + esc(d.id) + '" data-time="' + fromMin(a0) + '">+ Tambah opsi di jam ini</button>' : "") + "</li>";
+    });
     h += "</ul>";
     if (untimed.length) { h += '<p class="mhead">Tanpa jam</p><ul class="mag">'; untimed.forEach(function (x) { h += mrowHTML(x, "Atur jadwal"); }); h += "</ul>"; }
     return h + '<button type="button" class="btn add" data-act="m-add" data-day="' + esc(d.id) + '">+ Tambah tempat</button>';
@@ -780,11 +814,18 @@ function dayInfoHTML(v, d) {
         '<span class="val">' + durOf(s) + ' menit</span><button type="button" data-act="m-dur" data-id="' + esc(id) + '" data-d="15">+15</button></div>';
     }
     h += '<div class="actions" style="margin-top:16px"><button type="button" class="btn" data-act="m-detail" data-id="' + esc(id) + '">Lihat detail</button>' +
-      '<button type="button" class="btn" data-act="edit-stop" data-id="' + esc(id) + '">Ubah semua</button>' +
       '<button type="button" class="btn danger" data-act="del-stop" data-id="' + esc(id) + '">Hapus</button></div>';
     return h;
   }
-  function sheetRefresh(id) { var f = findStop(cur(), id); if (!f) return closeDialog(); $("#dlgbody").innerHTML = sheetHTML(cur(), id); }
+  function sheetRefresh(id, msg) { var f = findStop(cur(), id); if (!f) return closeDialog(); $("#dlgbody").innerHTML = (msg ? '<p class="warnt">' + esc(msg) + "</p>" : "") + sheetHTML(cur(), id); }
+  function mOverflow(id, fn) {
+    var snap = JSON.parse(JSON.stringify(cur())), f = findStop(snap, id);
+    if (!f) return false;
+    var before = snap.days.map(function (d) { return maxLanes(d.stops); });
+    fn(f.arr[f.idx], f, snap);
+    return snap.days.some(function (d, i) { var m = maxLanes(d.stops); return m > MAXOPT && m > before[i]; });
+  }
+  function mTry(id, fn) { if (mOverflow(id, fn)) return sheetRefresh(id, FULL_MSG); mEdit(id, fn); }
   function mEdit(id, fn) { mutate(function (vv) { var f = findStop(vv, id); if (f) fn(f.arr[f.idx], f, vv); }); sheetRefresh(id); }
 
   var alertsEl = document.getElementById("alerts");
@@ -917,6 +958,7 @@ function dayInfoHTML(v, d) {
   var dlg = $("#dlg"), dlgForm = $("#dlgform");
   var dlgDone = null, dlgCount = 0;
   function openDialog(title, bodyHTML, onSave, saveLabel) {
+    dlg.classList.remove("sheet");
     $("#dlgtitle").textContent = title;
     $("#dlgbody").innerHTML = bodyHTML;
     $("#dlgsave").textContent = saveLabel || "Simpan";
@@ -964,6 +1006,9 @@ function dayInfoHTML(v, d) {
         var pr = f.price.replace(/eur|€|\s/gi, "").replace(",", ".");
         var p = pr === "" ? null : Number(pr);
         if (p != null && (isNaN(p) || p < 0)) { $("#dlgerr").textContent = "Harga harus angka, contoh 12,5"; return false; }
+        var did = f.day || (opts && opts.dayId), pd = parseInt(f.dur, 10);
+        pd = isNaN(pd) ? 60 : Math.max(15, Math.min(pd, 600));
+        if (did && did !== "ideas" && toMin(f.time) != null && !fitsDay(cur(), did, { id: s.id, time: f.time, dur: pd })) { $("#dlgerr").textContent = FULL_MSG; return false; }
         var du = parseInt(f.dur, 10); s.dur = isNaN(du) ? 60 : Math.max(15, Math.min(du, 600));
         s.time = f.time; s.title = f.title; s.tag = f.tag; s.cat = f.cat; s.desc = f.desc; s.hours = f.hours; s.place = f.place; s.note = f.note;
         if (p !== s.price) { s.price = p; delete s.priceNote; }
@@ -1081,12 +1126,12 @@ function dayInfoHTML(v, d) {
     else if (act === "m-detail") { openDetail(b.getAttribute("data-id")); }
     else if (act === "m-sheet") {
       var sid = b.getAttribute("data-id");
-      mutateDialog(function (vv) { var f = findStop(vv, sid); if (f) openDialog(f.arr[f.idx].title, sheetHTML(vv, sid), null); });
+      mutateDialog(function (vv) { var f = findStop(vv, sid); if (f) { openDialog(f.arr[f.idx].title, sheetHTML(vv, sid), function () {}, "Simpan perubahan"); dlg.classList.add("sheet"); } });
     }
     else if (act === "m-move") {
       var mid = b.getAttribute("data-id"), to = b.getAttribute("data-day");
       ui.mday = to;
-      mEdit(mid, function (st, f, vv) {
+      mTry(mid, function (st, f, vv) {
         if ((f.day ? f.day.id : "ideas") === to) return;
         f.arr.splice(f.idx, 1);
         if (to === "ideas") { vv.ideas.push(st); return; }
@@ -1098,21 +1143,29 @@ function dayInfoHTML(v, d) {
     }
     else if (act === "m-shift") {
       var sh = parseInt(b.getAttribute("data-d"), 10);
-      mEdit(b.getAttribute("data-id"), function (st) {
+      mTry(b.getAttribute("data-id"), function (st) {
         var a0 = toMin(st.time); if (a0 == null) a0 = 10 * 60;
         st.time = fromMin(Math.max(0, Math.min(a0 + sh, 24 * 60 - durOf(st))));
       });
     }
     else if (act === "m-dur") {
       var dd = parseInt(b.getAttribute("data-d"), 10);
-      mEdit(b.getAttribute("data-id"), function (st) { st.dur = Math.max(15, Math.min(durOf(st) + dd, 600)); });
+      mTry(b.getAttribute("data-id"), function (st) { st.dur = Math.max(15, Math.min(durOf(st) + dd, 600)); });
+    }
+    else if (act === "m-addopt") {
+      var oday = b.getAttribute("data-day"), otime = b.getAttribute("data-time");
+      mutateDialog(function (vv) {
+        var day = vv.days.find(function (x) { return x.id === oday; });
+        var s = { id: uid("s"), time: otime, dur: 60, title: "", tag: "gratis", price: 0 };
+        stopDialog(s, function () { day.stops.push(s); sortStops(day); touch(vv); }, { dayId: oday });
+      });
     }
     else if (act === "m-add") {
       var mday = b.getAttribute("data-day");
       mutateDialog(function (vv) {
         var day = vv.days.find(function (x) { return x.id === mday; });
         var s = { id: uid("s"), time: freeSlot(day), dur: 60, title: "", tag: "gratis", price: 0 };
-        stopDialog(s, function () { day.stops.push(s); sortStops(day); touch(vv); });
+        stopDialog(s, function () { day.stops.push(s); sortStops(day); touch(vv); }, { dayId: mday });
       });
     }
     else if (act === "day-info") {
@@ -1175,7 +1228,9 @@ function dayInfoHTML(v, d) {
     if (act === "pick") { ui.vid = t.value; render(); }
     else if (act === "m-time") {
       var mtid = t.getAttribute("data-id");
-      if (toMin(t.value) != null) {
+      var setT = function (st) { st.time = t.value; };
+      if (toMin(t.value) != null && mOverflow(mtid, setT)) sheetRefresh(mtid, FULL_MSG);
+      else if (toMin(t.value) != null) {
         mutate(function (vv) { var f = findStop(vv, mtid); if (f) f.arr[f.idx].time = t.value; });
         var tmp = document.createElement("div"); tmp.innerHTML = sheetHTML(cur(), mtid);
         var sb = $("#dlgbody .sub"), nb = tmp.querySelector(".sub");
@@ -1288,9 +1343,13 @@ function dayInfoHTML(v, d) {
     if (!d.moved) return openDetail(d.id);
     if (d.resize) {
       if (!d.newDur || d.newDur === d.dur) return render();
+      var rf = findStop(cur(), d.id);
+      if (rf && rf.day && !fitsDay(cur(), rf.day.id, { id: d.id, time: rf.arr[rf.idx].time, dur: d.newDur })) { openDialog("Jam penuh", "<p>" + esc(FULL_MSG) + "</p>", null); return render(); }
       return mutate(function (vv) { var f = findStop(vv, d.id); if (f) f.arr[f.idx].dur = d.newDur; });
     }
     if (!d.target) return render();
+    var df = findStop(cur(), d.id);
+    if (df && d.target.col !== "ideas" && !fitsDay(cur(), d.target.col, { id: d.id, time: d.target.time, dur: durOf(df.arr[df.idx]) })) { openDialog("Jam penuh", "<p>" + esc(FULL_MSG) + "</p>", null); return render(); }
     mutate(function (vv) {
       var f = findStop(vv, d.id); if (!f) return;
       var s = f.arr.splice(f.idx, 1)[0];
@@ -1316,7 +1375,7 @@ function dayInfoHTML(v, d) {
     var col = c.getAttribute("data-col");
     mutateDialog(function (vv) {
       var s = { id: uid("s"), time: fromMin(st), dur: 60, title: "", tag: "gratis", price: 0 };
-      stopDialog(s, function () { var day = vv.days.find(function (x) { return x.id === col; }); day.stops.push(s); sortStops(day); touch(vv); });
+      stopDialog(s, function () { var day = vv.days.find(function (x) { return x.id === col; }); day.stops.push(s); sortStops(day); touch(vv); }, { dayId: col });
     });
   });
 
