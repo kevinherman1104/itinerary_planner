@@ -419,12 +419,17 @@ function routeUrl(day) {
   if (mid.length) u += "&waypoints=" + encodeURIComponent(mid.join("|"));
   return u;
 }
+function walkUrl(a, b) {
+  return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b);
+}
 function dayLegs(day) {
   var out = [], prev = null;
   timedStops(day).forEach(function (s) {
     if (!s.place) return;
     var from = (s.leg && s.leg.origin) || (prev ? prev.place : (s.leg && s.leg.from === "home" ? STAY.place : null));
-    if (from && from !== s.place) out.push({ from: prev ? prev.title : "Apartemen", to: s.title, time: s.time, url: transitUrl(from, s.place), est: (s.leg && (s.leg.transit || s.leg.walk)) || "" });
+    var lg = s.leg || {}, known = lg.origin || lg.from === "home" || (prev && lg.from === prev.id);
+    var tr = !!(known && lg.transit);
+    if (from && from !== s.place) out.push({ from: prev ? prev.title : "Apartemen", to: s.title, time: s.time, tr: tr, url: tr ? transitUrl(from, s.place) : walkUrl(from, s.place), est: known ? (tr ? lg.transit : lg.walk) || "" : "" });
     prev = s;
   });
   return out;
@@ -432,9 +437,9 @@ function dayLegs(day) {
 function dayRoutesHTML(day) {
   var legs = dayLegs(day), w = routeUrl(day);
   if (!legs.length) return "";
-  var h = '<details class="legs" open><summary>Rute hari ini · transportasi umum (' + legs.length + " perjalanan)</summary><ol>";
+  var h = '<details class="legs" open><summary>Rute hari ini (' + legs.length + " perjalanan)</summary><ol>";
   legs.forEach(function (l) {
-    h += '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.time) + "</b> " + esc(l.from) + " → " + esc(l.to) + "</a>" +
+    h += '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.time) + "</b> " + (l.tr ? "🚇 " : "🚶 ") + esc(l.from) + " → " + esc(l.to) + "</a>" +
       (l.est ? '<span class="est">' + esc(l.est) + "</span>" : "") + "</li>";
   });
   h += "</ol>";
@@ -515,7 +520,8 @@ function legRow(prev, s) {
   if (valid && leg.walk) parts.push("🚶 " + esc(leg.walk));
   if (valid && leg.transit) parts.push("🚇 " + esc(leg.transit));
   return '<div class="leg">' + (parts.length ? parts.join("<br>") + " · " : "") +
-    '<a href="' + esc(transitUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute transportasi umum</a></div>';
+    (valid && leg.transit || leg.origin ? '<a href="' + esc(transitUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute transportasi umum</a>'
+      : '<a href="' + esc(walkUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute jalan kaki</a>') + "</div>";
 }
 
 function dayPanel(v, day, o) {
