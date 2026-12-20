@@ -409,20 +409,12 @@ function photoHTML(s) {
 function timedStops(day) {
   return day.stops.filter(function (s) { return toMin(s.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
 }
-function routeUrls(day) {
+function routeUrl(day) {
   var pts = timedStops(day).filter(function (s) { return s.place; }).map(function (s) { return s.place; });
   var uniq = [];
   pts.forEach(function (p) { if (uniq[uniq.length - 1] !== p) uniq.push(p); });
-  var out = [];
-  for (var i = 0; i < uniq.length - 1; i += 4) {
-    var part = uniq.slice(i, i + 5);
-    var u = "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(part[0]) +
-      "&destination=" + encodeURIComponent(part[part.length - 1]);
-    var mid = part.slice(1, -1);
-    if (mid.length) u += "&waypoints=" + encodeURIComponent(mid.join("|"));
-    out.push(u);
-  }
-  return out;
+  if (uniq.length < 2) return null;
+  return "https://www.google.com/maps/dir/" + uniq.slice(0, 10).map(encodeURIComponent).join("/") + "/data=!4m2!4m1!3e2";
 }
 function walkUrl(a, b) {
   return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b);
@@ -440,7 +432,7 @@ function dayLegs(day) {
   return out;
 }
 function dayRoutesHTML(day) {
-  var legs = dayLegs(day), w = routeUrls(day);
+  var legs = dayLegs(day), w = routeUrl(day);
   if (!legs.length) return "";
   var h = '<details class="legs" open><summary>Rute hari ini (' + legs.length + " perjalanan)</summary><ol>";
   legs.forEach(function (l) {
@@ -448,13 +440,7 @@ function dayRoutesHTML(day) {
       (l.est ? '<span class="est">' + esc(l.est) + "</span>" : "") + "</li>";
   });
   h += "</ol>";
-  if (w.length) {
-    h += '<p class="walkall">Peta jalan kaki: ';
-    w.forEach(function (u, i) {
-      h += (i ? " · " : "") + '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (w.length > 1 ? "bagian " + (i + 1) : "lihat semua titik") + "</a>";
-    });
-    h += "</p>";
-  }
+  if (w) h += '<a class="walkall" href="' + esc(w) + '" target="_blank" rel="noopener">Lihat semua titik di peta (jalan kaki)</a>';
   return h + "</details>";
 }
 var TAGS = { gratis: "Gratis", berbayar: "Berbayar", cek: "Cek dulu" };
