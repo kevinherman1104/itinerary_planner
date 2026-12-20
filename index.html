@@ -100,6 +100,21 @@ nav button[aria-selected=true] { background:var(--surface); color:var(--ink); bo
 .time { font-weight:700; font-size:15px; padding-top:10px; font-variant-numeric:tabular-nums; }
 .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
 .photo[hidden] { display:none; }
+.photo figcaption a { color:#fff; text-decoration:none; }
+.ev .evimg { position:absolute; left:6px; right:6px; bottom:8px; width:calc(100% - 12px); object-fit:cover; border-radius:6px; pointer-events:none; }
+.idea.hasimg { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:8px; align-items:center; }
+.idea.hasimg > :not(img) { grid-column:2; }
+.idea .ideaimg { grid-row:1 / span 3; width:44px; height:44px; object-fit:cover; border-radius:6px; pointer-events:none; }
+dialog .photo { margin:0 0 10px; border-radius:10px; overflow:hidden; }
+details.legs { margin:10px 0; }
+details.legs summary { cursor:pointer; font-weight:700; }
+details.legs ol { margin:8px 0 6px; padding-left:22px; }
+details.legs li { margin:4px 0; }
+details.legs li a { text-decoration:none; }
+details.legs li a:hover { text-decoration:underline; }
+details.legs .est { display:block; font-size:12px; opacity:.75; }
+details.legs .walkall { font-size:13px; }
+
 .photo { margin:0; aspect-ratio:16/9; background:var(--line); position:relative; }
 .photo img { width:100%; height:100%; object-fit:cover; display:block; }
 .photo figcaption { position:absolute; right:6px; bottom:6px; font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; }
@@ -378,8 +393,23 @@ function eur(n) {
   return new Intl.NumberFormat("id-ID", { minimumFractionDigits: r % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(r) + " EUR";
 }
 function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+var PHOTOS_DATA = {"byid": {"s100": "Graben (Vienna)", "s104": "Kärntner Straße", "s101": "Anker Clock", "s102": "St. Stephen's Cathedral, Vienna", "s103": "St. Peter's Church, Vienna", "s104b": "Graben (Vienna)", "s105": "Maria-Theresien-Platz", "s106": "Palace of Justice, Vienna", "s107": "Austrian Parliament Building", "s108": "Vienna City Hall", "s109": "Freyung", "s110": "Votivkirche", "s303": "Schönbrunn Palace", "s304": "Schönbrunn Palace", "s221": "Neuer Markt (Vienna)", "s206": "Imperial Crypt", "s203": "Augustinian Church, Vienna", "s204": "Austrian National Library", "s208": "Vienna City Hall", "s209": "Figlmüller", "s210": "Graben (Vienna)", "s211": "St. Stephen's Cathedral, Vienna", "s302": "Wien Westbahnhof", "s202": "Hofburg", "s320": "Vienna City Hall", "s306": "Wien Westbahnhof", "s201": "Jesuit Church, Vienna", "i03": "Belvedere, Vienna", "i07": "Natural History Museum, Vienna", "i10": "Albertina", "i11": "Haus der Musik", "i12": "Café Central", "i13": "Demel", "i14": "St. Stephen's Cathedral, Vienna", "k320": "Imperial Treasury, Vienna", "k321": "Maria-Theresien-Platz", "k322": "Albertina", "k323": "Karlskirche", "k310": "Wien Hauptbahnhof", "k301": "Wien Hauptbahnhof", "k407": "Most SNP", "i06": "Maria-Theresien-Platz", "i04": "Schönbrunn Palace"}, "meta": {"Albertina": {"f": "img/albertina.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Albertina.JPG"}, "Augustinian Church, Vienna": {"f": "img/augustinian-church-vienna.jpg", "by": "Bede735c", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Augustinian_Church_Vienna.jpg"}, "Austrian National Library": {"f": "img/austrian-national-library.jpg", "by": "Richard Hopkins", "lic": "CC BY 2.0", "src": "https://commons.wikimedia.org/wiki/File:State_Hall_of_the_Austrian_National_Library_NightFall404_1.jpg"}, "Austrian Parliament Building": {"f": "img/austrian-parliament-building.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Parlamentsgeb%C3%A4ude.JPG"}, "Belvedere, Vienna": {"f": "img/belvedere-vienna.jpg", "by": "Diego Delso", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg"}, "Café Central": {"f": "img/caf-central.jpg", "by": "User:Florian Prischl", "lic": "Public domain", "src": "https://commons.wikimedia.org/wiki/File:Palais_Ferstel.jpg"}, "Demel": {"f": "img/demel.jpg", "by": "Johann Werfring", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Demel_aussen.jpg"}, "Graben (Vienna)": {"f": "img/graben-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Graben_(2).JPG"}, "Haus der Musik": {"f": "img/haus-der-musik.jpg", "by": "Clemens PFEIFFER, A-1190 Wien", "lic": "Attribution", "src": "https://commons.wikimedia.org/wiki/File:Haus-Der-Musik-Wien.jpg"}, "Hofburg": {"f": "img/hofburg.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 3.0 at", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Neue_Hofburg.JPG"}, "Imperial Crypt": {"f": "img/imperial-crypt.jpg", "by": "Robert Heilinger", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kapuzinerkirche_77198_in_A-1010_Wien.jpg"}, "Imperial Treasury, Vienna": {"f": "img/imperial-treasury-vienna.jpg", "by": "Bede735c", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Imperial_Crown_Orb_and_Sceptre_of_Austria_(Imperial_Treasury).jpg"}, "Jesuit Church, Vienna": {"f": "img/jesuit-church-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Universit%C3%A4tskirche_(1).JPG"}, "Karlskirche": {"f": "img/karlskirche.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Karlskirche_Abendsonne_1.jpg"}, "Kärntner Straße": {"f": "img/k-rntner-stra-e.jpg", "by": "reivax from Washington, DC, USA", "lic": "CC BY-SA 2.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Kaerntner_Strasse.jpg"}, "Maria-Theresien-Platz": {"f": "img/maria-theresien-platz.jpg", "by": "Manfred Werner - Tsui", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Maria-Theresien-Platz_Kunsthistorisches_Museum_Wien_2010.jpg"}, "Most SNP": {"f": "img/most-snp.jpg", "by": "Pudelek (Marcin Szala)", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Most_SNP,_Bratislava_(by_Pudelek).JPG"}, "Natural History Museum, Vienna": {"f": "img/natural-history-museum-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Naturhistorisches_Museum_(4).JPG"}, "Palace of Justice, Vienna": {"f": "img/palace-of-justice-vienna.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Justizpalast_a.jpg"}, "Schönbrunn Palace": {"f": "img/sch-nbrunn-palace.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG"}, "St. Peter's Church, Vienna": {"f": "img/st-peter-s-church-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Peterskirche_(1).JPG"}, "St. Stephen's Cathedral, Vienna": {"f": "img/st-stephen-s-cathedral-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG"}, "Vienna City Hall": {"f": "img/vienna-city-hall.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Rathaus_hochaufl%C3%B6send.jpg"}, "Votivkirche": {"f": "img/votivkirche.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Votivkirche_(a).JPG"}, "Wien Hauptbahnhof": {"f": "img/wien-hauptbahnhof.jpg", "by": "Bahnfrend", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Hauptbahnhof,_2019_(01).jpg"}, "Wien Westbahnhof": {"f": "img/wien-westbahnhof.jpg", "by": "Sven Gross-Selbeck", "lic": "CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Westbahnhof_Wien._Au%C3%9Fenansicht_von_Nordosten_(2012).jpg"}, "Anker Clock": {"f": "img/anker-clock.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Ankeruhr%2C_Hoher_Markt%2C_Vienna.jpg"}, "Figlmüller": {"f": "img/figlm-ller.jpg", "by": "Brücke-Osteuropa", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller_Wollzeile_Wien.JPG"}, "Freyung": {"f": "img/freyung.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Freyung_a.jpg"}, "Neuer Markt (Vienna)": {"f": "img/neuer-markt-vienna.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Neuer_Markt_a.jpg"}}};
+var PHOTOS = typeof PHOTOS_DATA !== "undefined" ? PHOTOS_DATA : { byid: {}, meta: {} };
+function photoOf(s) {
+  var t = PHOTOS.byid[s.id] || s.wiki;
+  return t ? PHOTOS.meta[t] || null : null;
+}
+function photoHTML(s) {
+  var p = photoOf(s);
+  if (!p) return "";
+  return '<figure class="photo"><img src="' + esc(p.f) + '" alt="' + esc(s.title) + '" loading="lazy">' +
+    '<figcaption><a href="' + esc(p.src) + '" target="_blank" rel="noopener">© ' + esc(p.by || "Wikimedia Commons") + (p.lic ? " · " + esc(p.lic) : "") + "</a></figcaption></figure>";
+}
+function timedStops(day) {
+  return day.stops.filter(function (s) { return toMin(s.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
+}
 function routeUrl(day) {
-  var pts = day.stops.filter(function (s) { return s.place; }).map(function (s) { return s.place; });
+  var pts = timedStops(day).filter(function (s) { return s.place; }).map(function (s) { return s.place; });
   var uniq = [];
   pts.forEach(function (p) { if (uniq[uniq.length - 1] !== p) uniq.push(p); });
   if (uniq.length < 2) return null;
@@ -388,6 +418,28 @@ function routeUrl(day) {
   var mid = uniq.slice(1, -1).slice(0, 8);
   if (mid.length) u += "&waypoints=" + encodeURIComponent(mid.join("|"));
   return u;
+}
+function dayLegs(day) {
+  var out = [], prev = null;
+  timedStops(day).forEach(function (s) {
+    if (!s.place) return;
+    var from = (s.leg && s.leg.origin) || (prev ? prev.place : (s.leg && s.leg.from === "home" ? STAY.place : null));
+    if (from && from !== s.place) out.push({ from: prev ? prev.title : "Apartemen", to: s.title, time: s.time, url: transitUrl(from, s.place), est: (s.leg && (s.leg.transit || s.leg.walk)) || "" });
+    prev = s;
+  });
+  return out;
+}
+function dayRoutesHTML(day) {
+  var legs = dayLegs(day), w = routeUrl(day);
+  if (!legs.length) return "";
+  var h = '<details class="legs" open><summary>Rute hari ini · transportasi umum (' + legs.length + " perjalanan)</summary><ol>";
+  legs.forEach(function (l) {
+    h += '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.time) + "</b> " + esc(l.from) + " → " + esc(l.to) + "</a>" +
+      (l.est ? '<span class="est">' + esc(l.est) + "</span>" : "") + "</li>";
+  });
+  h += "</ol>";
+  if (w) h += '<a class="walkall" href="' + esc(w) + '" target="_blank" rel="noopener">Lihat semua titik di peta (jalan kaki)</a>';
+  return h + "</details>";
 }
 var TAGS = { gratis: "Gratis", berbayar: "Berbayar", cek: "Cek dulu" };
 
@@ -412,7 +464,7 @@ function stopCard(s, o) {
   var h = '<article class="stop' + (isIdea ? " idea" : "") + '" data-id="' + esc(s.id) + '">';
   if (!isIdea) h += '<div class="time">' + esc(s.time || "–") + "</div>";
   h += '<div class="card">';
-  if (s.wiki) h += '<figure class="photo" hidden data-wiki="' + esc(s.wiki) + '" data-alt="' + esc(s.title) + '"></figure>';
+  h += photoHTML(s);
   h += '<div class="body"><div class="head"><h3>' + esc(s.title) + '</h3><span class="tag ' + esc(s.tag || "cek") + '">' +
     esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></div>";
   if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
@@ -456,7 +508,7 @@ function legRow(prev, s) {
   if (!s.place) return "";
   var leg = s.leg || {};
   var fromHome = !prev && leg.from === "home";
-  var origin = fromHome ? STAY.place : (prev && prev.place);
+  var origin = leg.origin || (fromHome ? STAY.place : (prev && prev.place));
   if (!origin || origin === s.place) return "";
   var valid = fromHome || (prev && leg.from === prev.id);
   var parts = [];
@@ -473,11 +525,9 @@ function dayPanel(v, day, o) {
   if (day.sub) h += '<p class="sub">' + esc(day.sub) + "</p>";
   if (day.tip) h += '<p class="tip">' + esc(day.tip) + "</p>";
   h += '<div class="actions">';
-  var r = routeUrl(day);
-  if (r) h += '<a class="btn primary" href="' + esc(r) + '" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a>';
   if (o.edit) h += '<button class="btn" data-act="edit-day" data-day="' + esc(day.id) + '">Ubah judul & catatan hari</button>';
   h += '</div><p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" +
-    (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p></header>";
+    (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p>" + dayRoutesHTML(day) + "</header>";
   h += '<div class="stops">';
   if (!day.stops.length) h += '<p class="empty">Belum ada tempat.</p>';
   day.stops.forEach(function (s, i) {
@@ -596,18 +646,19 @@ function evHTML(e, prev) {
   var leg = s.leg && prev && s.leg.from === prev.id && s.leg.transit ? " 🚇" : "";
   var big = h >= 58;
   var price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
+  var ph = h >= 120 ? photoOf(s) : null, thH = ph ? Math.min(90, h - 70) : 0, thumb = ph ? '<img class="evimg" src="' + esc(ph.f) + '" alt="" loading="lazy" style="height:' + thH + 'px">' : "";
   return '<div class="ev c-' + catOf(s) + (small ? " small" : "") + '" data-id="' + esc(s.id) + '" tabindex="0" role="button"' +
     ' style="top:' + (top + 1) + 'px;height:' + (h - 2) + 'px;left:calc(' + left + '% + 3px);width:calc(' + w + '% - 6px)"' +
     ' title="' + esc(s.time + "–" + fromMin(e.b) + " " + s.title) + '">' +
     (small ? '<div class="evt"><span class="evtime">' + esc(s.time) + "</span> " + esc(s.title) + leg + "</div>"
       : (function () {
-          var avail = (h - 2) - 12 - 15, lines = Math.max(1, Math.floor(avail / 16.5));
+          var avail = (h - 2) - 12 - 15 - (thH ? thH + 6 : 0), lines = Math.max(1, Math.floor(avail / 16.5));
           var showP = price && big && (avail - 16) / 16.5 >= 1.5;
           if (showP) lines = Math.max(1, Math.floor((avail - 16) / 16.5));
           return '<div class="evtime">' + esc(s.time) + "–" + fromMin(e.b) + leg + '</div><div class="evt" style="-webkit-line-clamp:' + lines + '">' + esc(s.title) + "</div>" +
             (showP ? '<div class="evp">' + price + "</div>" : "");
         })()) +
-    '<div class="rs" title="Tarik untuk ubah durasi"></div></div>';
+    thumb + '<div class="rs" title="Tarik untuk ubah durasi"></div></div>';
 }
 
 function calRange(v) {
@@ -646,7 +697,8 @@ function calendarHTML(v) {
     '<p class="hint">Tarik ide ke kalender. Tarik blok dari kalender ke sini untuk menyimpannya sebagai ide.</p><div class="idealist">';
   if (!v.ideas.length) h += '<p class="empty">Belum ada ide.</p>';
   v.ideas.forEach(function (s) {
-    h += '<div class="idea c-' + catOf(s) + '" data-id="' + esc(s.id) + '" role="button" tabindex="0"><b>' + esc(s.title) + "</b>" +
+    var ip = photoOf(s);
+    h += '<div class="idea c-' + catOf(s) + (ip ? " hasimg" : "") + '" data-id="' + esc(s.id) + '" role="button" tabindex="0">' + (ip ? '<img class="ideaimg" src="' + esc(ip.f) + '" alt="" loading="lazy">' : "") + "<b>" + esc(s.title) + "</b>" +
       (s.price ? ' <span class="evp">' + eur(Number(s.price)) + "</span>" : "") + (s.by ? '<span class="by"> · ' + esc(s.by) + "</span>" : "") + "</div>";
   });
   h += "</div></aside></div>";
@@ -662,6 +714,7 @@ function detailHTML(v, s) {
   var a = toMin(s.time);
   var h = '<p class="sub">' + (day ? esc(day.title) + " · " : "Daftar ide · ") + (a != null ? esc(s.time) + "–" + fromMin(a + durOf(s)) : "tanpa jam") +
     ' · <span class="lg c-' + catOf(s) + '">' + esc((CATS.find(function (c) { return c[0] === catOf(s); }) || [0, ""])[1]) + '</span> · <span class="tag ' + esc(s.tag || "cek") + '">' + esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></p>";
+  h = photoHTML(s) + h;
   if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
   if (s.desc) h += "<p>" + esc(s.desc) + "</p>";
   if (s.warn) h += '<p class="warn">' + esc(s.warn) + "</p>";
@@ -681,10 +734,10 @@ function detailHTML(v, s) {
 }
 
 function dayInfoHTML(v, d) {
-  var c = dayCost(d), r = routeUrl(d);
+  var c = dayCost(d);
   return (d.sub ? '<p class="sub">' + esc(d.sub) + "</p>" : "") + (d.tip ? '<p class="tip">' + esc(d.tip) + "</p>" : "") +
     '<p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" + (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p>" +
-    '<div class="actions">' + (r ? '<a class="btn primary" href="' + esc(r) + '" target="_blank" rel="noopener">Rute hari ini (jalan kaki)</a>' : "") +
+    dayRoutesHTML(d) + '<div class="actions">' +
     '<button type="button" class="btn" data-act="edit-day" data-day="' + esc(d.id) + '">Ubah judul & catatan</button></div>';
 }
 
