@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9B72B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F0C546" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<title>Wina · Bratislava · Praha, 23–28 Des 2026</title>
+<style>
+:root {
+  --paper:#FFF6EC; --surface:#FFFFFF; --ink:#18212C; --muted:#5A6676; --line:#EADFD2;
+  --yellow:#E9B72B; --yellow-ink:#3A2C00; --wine:#7A1F2B; --wine-bg:#F6E4E6;
+  --green:#1F6B4A; --green-bg:#DDF0E6; --amber:#8A5A00; --amber-bg:#FBEBC8; --link:#124E8F;
+  --blue-bg:#E3EEFB;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#10151C; --surface:#1A222D; --ink:#EDF0F4; --muted:#A3AEBD; --line:#2C3746;
+    --yellow:#F0C546; --yellow-ink:#2A2000; --wine:#F0A3AD; --wine-bg:#3A1A20;
+    --green:#8FD6B2; --green-bg:#17372A; --amber:#F2C976; --amber-bg:#3A2D10; --link:#8DBCF2; --blue-bg:#17283C;
+  }
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:84px; }
+button, .btn, [role=button], select, summary, label { touch-action:manipulation; -webkit-tap-highlight-color:rgba(35,64,216,.18); }
+.skip { position:absolute; left:8px; top:-80px; z-index:50; padding:10px 14px; border-radius:8px; background:var(--ink); color:var(--paper); font-weight:700; text-decoration:none; }
+.skip:focus-visible { top:8px; }
+#main { scroll-margin-top:84px; }
+#main:focus { outline:none; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.5; }
+h1,h2,h3 { text-wrap:balance; font-family:"Fraunces","Iowan Old Style",Georgia,serif; margin:0; line-height:1.15; }
+a { color:var(--link); }
+:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+.wrap { max-width:1500px; margin:0 auto; padding:0 14px 64px; }
+.hero { background:var(--yellow); color:var(--yellow-ink); padding:40px 14px 76px; }
+.hero .in { max-width:1500px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr); gap:24px 56px; align-items:end; }
+.hero h1 { font-size:clamp(38px,6.6vw,76px); font-weight:800; letter-spacing:-0.03em; line-height:1; }
+.hero p { margin:14px 0 0; font-size:17px; max-width:42ch; }
+.board { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.board:empty { display:none; }
+.board button { width:100%; display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:baseline; text-align:left; padding:13px 16px; border:0; border-radius:4px; background:var(--navy); color:#fff; font:inherit; cursor:pointer; }
+.board button:hover { background:#1E3070; }
+.board button:focus-visible { outline:3px solid var(--yellow-ink); outline-offset:2px; }
+.board .bd { font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-weight:700; font-size:21px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.board .bt { font-size:14.5px; line-height:1.35; color:rgba(255,255,255,.84); }
+.wrap { margin-top:-44px; position:relative; z-index:2; }
+.alerts { margin:0 0 14px; padding:18px 18px 16px; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 6px 22px rgba(0,0,0,.08); }
+.alerts summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.alerts summary::-webkit-details-marker { display:none; }
+.alerts summary::after { content:"–"; font-weight:800; font-size:22px; color:var(--muted); }
+.alerts:not([open]) summary { margin-bottom:0; }
+.alerts:not([open]) summary::after { content:"+"; }
+.alerts h2 { font-size:21px; color:var(--wine); }
+.dgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.dcard { padding:2px 0 2px 13px; border-left:3px solid var(--wine); }
+.dcard h3 { font-size:15px; color:var(--wine); font-family:inherit; font-weight:700; }
+.dcard p { margin:6px 0 0; font-size:14px; }
+.facts { display:grid; gap:8px; margin-top:16px; }
+.facts span { font-size:14px; padding:2px 0 2px 13px; border-left:3px solid var(--link); }
+.disc { margin:16px 0 0; padding:10px 13px; font-size:13.5px; border-left:3px solid var(--amber); border-radius:0 8px 8px 0; background:var(--amber-bg); color:var(--amber); }
+@media (max-width:760px) { .dgrid { grid-template-columns:1fr; } }
+.stay { margin:12px 0; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.stay summary { cursor:pointer; } .stay ul { padding-left:18px; margin:8px 0; } .stay li { margin:4px 0; }
+#bar { margin:12px 0 6px; padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:14px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; overflow:hidden; }
+.bartop { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.vsel { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center; font-weight:700; flex:1 1 320px; min-width:0; }
+.vsel select { width:100%; min-width:0; text-overflow:ellipsis; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; }
+.barbtns { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.barbtns .btn { flex:0 0 auto; }
+.barmeta { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); }
+.who { margin:0; font-size:14px; color:var(--muted); }
+.pill { display:inline-block; padding:4px 11px; border-radius:99px; background:var(--green-bg); color:var(--green); font-size:13px; font-weight:600; }
+.warnt { color:var(--wine); }
+.link { background:none; border:0; color:var(--link); text-decoration:underline; font:inherit; padding:0; cursor:pointer; }
+#vinfo { margin:16px 0 4px; padding-top:16px; border-top:1px solid var(--line); }
+.vhead { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.vhead h2 { font-size:28px; }
+.vnote { margin:6px 0 0; }
+.editing { margin:8px 0 0; padding:6px 10px; background:var(--blue-bg); border-radius:6px; font-size:14px; font-weight:600; }
+nav[role=tablist] { position:sticky; top:0; z-index:5; padding:10px 0 8px; background:var(--paper); }
+.trow { display:flex; gap:4px; padding:4px; background:var(--line); border-radius:12px; }
+#tabs2 { position:static; padding:12px 0 0; background:transparent; }
+.trow.sec button { padding:9px 10px; font-size:14px; }
+nav button { flex:1 1 0; min-width:0; padding:9px 8px; border:0; background:transparent;
+  color:var(--muted); border-radius:9px; font:700 14px/1.2 inherit; font-family:inherit; cursor:pointer; }
+nav button[aria-selected=true] { background:var(--surface); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.15); }
+.dayhead { margin:10px 0 16px; }
+.dayhead h2 { font-size:28px; }
+.sub { margin:2px 0 0; color:var(--muted); font-size:15px; }
+.tip { margin:8px 0; color:var(--muted); font-size:15px; }
+.daycost { margin:8px 0 0; font-size:14px; font-weight:600; }
+.leg { margin:-4px 0 10px 60px; padding:6px 10px; border-left:3px dashed var(--line); font-size:13.5px; color:var(--muted); }
+.stop { display:grid; grid-template-columns:50px 1fr; gap:10px; margin-bottom:14px; }
+.stop.idea { grid-template-columns:1fr; }
+.time { font-weight:700; font-size:15px; padding-top:10px; font-variant-numeric:tabular-nums; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.photo[hidden] { display:none; }
+.card p, dialog p, p.tip { white-space:pre-line; }
+.photo figcaption a { color:#fff; text-decoration:none; }
+.ev .evimg { position:absolute; left:6px; right:6px; bottom:8px; width:calc(100% - 12px); object-fit:cover; border-radius:6px; pointer-events:none; }
+.idea.hasimg { display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:8px; align-items:center; }
+.idea.hasimg > :not(img) { grid-column:2; }
+.idea .ideaimg { grid-row:1 / span 3; width:44px; height:44px; object-fit:cover; border-radius:6px; pointer-events:none; }
+dialog .photo { margin:0 0 10px; border-radius:10px; overflow:hidden; }
+details.legs { margin:10px 0; }
+details.legs summary { cursor:pointer; font-weight:700; }
+details.legs ol { margin:8px 0 6px; padding-left:22px; }
+details.legs li { margin:4px 0; }
+details.legs li a { text-decoration:none; }
+details.legs li a:hover { text-decoration:underline; }
+details.legs .est { display:block; font-size:12px; opacity:.75; }
+details.legs .walkall { font-size:13px; }
+
+.photo { margin:0; aspect-ratio:16/9; background:var(--line); position:relative; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo figcaption { position:absolute; right:6px; bottom:6px; font-size:11px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#fff; }
+.body { padding:13px; }
+.head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.head h3 { font-size:19px; }
+.tag { flex:none; font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:99px; background:var(--line); color:var(--ink); }
+.tag.gratis { background:var(--green-bg); color:var(--green); }
+.tag.berbayar { background:var(--amber-bg); color:var(--amber); }
+.body p { margin:7px 0 0; }
+.by { font-size:13px; color:var(--muted); margin-top:2px !important; }
+.hours { color:var(--muted); font-size:14px; }
+.recheck { color:var(--amber); font-size:13px; font-weight:600; }
+.src { color:var(--muted); font-size:12.5px; font-style:italic; }
+.note { background:var(--blue-bg); padding:6px 10px; border-radius:6px; font-size:14px; }
+.warn { background:var(--wine-bg); color:var(--wine); padding:6px 10px; border-radius:6px; font-size:14px; font-weight:600; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.btn { display:inline-block; padding:9px 13px; border-radius:8px; border:1px solid var(--line); text-decoration:none; font:600 14px/1.2 inherit; font-family:inherit;
+  color:var(--ink); background:var(--surface); cursor:pointer; }
+.btn:hover { background:var(--line); border-color:var(--muted); }
+.btn.primary:hover, .btn.on:hover { background:var(--ink); opacity:.88; }
+nav button:not([aria-selected=true]):hover, .mdays button:not([aria-selected=true]):hover { color:var(--ink); background:rgba(127,127,127,.18); }
+.schips button:not(.on):hover, .step button:hover { background:var(--line); border-color:var(--muted); }
+.btn.primary, .btn.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.btn.danger { color:var(--wine); }
+.btn.add { width:100%; padding:12px; border-style:dashed; margin-top:4px; }
+.addrow { display:grid; gap:8px; }
+.btn.wide { width:100%; padding:12px; margin-top:8px; }
+select.btn { max-width:150px; }
+.vote { white-space:nowrap; }
+.empty { color:var(--muted); font-style:italic; }
+.cost { margin-top:26px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.cost h2 { font-size:19px; margin-bottom:8px; }
+.cost table { width:100%; border-collapse:collapse; font-size:15px; }
+.cost td { padding:6px 0; border-bottom:1px solid var(--line); }
+.cost td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.cost tr:last-child td { border-bottom:0; font-weight:700; }
+.checks { display:grid; gap:6px; margin-bottom:12px; }
+.checks label { padding:8px 10px; background:var(--surface); border:1px solid var(--line); border-radius:8px; }
+.cmpwrap { overflow-x:auto; margin-bottom:10px; }
+table.cmp { border-collapse:collapse; width:100%; table-layout:fixed; font-size:14px; background:var(--surface); }
+table.cmp col.c0 { width:112px; }
+table.cmp th, table.cmp td { border:1px solid var(--line); padding:8px; vertical-align:top; text-align:left; overflow-wrap:anywhere; }
+table.cmp th.rowh, table.cmp td.rowh { background:var(--paper); font-size:13px; font-weight:700; }
+table.cmp ol { margin:0; padding-left:18px; } table.cmp li { margin:3px 0; }
+li.uniq { color:var(--amber); font-weight:600; }
+.cmpday { font-size:18px; margin:16px 0 6px; }
+.help ol { padding-left:20px; } .help li { margin:8px 0; }
+
+.help, .cost { max-width:760px; }
+.calhint { font-size:14px; color:var(--muted); margin:10px 0; }
+.planner { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:14px; align-items:start; }
+@media (max-width:900px) { .planner { grid-template-columns:1fr; } }
+.cal { background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+.calhead, .calbody { display:grid; grid-template-columns:48px repeat(6, minmax(0,1fr)); }
+.calhead { border-bottom:1px solid var(--line); position:sticky; top:0; z-index:6; background:var(--surface); border-radius:10px 10px 0 0; }
+.dh { padding:8px; border-left:1px solid var(--line); min-width:0; }
+.dhl b { font-size:16px; } .dhs { font-size:12.5px; color:var(--muted); }
+.untimed { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+.hours { position:relative; }
+.hr { position:absolute; right:6px; font-size:11px; color:var(--muted); margin-top:-7px; }
+.hr:first-child { margin-top:2px; }
+.daycol { position:relative; border-left:1px solid var(--line); background-image:linear-gradient(to bottom, var(--line) 1px, transparent 1px); cursor:copy; }
+.ev, .idea { border-left:4px solid var(--muted); background:var(--line); color:var(--ink); user-select:none; -webkit-user-select:none; touch-action:none; cursor:grab; }
+@media (pointer:coarse) { .ev, .idea { touch-action:auto; } }
+.ev { position:absolute; border-radius:6px; padding:2px 6px; font-size:12.5px; line-height:1.25; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,.12); z-index:1; }
+.ev:hover { z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.ev.chip { position:static; padding:3px 6px; font-size:12px; border-radius:5px; }
+.t-gratis { background:var(--green-bg); border-left-color:var(--green); }
+.t-berbayar { background:var(--amber-bg); border-left-color:var(--amber); }
+.ev.small { padding:0 6px; font-size:11.5px; line-height:17px; }
+.ev.small .evt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.evtime { font-weight:700; font-variant-numeric:tabular-nums; }
+.evp { font-size:11.5px; opacity:.85; }
+.rs { position:absolute; left:0; right:0; bottom:0; height:8px; cursor:ns-resize; }
+.ev.dragging, .idea.dragging { opacity:.35; }
+.preview { position:absolute; left:2px; right:2px; border:2px dashed var(--link); border-radius:6px; background:rgba(18,78,143,.10); font-size:12px; font-weight:700; padding:2px 6px; pointer-events:none; z-index:5; }
+.ghost { position:fixed; z-index:60; pointer-events:none; background:var(--ink); color:var(--paper); padding:5px 9px; border-radius:6px; font-size:13px; max-width:240px; }
+.ideas { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px; position:sticky; top:8px; max-height:calc(100vh - 16px); overflow:auto; }
+.ideas.over { outline:3px dashed var(--link); }
+.ideahead { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.ideahead h3 { font-size:19px; }
+.idea { padding:7px 9px; border-radius:6px; margin-top:6px; font-size:13.5px; }
+.hint { font-size:12.5px; color:var(--muted); margin:6px 0; }
+.leg.inline { margin:10px 0 0; }
+
+/* --- kategori ala desain referensi --- */
+:root { --navy:#14214F; --blue:#2340D8; --green2:#2E7D4F; --orange:#E4572E; --peach:#FDE1CC; --peach-ink:#8A3A12; --dayblue:#2340D8; --dayorange:#E4572E; }
+@media (prefers-color-scheme: dark) { :root { --peach:#F6C9A8; --dayblue:#8FA6FF; --dayorange:#FF8A5C; } }
+.c-perjalanan { background:var(--navy); color:#fff; }
+.c-atraksi { background:var(--blue); color:#fff; }
+.c-pasar { background:var(--green2); color:#fff; }
+.c-acara { background:var(--orange); color:#fff; }
+.c-makan { background:var(--peach); color:var(--peach-ink); }
+.c-bebas { background:var(--surface); color:var(--ink); border:2px dashed var(--navy) !important; }
+@media (prefers-color-scheme: dark) { .c-bebas { border-color:var(--muted) !important; } .c-perjalanan { background:#2B3B78; } }
+.legend { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+.lg { display:inline-block; padding:4px 12px; border-radius:99px; font-size:13px; font-weight:700; }
+.ev, .idea { border:0 !important; box-shadow:none; }
+.ev { border-radius:10px; padding:6px 9px; }
+.ev.small { border-radius:7px; padding:0 8px; }
+.ev .evtime { font-size:12px; font-weight:700; opacity:.9; display:block; }
+.ev.small .evtime { display:inline; }
+.ev .evt { font-weight:800; font-size:13.5px; line-height:16.5px; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; }
+.ev.small .evt { font-size:12px; font-weight:700; display:block; line-height:17px; }
+.ev .evp { font-size:12px; font-weight:500; opacity:.9; margin-top:2px; }
+.ev:hover { filter:brightness(1.06); box-shadow:0 3px 10px rgba(0,0,0,.18); }
+.idea { border-radius:10px; padding:8px 10px; }
+.idea .by { color:inherit; opacity:.85; font-weight:500; }
+.ev.c-bebas, .idea.c-bebas, .lg.c-bebas { border:2px dashed var(--navy) !important; }
+@media (prefers-color-scheme: dark) { .ev.c-bebas, .idea.c-bebas, .lg.c-bebas { border-color:var(--muted) !important; } }
+.dname { font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-style:italic; font-weight:800; font-size:26px; color:var(--dayblue); }
+.ddate { color:var(--dayorange); font-weight:800; font-size:14px; letter-spacing:.02em; }
+.dh .dhs { margin-top:2px; }
+.dh, .daycol { border-left:0 !important; }
+.calhead, .cal { background:transparent; border:0; }
+.calhead { background:var(--paper); }
+.cal { border-radius:0; }
+.hr { font-weight:700; font-size:12px; }
+.daycol { background-image:linear-gradient(to bottom, rgba(0,0,0,.06) 1px, transparent 1px); }
+@media (prefers-color-scheme: dark) { .daycol { background-image:linear-gradient(to bottom, rgba(255,255,255,.07) 1px, transparent 1px); } }
+.ideas { background:var(--surface); }
+.only-cloud { display:none; } body.cloud .only-cloud { display:revert; } body.cloud .only-local { display:none; }
+.foot { margin-top:18px; color:var(--muted); font-size:13px; }
+.static-note { margin:12px 0; padding:10px 12px; background:var(--blue-bg); border-radius:8px; font-size:14px; }
+dialog { width:min(560px,94vw); max-height:90vh; border:1px solid var(--line); border-radius:12px; padding:0; background:var(--surface); color:var(--ink); }
+dialog::backdrop { background:rgba(0,0,0,.45); }
+dialog { overscroll-behavior:contain; }
+dialog form { padding:16px; }
+dialog h2 { font-size:21px; margin-bottom:10px; }
+dialog label { display:block; margin:10px 0; font-size:14px; font-weight:600; }
+dialog input, dialog textarea, dialog select { display:block; width:100%; margin-top:4px; padding:9px; border:1px solid var(--line); border-radius:8px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
+#dlgsave[hidden] { display:none; }
+dialog.sheet [data-act=close-dlg] { display:none; }
+dialog.sheet #dlgsave { flex:1; min-height:48px; }
+.dlgbtns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; position:sticky; bottom:0; background:var(--surface); padding-top:8px; }
+.ok { font-weight:600; color:var(--green); }
+.ok textarea { width:100%; margin-top:6px; }
+
+/* --- hape: agenda per hari + sheet atur jadwal --- */
+.mdays { position:sticky; top:0; z-index:6; display:flex; gap:6px; padding:8px 0; background:var(--paper); overflow-x:auto; }
+.mdays button { flex:1 0 auto; min-height:48px; padding:6px 14px; border:0; border-radius:12px; background:var(--line); color:var(--muted); font-family:inherit; font-weight:700; font-size:14px; line-height:1.2; text-align:center; cursor:pointer; }
+.mdays button small { display:block; font-weight:600; font-size:11px; }
+.mdays button[aria-selected=true] { background:var(--ink); color:var(--paper); }
+.mdh { margin:8px 0 12px; }
+.mag { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.mrow { display:grid; grid-template-columns:52px 1fr; gap:10px; }
+.mtime { font-weight:800; font-size:14px; padding-top:12px; font-variant-numeric:tabular-nums; }
+.mtime small { display:block; font-weight:600; color:var(--muted); font-size:12px; }
+.mcard { border-radius:12px; padding:10px 12px; display:grid; gap:4px; cursor:pointer; }
+.mcard .top { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+.mcard b { font-size:15px; line-height:1.3; overflow-wrap:anywhere; }
+.mcard .mtitle { all:unset; display:inline; cursor:pointer; }
+.mcard .mtitle:focus-visible { outline:3px solid currentColor; outline-offset:3px; border-radius:4px; }
+table.cmp b { font-variant-numeric:tabular-nums; }
+.mcard .by { color:inherit; opacity:.85; }
+.mcard .mbtns { margin-top:6px; }
+.mcard .mbtns button { width:100%; min-height:42px; border:0; border-radius:10px; font-family:inherit; font-weight:700; font-size:14px; background:rgba(127,127,127,.22); color:inherit; cursor:pointer; }
+.mhead { margin:16px 0 6px; font-size:13px; font-weight:700; color:var(--muted); }
+.slabel { margin:14px 0 6px; font-size:13px; font-weight:700; color:var(--muted); }
+.schips, .step { display:flex; flex-wrap:nowrap; gap:8px; align-items:center; }
+.schips button, .step button { min-height:46px; padding:0 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:inherit; font-weight:700; font-size:14px; cursor:pointer; }
+.schips button.on { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.step .val { flex:1; min-width:84px; text-align:center; font-weight:800; font-size:17px; }
+.step input[type=time] { flex:1; min-width:0; width:auto; margin:0; padding:10px; text-align:center; font-weight:800; font-size:17px; }
+.mslot { list-style:none; padding:10px; border-radius:14px; border:2px solid var(--line); background:var(--surface); }
+.mslothead { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; margin:0 2px 8px; }
+.mslothead b { font-variant-numeric:tabular-nums; }
+.mslothead span { font-size:12.5px; color:var(--muted); font-weight:600; }
+.mslot .mag { gap:8px; }
+.mslot .btn.add { margin-top:8px; }
+.opt { display:inline-block; padding:1px 7px; margin-right:4px; border-radius:99px; background:rgba(127,127,127,.28); font-size:11.5px; font-weight:800; vertical-align:1px; }
+@media (max-width:720px) {
+  dialog { width:100%; max-width:none; margin:auto 0 0; border-radius:16px 16px 0 0; max-height:88vh; }
+  .hero { padding:22px 14px 56px; }
+  .hero .in { grid-template-columns:minmax(0,1fr); gap:0; }
+  .hero h1 { font-size:34px; }
+  .hero p { font-size:15px; margin-top:8px; }
+  .board { display:none; }
+  .alerts { padding:12px; }
+  .dgrid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -12px; padding:0 12px 4px; }
+  .dcard { flex:0 0 78%; scroll-snap-align:start; }
+  .dgrid { gap:16px; }
+  .vhead { flex-direction:column; }
+  .vhead h2 { font-size:24px; }
+  .barbtns, .barbtns .btn { flex:1 1 100%; }
+}
+.vsel, [data-act="new-version"], [data-act="del-version"], [data-act="edit-version"], [data-act="clear-all"] { display:none !important; }
+@media (min-width:901px) { .cal { overflow-x:auto; } .calhead, .calbody { min-width:1020px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lompat ke jadwal</a>
+<div class="hero"><div class="in">
+  <div>
+    <h1>Wina, Bratislava, Praha</h1>
+    <p>23–28 Desember 2026. Semua perubahan tersimpan online otomatis.</p>
+  </div>
+  <ul class="board" id="board" aria-label="Enam hari"></ul>
+</div></div>
+<main class="wrap" id="main" tabindex="-1">
+  <div id="static"><div class="static-note">Memuat…</div></div>
+
+  <div id="app" hidden>
+    <div id="bar"></div>
+    <nav role="tablist" aria-label="Menu" id="tabs2"></nav>
+    <div id="vinfo"></div>
+    <div id="stays"></div>
+    <section id="panel" class="panel"></section>
+    <section class="cost" id="cost"></section>
+  </div>
+
+  <template id="helptpl">
+    <div class="help">
+      <header class="dayhead"><h2>Cara pakai</h2></header>
+      <ol>
+        <li><b>Paling enak dibuka di laptop.</b> Di HP tetap bisa, tapi layarnya sempit.</li>
+        
+        <li><b>Pindah jam atau hari:</b> tarik blok ke jam/kolom lain. Kotak putus-putus menunjukkan jam barunya.</li>
+        <li><b>Ubah durasi:</b> tarik ujung bawah blok.</li>
+        <li><b>Tambah tempat:</b> klik slot kosong di kalender. <b>Tambah ide:</b> tombol “+ Tambah ide” di kolom Ide.</li>
+        <li><b>Pakai ide:</b> tarik ide dari kolom kanan ke kalender. Tarik blok ke kolom Ide untuk menyimpannya lagi sebagai ide.</li>
+        <li><b>Detail, ubah, hapus:</b> klik bloknya. Klik “info” di samping tanggal untuk catatan hari dan rute.</li>
+        
+        <li class="only-local">Selesai? Tekan <b>Kirim file</b> lalu kirim file itu ke Kevin.</li>
+        <li class="only-cloud">Tidak perlu kirim apa-apa: semua perubahan tersimpan online otomatis dan langsung terlihat oleh semua orang. Cek tulisan ☁️ di bawah tombol.</li>
+      </ol>
+      <p class="tip">Kalau tombol tidak jalan saat dibuka dari preview WhatsApp, simpan file dulu lalu buka di browser (Chrome/Safari) atau laptop. Perubahan disimpan di browser itu saja, jadi kirim file setelah selesai edit.</p>
+    </div>
+  </template>
+
+  <p class="foot">Jam buka dan harga ditandai sumbernya di tiap kartu (situs resmi, pihak ketiga, atau belum dicek). Data dicek 1–3 Des 2026 dari hasil pencarian dan bisa berubah, terutama harga dan jam libur Natal. Foto dimuat dari Wikipedia saat online.</p>
+</main>
+
+<dialog id="dlg">
+  <form id="dlgform" method="dialog">
+    <h2 id="dlgtitle"></h2>
+    <div id="dlgbody"></div>
+    <div class="dlgbtns">
+      <button type="button" class="btn" data-act="close-dlg">Tutup</button>
+      <button type="submit" class="btn primary" id="dlgsave">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../firebase-config.js"></script>
+<script type="application/json" id="seed">{"app": "vienna-trip-2026", "v": 1, "versions": [{"id": "kv-2328", "name": "Itinerary 23–28 Des", "author": "Kevin & Josephine", "created": "2026-12-21T00:00:00Z", "updated": "2026-12-21T00:00:00.000Z", "note": "Wina 23–25, Bratislava 25–26, Praha 26–28.", "days": [{"id": "d1", "date": "2026-12-23", "label": "Rab 23", "title": "Rabu 23 Des", "sub": "Wina: tiba & pusat kota", "tip": "", "stops": [{"id": "s099", "title": "Tiba di Wina", "tag": "gratis", "price": null, "desc": "• Kumpul: pintu keluar terminal VIB Erdberg (atas stasiun U3)\n• U3 → Westbahnhof, ganti U6 → Alser Straße (±30 mnt)\n• Titip koper di Bounce dekat stasiun Alser Straße\n• Malam: ambil koper, jalan ±8 mnt ke apartemen", "warn": "Pesan Bounce sekarang. Kabari host jam kedatangan.", "hours": "• Bounce: 24 jam, ±€3,50/koper, pesan online dulu\n• Alternatif: loker Westbahnhof (lantai E0), 24 jam, €2–4,50", "src": "bounce.com/stores/vienna/TU_9h6", "place": "Vienna International Busterminal (VIB), Erdbergstraße 200A, 1030 Wien", "dur": 30, "cat": "perjalanan", "time": "09:00", "note": "", "by": "Kevin & Josephine"}, {"id": "vr03", "time": "10:00", "dur": 30, "title": "Wiener Staatsoper", "cat": "atraksi", "tag": "gratis", "price": 0, "desc": "", "hours": "Lihat dari luar", "src": "Dari Verio", "place": "Wiener Staatsoper, Opernring 2, 1010 Wien", "by": "Verio"}, {"id": "vr04", "time": "10:30", "dur": 60, "title": "SiL (makan)", "cat": "makan", "tag": "cek", "price": null, "desc": "", "hours": "", "src": "Dari Verio", "place": "", "by": "Verio", "warn": "Alamat & jam buka belum dicek."}, {"id": "i06", "title": "Kunsthistorisches Museum", "tag": "berbayar", "price": 22, "desc": "Lewat Maria-Theresien-Denkmal dulu.", "hours": "23 Des: 10:00–18:00", "src": "Dicek: situs resmi.", "place": "Kunsthistorisches Museum, Maria-Theresien-Platz, 1010 Wien", "wiki": "Kunsthistorisches Museum", "by": "Tamariska", "dur": 150, "cat": "atraksi", "time": "11:30", "warn": "Wajib booking slot waktu."}, {"id": "s106", "title": "Justizpalast (aula)", "tag": "gratis", "price": 0, "desc": "• Aula megah, gratis\n• Ada pemeriksaan keamanan", "warn": "Masuk terakhir sebelum 15:30. Ada pemeriksaan keamanan.", "hours": "Sen–Jum 09:30–15:30", "src": "justizcafe.at · justiz.gv.at", "place": "Justizpalast, Schmerlingplatz 11, 1010 Wien", "wiki": "Palace of Justice, Vienna", "by": "Tamariska", "dur": 30, "cat": "atraksi", "time": "14:00", "note": ""}, {"id": "i13", "title": "Demel", "tag": "berbayar", "price": null, "desc": "Toko kue kerajaan klasik.", "hours": "Setiap hari 10:00–19:00", "src": "", "place": "Demel, Kohlmarkt 14, 1010 Wien", "dur": 60, "cat": "makan", "time": "14:30", "warn": "Tidak bisa reservasi, bisa antre."}, {"tag": "berbayar", "price": 16, "desc": "• Mahkota & perhiasan Habsburg\n• Di kompleks Hofburg (Schweizerhof)", "hours": "23 Des: 09:00–17:30 (masuk terakhir 17:00)", "src": "kaiserliche-schatzkammer.at · wien.info", "place": "Kaiserliche Schatzkammer Wien, Hofburg Schweizerhof", "dur": 60, "cat": "atraksi", "id": "k320", "time": "15:30", "title": "Schatzkammer (Kaiserliche Schatzkammer)", "priceNote": "online; diskon mahasiswa hanya \u003c25 th", "wiki": "Imperial Treasury, Vienna", "warn": "Wajib booking slot waktu."}, {"id": "s204", "title": "State Hall", "tag": "berbayar", "price": 12, "priceNote": "tanya harga mahasiswa di loket", "desc": "Aula perpustakaan barok di Josefsplatz.", "hours": "Rabu 09:00–18:00", "src": "onb.ac.at · wien.info", "place": "Prunksaal Österreichische Nationalbibliothek, Josefsplatz 1, 1010 Wien", "wiki": "Austrian National Library", "by": "Tamariska", "dur": 45, "cat": "atraksi", "time": "16:30", "note": ""}, {"id": "s203", "title": "Augustinerkirche", "tag": "gratis", "price": 0, "desc": "Gereja tempat Sisi & Franz Joseph menikah.", "hours": "Rabu 08:00–18:00", "src": "augustinerkirche.at", "place": "Augustinerkirche, Augustinerstraße 3, 1010 Wien", "wiki": "Augustinian Church, Vienna", "by": "Tamariska", "dur": 30, "cat": "atraksi", "time": "17:15", "warn": "Tutup 18:00, jadi hanya ±15 menit di dalam."}, {"id": "s201", "title": "Jesuitenkirche", "tag": "gratis", "price": 0, "desc": "• Gereja barok, langit-langit ilusi\n• Gratis", "hours": "Setiap hari 08:00–21:00, gratis", "src": "jesuitenkirche-wien.at", "place": "Jesuitenkirche, Dr.-Ignaz-Seipel-Platz 1, 1010 Wien", "wiki": "Jesuit Church, Vienna", "by": "Tamariska", "dur": 40, "cat": "atraksi", "time": "17:45"}, {"id": "k101", "title": "Stephansplatz, Stephansdom, Graben, Peterskirche", "tag": "gratis", "price": 0, "desc": "• Area utama gratis\n• Masuk sekarang, jam turis pagi habis 11:30", "hours": "• Stephansdom jam turis: sampai 16:30\n• Peterskirche: sampai 19:00\n• Pasar Stephansplatz: sampai 21:00", "src": "stephanskirche.at", "place": "Stephansdom, Stephansplatz 3, 1010 Wien", "wiki": "St. Stephen's Cathedral, Vienna", "dur": 120, "cat": "atraksi", "time": "18:30", "note": "", "by": "Kevin & Josephine", "warn": "Jam turis Stephansdom habis 16:30. Peterskirche tutup 19:00."}, {"id": "s112", "title": "Pulang", "tag": "gratis", "price": 0, "desc": "Check-in di apartemen (dibuka mulai 15:00). Pastikan host tahu kalian datang malam.", "hours": "", "src": "", "place": "Martinstraße 19, 1180 Wien", "dur": 30, "cat": "perjalanan", "time": "20:30"}]}, {"id": "d2", "date": "2026-12-24", "label": "Kam 24", "title": "Kamis 24 Des", "sub": "Malam Natal: seharian di Schönbrunn", "tip": "• Booking slot istana 08:30 dan Figlmüller dari sekarang\n• Toko tutup ±13:00, pasar tutup 16:00–18:30", "stops": [{"id": "s220", "time": "08:30", "title": "Berangkat ke Schönbrunn", "tag": "gratis", "price": 0, "desc": "Berangkat pagi untuk slot pertama.", "hours": "", "src": "", "place": "Schönbrunn U-Bahn, 1130 Wien", "leg": {"from": "home", "transit": "U6 Alser Straße → Längenfeldgasse, U4 → Schönbrunn; ±25 mnt (dicek di Google Maps 20 Des)"}, "dur": 30, "cat": "perjalanan"}, {"id": "s303", "leg": {"from": "s220", "walk": "5 mnt dari stasiun U4"}, "time": "09:00", "title": "Istana Schönbrunn (Sisi Pass, slot 08:30)", "tag": "berbayar", "price": 69, "desc": "• Beli Sisi Pass di imperialtickets.com\n• Pilih slot 24 Des 08:30\n• Telat = tiket istana hangus\n• Tur 40 ruangan + audio guide, ±75 mnt", "hours": "24 Des: 08:30–17:00, masuk terakhir 16:15", "src": "schoenbrunn.at", "place": "Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien", "wiki": "Schönbrunn Palace", "by": "Josephine", "dur": 180, "cat": "atraksi", "priceNote": "per orang, tidak ada harga mahasiswa", "note": ""}, {"tag": "berbayar", "price": null, "desc": "• Café Residenz sekarang bernama Gerstner (lokasi sama, Kavalierstrakt)\n• Ada show apfelstrudel\n• Alternatif: kios pasar Natal", "hours": "24 Des: 10:00–16:00, dapur tutup 15:00", "src": "gerstner.at", "place": "Gerstner K. u. K. Hofzuckerbäcker, Schloss Schönbrunn, 1130 Wien", "dur": 60, "id": "k202", "time": "12:00", "title": "Makan siang di area Schönbrunn (Café Residenz / strudel)", "warn": "Pesan makanan sebelum 15:00.", "leg": {"from": "i04", "walk": "15 mnt turun"}, "cat": "makan"}, {"id": "i04", "title": "Taman Schönbrunn & bukit Gloriette", "tag": "gratis", "price": 0, "desc": "• Taman barok, naik ke bukit Gloriette\n• View kota gratis\n• Teras Gloriette tutup di musim dingin", "hours": "Taman 06:30–17:30, gratis", "src": "schoenbrunn.at", "place": "Schönbrunn Palace Park, 1130 Wien", "wiki": "Schönbrunn Palace Gardens", "time": "13:00", "leg": {"from": "s303", "walk": "10–15 mnt naik ke Gloriette"}, "dur": 120, "cat": "atraksi", "note": "", "by": "Kevin & Josephine"}, {"id": "s304", "leg": {"from": "k202", "walk": "2 mnt (depan istana)"}, "time": "15:00", "title": "Pasar Natal Schönbrunn", "tag": "gratis", "price": 0, "desc": "±90 kios di depan istana.", "hours": "• 24 Des: 10:00–16:00\n• 25–26 Des: 10:00–19:00", "src": "wien.info", "place": "Schönbrunn Palace Christmas Market, Schönbrunner Schloßstraße 47, 1130 Wien", "wiki": "Schönbrunn Palace", "dur": 60, "cat": "pasar", "note": "", "by": "Kevin & Josephine"}, {"id": "s208", "leg": {"from": "s304", "transit": "U4 Schönbrunn → Karlsplatz, U2 → Rathaus; ±34 mnt (dicek di Google Maps 20 Des)"}, "time": "16:30", "title": "Pasar Natal Rathausplatz", "tag": "gratis", "price": 0, "desc": "Pasar Natal terbesar di Wina.", "hours": "• Harian: 10:00–22:00\n• 24 Des: 10:00–18:30\n• Hari terakhir: 26 Des", "src": "wien.info", "place": "Rathausplatz, 1010 Wien", "wiki": "Vienna City Hall", "dur": 90, "cat": "pasar"}]}, {"id": "d3", "date": "2026-12-25", "label": "Jum 25", "title": "Jumat 25 Des", "sub": "Wina pagi–sore, lalu malam ke Bratislava", "tip": "• Libur nasional, toko tutup\n• Koper di loker Hauptbahnhof, Flixbus 19:10 dari sana\n• Schatzkammer wajib booking slot", "stops": [{"id": "s301", "time": "08:45", "title": "Check-out apartemen", "tag": "gratis", "price": 0, "desc": "Check-out pagi.", "hours": "Paling lambat 10:00", "src": "", "place": "Martinstraße 19, 1180 Wien", "dur": 30, "cat": "perjalanan"}, {"id": "s202", "leg": {"from": "s302", "transit": "U1 Südtiroler Platz/Hauptbahnhof → Stephansplatz, lalu jalan; ±18 mnt (dicek di Google Maps 20 Des)"}, "time": "10:30", "title": "Hofburg: Sisi Museum + Imperial Apartments (Sisi Pass)", "tag": "berbayar", "price": 0, "priceNote": "sudah termasuk Sisi Pass", "desc": "• Pakai Sisi Pass, tanpa booking jam\n• Sisi Museum + kamar asli Franz Joseph & Sisi\n• Kalau ramai, tunggu sebentar", "warn": "", "hours": "• Setiap hari termasuk libur: 09:00–17:30\n• Masuk terakhir 16:30\n• Daftar wien.info menulis 10:00–16:30", "src": "sisimuseum-hofburg.at", "place": "Kaiserappartements Hofburg, Michaelerkuppel, 1010 Wien", "wiki": "Hofburg", "by": "Josephine", "dur": 90, "cat": "atraksi"}, {"id": "s101", "title": "Ankeruhr (Hoher Markt)", "tag": "gratis", "price": 0, "desc": "Jam Art Nouveau di atas jembatan gedung. Datang sedikit sebelum jam 12 siang, saat semua figurnya berparade.", "hours": "Parade figur setiap hari 12:00.", "src": "Belum dicek ulang untuk Desember.", "place": "Ankeruhr, Hoher Markt 10-11, 1010 Wien", "wiki": "Anker Clock", "by": "Tamariska", "dur": 30, "cat": "atraksi", "time": "12:00"}, {"tag": "berbayar", "price": 15, "desc": "Pasar di antara dua museum, 7 mnt dari Hofburg.", "hours": "• 25–26 Des: 11:00–19:00\n• 24 Des: 11:00–16:00", "src": "wko.at", "place": "Maria-Theresien-Platz, 1010 Wien", "dur": 50, "cat": "makan", "id": "k321", "time": "14:00", "title": "Makan siang di pasar Natal Maria-Theresien-Platz", "priceNote": "perkiraan", "leg": {"from": "k320", "walk": "7 mnt lewat Heldenplatz"}}, {"id": "s110", "title": "Votivkirche (luar, malam)", "tag": "gratis", "price": 0, "desc": "Gereja neo-gotik, bagus saat lampu menyala. Lihat dari luar.", "hours": "", "src": "Usulan Tamariska", "place": "Votivkirche, Rooseveltplatz, 1090 Wien", "wiki": "Votivkirche", "by": "Tamariska", "dur": 60, "cat": "atraksi", "time": "15:00", "leg": {"from": "i08", "walk": "6 mnt"}, "note": ""}, {"tag": "cek", "price": null, "desc": "• Gereja barok berkubah di Karlsplatz\n• Kalau misa, lihat dari luar", "hours": "• Sen–Sab: 09:00–18:00\n• Minggu & libur (25–26 Des): 11:45–19:15\n• 24 Des: misa Natal 16:00", "src": "karlskirche.at", "place": "Karlskirche, Karlsplatz, 1040 Wien", "dur": 60, "cat": "atraksi", "id": "k323", "time": "16:00", "title": "Karlskirche", "wiki": "Karlskirche"}, {"id": "i03", "title": "Belvedere + Christmas Village", "tag": "gratis", "price": 0, "desc": "• Pasar Natal di depan istana\n• Taman & pasar gratis, museum berbayar", "hours": "• Pasar 23 Des: 11:00–21:00\n• Pasar 24 Des: 11:00–17:00\n• Pasar 25–26 Des: 10:00–21:00\n• Museum: 09:00–18:00 (24 Des sampai 14:00)", "src": "wien.info · belvedere.at", "place": "Schloss Belvedere, Prinz-Eugen-Straße 27, 1030 Wien", "wiki": "Belvedere, Vienna", "by": "Tamariska", "dur": 60, "cat": "atraksi", "time": "17:00", "leg": {"from": "s110", "transit": "Tram D Schottentor → Belvedere, tanpa ganti; ±22 mnt (dicek di Google Maps 20 Des)"}, "warn": "Jam 17:55 museum sudah tutup, hanya pasar & taman."}, {"id": "s306", "leg": {"from": "k310", "walk": "5 mnt"}, "time": "18:15", "title": "Ambil koper di loker Hauptbahnhof", "tag": "gratis", "price": 0, "desc": "Sudah di halte Flixbus ±18:50.", "hours": "", "src": "", "place": "Wien Hauptbahnhof", "dur": 20, "cat": "perjalanan"}, {"tag": "berbayar", "price": null, "desc": "• Dari Wien Hbf\n• Tiba 20:21 di Bratislava Einsteinova", "hours": "", "src": "Tiket Flixbus", "place": "Wien Hauptbahnhof", "dur": 71, "id": "k301", "time": "19:10", "title": "Flixbus Wina → Bratislava", "priceNote": "sudah dibeli", "cat": "perjalanan", "leg": {"from": "s306", "walk": "di Hauptbahnhof"}}, {"id": "k302", "time": "20:50", "dur": 25, "title": "Check-in Hotel Viktor & taruh koper", "tag": "berbayar", "price": 60.18, "priceNote": "total 2 orang, sudah dibayar", "desc": "• Kremnická 26, Bratislava\n• Kabari hotel tiba ±21:00", "hours": "", "src": "Booking.com", "place": "Hotel Viktor, Kremnická 26, 851 01 Bratislava", "leg": {"from": "k301", "origin": "Einsteinova, Bratislava", "transit": "Bus 80 dari halte Einsteinova; ±24 mnt, bus tiap ±15 mnt (jadwal hari libur bisa beda) (dicek di Google Maps 20 Des)"}, "cat": "perjalanan"}]}, {"id": "d4", "date": "2026-12-26", "label": "Sab 26", "title": "Sabtu 26 Des", "sub": "Bratislava, lalu bus ke Praha", "tip": "Mulai 08:30. UFO sudah dipindah ke malam 25 Des, jadi hari ini: Kastil → Slavín → Old Town & pasar → Katedral (buka lagi 13:00) → Hviezdoslavovo → Blue Church → tepi sungai → terminal. Toko tutup menurut hukum.", "stops": [{"tag": "cek", "price": null, "desc": "Mulai pagi supaya waktu di Bratislava maksimal. Koper ikut dibawa (rute berakhir di terminal); kalau berat, tanya hotel atau loker di terminal Mlynské Nivy.", "hours": "", "src": "", "place": "Hotel Viktor, Kremnická 26, 851 01 Bratislava", "dur": 45, "id": "k401", "time": "08:30", "title": "Sarapan & check-out Hotel Viktor", "cat": "makan"}, {"tag": "gratis", "price": 0, "desc": "Area dan terasnya gratis. Pagi masih sepi, view Danube dan UFO dari atas.", "hours": "Area: 08:00–22:00 (jam umum; libur belum diumumkan).", "src": "loudavymkrokem.cz, snm.sk.", "place": "Bratislava Castle", "dur": 50, "id": "k402", "time": "09:30", "title": "Kastil Bratislava (area & teras)", "wiki": "Bratislava Castle", "leg": {"from": "k401", "transit": "Bus/tram ke pusat; cek Google Maps"}, "cat": "atraksi"}, {"id": "b12x", "time": "10:30", "dur": 40, "title": "Slavín (monumen & viewpoint)", "tag": "gratis", "price": 0, "desc": "Monumen di bukit di atas kastil, view kota yang lebih luas. Tempat terbuka, tidak tergantung jam buka.", "place": "Slavín, Bratislava", "wiki": "Slavín", "leg": {"from": "k402", "walk": "±20 mnt menanjak"}, "cat": "atraksi"}, {"tag": "gratis", "price": 0, "desc": "Gerbang kota tua yang tersisa. Dari sini jalan Michalská langsung ke Main Square.", "hours": "", "src": "", "place": "Michael's Gate, Bratislava", "dur": 15, "id": "k404", "time": "11:35", "title": "Michael's Gate", "wiki": "Michael's Gate", "leg": {"from": "b12x", "walk": "±20 mnt turun"}, "cat": "atraksi"}, {"tag": "berbayar", "price": 15, "desc": "Pasar Natal utama. Patung Čumil di pojok Panská/Rybárska brána, 2 menit dari sini. Coba lokše dan kapustnica.", "hours": "26 Des: 10:00–22:00 (tutup hanya 24–25 Des).", "src": "visitbratislava.com dan beberapa panduan 2026.", "place": "Hlavné námestie, Bratislava", "dur": 70, "id": "k405", "time": "11:50", "title": "Main Square: pasar Natal, Čumil + makan siang", "priceNote": "perkiraan", "leg": {"from": "k404", "walk": "5 mnt"}, "cat": "pasar"}, {"id": "b14x", "time": "13:00", "dur": 15, "title": "Františkánske námestie (panggung pasar)", "tag": "gratis", "price": 0, "desc": "Panggung utama pasar Natal, 1 menit dari Main Square.", "place": "Františkánske námestie, Bratislava", "leg": {"from": "k405", "walk": "1 mnt"}, "cat": "pasar"}, {"tag": "gratis", "price": 0, "desc": "Gereja penobatan raja-raja Hungaria, tepat di bawah kastil.", "hours": "Kunjungan turis: 09:00–11:30 & 13:00–18:00, tidak bisa saat misa. Nave gratis.", "src": "visitbratislava.com.", "place": "St. Martin's Cathedral, Bratislava", "dur": 30, "id": "k403", "time": "13:20", "title": "Katedral St. Martin", "warn": "Jadwal misa 26 Des belum dicek; kalau sedang misa, lihat dari luar.", "wiki": "St. Martin's Cathedral, Bratislava", "leg": {"from": "b14x", "walk": "±7 mnt"}, "cat": "atraksi"}, {"tag": "gratis", "price": 0, "desc": "Pasar kedua dekat gedung teater nasional lama, 5 menit dari Main Square.", "hours": "26 Des: 10:00–22:00 (tutup hanya 24–25 Des).", "src": "visitbratislava.com dan beberapa panduan 2026.", "place": "Hviezdoslavovo námestie, Bratislava", "dur": 35, "id": "b01", "title": "Pasar Natal Hviezdoslavovo námestie", "cat": "pasar", "time": "13:55", "leg": {"from": "k403", "walk": "3 mnt"}}, {"tag": "gratis", "price": 0, "desc": "Gereja art nouveau serba biru. Cukup lihat dari luar kalau tutup.", "hours": "", "src": "", "place": "Blue Church, Bezručova 2, Bratislava", "dur": 20, "id": "k406", "time": "14:45", "title": "Blue Church (Gereja St. Elisabeth)", "wiki": "Church of St. Elizabeth (Bratislava)", "leg": {"from": "b01", "walk": "±15 mnt"}, "cat": "atraksi", "warn": "Jam buka pendek dan belum dicek untuk 26 Des; bagian luarnya tetap bisa dilihat."}, {"tag": "gratis", "price": 0, "desc": "Promenade sungai, searah ke terminal. Mal-nya tutup (toko tutup menurut hukum), tapi promenadenya tetap bisa dinikmati.", "hours": "", "src": "", "place": "Eurovea, Bratislava", "dur": 45, "id": "b03", "title": "Jalan di tepi Danube (Eurovea)", "cat": "bebas", "time": "15:15", "leg": {"from": "k406", "walk": "10 mnt"}}, {"tag": "cek", "price": null, "desc": "Sampai sekitar 16:30, ada cadangan ±45 menit sebelum bus.", "hours": "", "src": "", "place": "Autobusová stanica Mlynské Nivy, Bratislava", "dur": 45, "id": "k408", "time": "16:15", "title": "Ke terminal Mlynské Nivy", "leg": {"from": "b03", "walk": "±12 mnt"}, "cat": "perjalanan"}, {"tag": "berbayar", "price": null, "desc": "Dari terminal Mlynské Nivy, tiba 21:45 di Praha Florenc.", "hours": "Berangkat 17:15, tiba 21:45.", "src": "Dari tiket Flixbus.", "place": "Autobusová stanica Mlynské Nivy, Bratislava", "dur": 270, "id": "k409", "time": "17:15", "title": "Flixbus Bratislava → Praha", "priceNote": "sudah dibeli", "cat": "perjalanan"}, {"tag": "berbayar", "price": 170.4, "desc": "Moskevská 22, Praha 10 (Vršovice). Check-in sampai 23:30, jadi kabari host jam kedatangan.", "hours": "Check-in 15:00–23:30.", "src": "Dari Booking.com.", "place": "Moskevská 22, 101 00 Praha", "dur": 30, "id": "k410", "time": "22:15", "title": "Check-in Beautiful Apartments in Prague", "priceNote": "total 2 malam, 2 orang", "leg": {"from": "k409", "transit": "Tram/metro dari Florenc ke Vršovice; ±25 mnt (cek Google Maps)"}, "cat": "perjalanan"}]}, {"id": "d5", "date": "2026-12-27", "label": "Min 27", "title": "Minggu 27 Des", "sub": "Praha (belum direncanakan)", "tip": "", "stops": []}, {"id": "d6", "date": "2026-12-28", "label": "Sen 28", "title": "Senin 28 Des", "sub": "Praha, check-out & pulang", "tip": "", "stops": [{"tag": "gratis", "price": 0, "desc": "Check-out paling lambat 10:00.", "hours": "Check-out 04:00–10:00.", "src": "Dari Booking.com.", "place": "Moskevská 22, 101 00 Praha", "dur": 30, "id": "k601", "time": "09:30", "title": "Check-out apartemen Praha", "cat": "perjalanan"}]}], "ideas": [{"id": "s305", "title": "Acara Natal di KBRI Wina", "tag": "cek", "price": 0, "desc": "Kabarnya ada acara (makan-makan) di gedung KBRI. Lokasinya di distrik yang sama dengan apartemen, sekitar 30–40 menit dari Schönbrunn.", "warn": "Jam acara belum pasti. Kalau bentrok dengan jadwal pulang, pilih salah satu.", "hours": "Jam belum diketahui.", "src": "Alamat dicek: situs resmi KBRI.", "place": "KBRI Wina, Gustav-Tschermak-Gasse 5-7, 1180 Wien", "by": "Tamariska", "dur": 75, "cat": "acara"}, {"id": "s100", "title": "Sarapan / kopi", "tag": "berbayar", "price": null, "desc": "Sarapan dulu di sekitar Stephansplatz atau Graben sebelum toko buka. Bisa juga coba kafe klasik seperti Café Central atau Demel (ada di tab Ide).", "hours": "Jam buka kafe belum dicek.", "src": "", "place": "Graben, 1010 Wien", "dur": 45, "cat": "makan"}, {"id": "s104b", "title": "Makan siang + belanja lanjutan", "tag": "cek", "price": null, "desc": "Makan siang di sekitar Graben, lalu belanja lagi sebelum jalan ke arah Oper.", "hours": "", "src": "", "place": "Graben, 1010 Wien", "dur": 60, "cat": "makan"}, {"id": "s105", "title": "Staatsoper (luar) → Maria-Theresien-Platz", "tag": "gratis", "price": 0, "desc": "Lihat gedung opera dari luar, lalu jalan ke Maria-Theresien-Platz. Di sana ada Kunsthistorisches Museum, Naturhistorisches Museum, dan pasar Natal kecil.", "hours": "Pasar Natal sekitar 11:00–21:00.", "src": "Dicek: situs pihak ketiga.", "place": "Maria-Theresien-Platz, 1010 Wien", "wiki": "Maria-Theresien-Platz", "by": "Tamariska", "dur": 20, "cat": "atraksi"}, {"id": "s109", "title": "Altwiener Christkindlmarkt (Freyung)", "tag": "gratis", "price": 0, "desc": "Pasar Natal tradisional yang lebih tenang, 5 menit jalan dari Rathaus. 23 Des hari terakhirnya. Mulai 16:30 biasanya ada musik Advent di panggung.", "hours": "14 Nov–23 Des 2026, setiap hari 10:00–21:00.", "src": "Dicek: situs resmi pasar dan wien.info.", "place": "Freyung, 1010 Wien", "dur": 60, "cat": "pasar"}, {"id": "s111", "title": "Weihnachtsdorf Campus Uni Wien (punsch terakhir)", "tag": "gratis", "price": 0, "desc": "Pasar Natal santai di halaman kampus lama (Altes AKH). Searah ke apartemen, jadi pas untuk penutup. Dari sini naik tram/U6 ke apartemen (sekitar 15 menit).", "hours": "13 Nov–23 Des 2026. Sen–Rab 14:00–22:00.", "src": "Dicek: wien.orf.at.", "place": "Weihnachtsdorf Campus Universität Wien, Spitalgasse 2, 1090 Wien", "dur": 90, "cat": "pasar"}, {"id": "i01", "title": "Ketemu Ko Jackie (beberapa jam)", "tag": "gratis", "price": 0, "desc": "Dia punya itinerary sendiri, tapi bisa meetup beberapa jam. Tentukan hari dan tempatnya bareng.", "hours": "", "src": "Dari Josephine.", "place": "", "dur": 60, "cat": "acara"}, {"id": "i02", "title": "Waktu bebas / pisah grup", "tag": "gratis", "price": 0, "desc": "Kalau ada keinginan masing-masing, pisah beberapa jam lalu kumpul lagi.", "hours": "", "src": "", "place": "", "dur": 60, "cat": "bebas"}, {"id": "i05", "title": "Imperial Lights (pertunjukan cahaya)", "tag": "berbayar", "price": 24, "desc": "Pertunjukan cahaya dan musik di taman Schönbrunn. Perlu slot waktu.", "hours": "Setiap hari 16:30–22:00, masuk terakhir 20:30. Mulai 24 EUR.", "src": "Dicek: situs resmi.", "place": "Schönbrunn Palace Park, 1130 Wien", "dur": 60, "cat": "atraksi"}, {"id": "i09", "title": "Johann Strauss Museum", "tag": "berbayar", "price": null, "desc": "Museum Johann Strauss.", "hours": "Tahun lalu tutup 24 Des, buka 25 Des 10:00–18:00.", "src": "Dicek: daftar Vienna Pass (data tahun lalu).", "place": "Johann Strauss Museum Wien", "by": "Tamariska", "dur": 60, "cat": "atraksi"}, {"id": "i10", "title": "Albertina", "tag": "berbayar", "price": 19.9, "desc": "Museum seni di sebelah Staatsoper.", "hours": "23 Des: 10:00–21:00. 24 Des: 10:00–14:00.", "src": "Dicek: situs resmi.", "place": "Albertina, Albertinaplatz 1, 1010 Wien", "wiki": "Albertina", "dur": 60, "cat": "atraksi"}, {"id": "i11", "title": "Haus der Musik", "tag": "berbayar", "price": 20, "desc": "Museum suara dan musik yang interaktif. Buka sampai malam.", "hours": "24 Des: 10:00–18:00.", "src": "Dicek: wien.info.", "place": "Haus der Musik, Seilerstätte 30, 1010 Wien", "dur": 60, "cat": "atraksi"}, {"id": "i12", "title": "Café Central", "tag": "berbayar", "price": null, "desc": "Kafe bersejarah yang terkenal, dekat Hofburg.", "hours": "Jam liburan belum dicek.", "src": "", "place": "Café Central, Herrengasse 14, 1010 Wien", "dur": 60, "cat": "makan"}, {"id": "i14", "title": "Konser Advent di Stephansdom (23 Des 20:30)", "tag": "berbayar", "price": null, "desc": "Konser Mozart, Bach, Schubert dan lagu Natal di dalam katedral. Alternatif malam 23 Des menggantikan Freyung/Votivkirche.", "hours": "Rab 23 Des 20:30. Harga belum dicek, perlu tiket.", "src": "Dicek: wien.info.", "place": "Stephansdom, Stephansplatz 3, 1010 Wien", "dur": 60, "cat": "acara"}, {"id": "i18", "title": "Weihnachtsmarkt Spittelberg", "tag": "gratis", "price": 0, "desc": "Pasar Natal di gang-gang kecil bergaya Biedermeier, konsep ramah lingkungan. 23 Des hari terakhir.", "hours": "Sen–Jum 14:00–21:30.", "src": "Dicek: wien.orf.at.", "place": "Spittelberggasse, 1070 Wien", "dur": 60, "cat": "pasar"}, {"id": "i15", "title": "Makan: Chen's (Chinese)", "tag": "berbayar", "price": null, "desc": "Rekomendasi Tamariska untuk makanan Chinese.", "hours": "Alamat dan jam belum dicek.", "src": "", "place": "Chen's Wien", "by": "Tamariska", "dur": 60, "cat": "makan"}, {"id": "i16", "title": "Makan: Tofu and Chilli (Chinese)", "tag": "berbayar", "price": null, "desc": "Alternatif makanan Chinese.", "hours": "Alamat dan jam belum dicek.", "src": "", "place": "Tofu and Chilli Wien", "by": "Tamariska", "dur": 60, "cat": "makan"}, {"id": "i17", "title": "Makan: All Reis (Thai)", "tag": "berbayar", "price": null, "desc": "Rekomendasi untuk makanan Thai.", "hours": "Alamat dan jam belum dicek.", "src": "", "place": "All Reis Wien", "by": "Tamariska", "dur": 60, "cat": "makan"}, {"id": "s209", "leg": {"from": "s208", "walk": "±22 mnt (1,6 km)", "transit": "U3 Volkstheater → Stephansplatz; ±18 mnt (dicek di Google Maps 20 Des)"}, "time": "19:00", "title": "Makan malam: Figlmüller (schnitzel)", "tag": "berbayar", "price": 25, "priceNote": "perkiraan", "desc": "• Schnitzel terkenal\n• Wajib booking, antre bisa 1,5–2 jam\n• Maks 8 orang per booking", "warn": "Booking online Desember sudah tidak tersedia di kedua cabang (dicek 20 Des). Telepon +43 1 512 61 77, atau siapkan cadangan.", "hours": "• Wollzeile: 11:00–22:30, dapur sampai 21:30\n• Bäckerstraße: 11:30–23:30, dapur sampai 22:00", "src": "figlmueller.at", "place": "Figlmüller, Wollzeile 5, 1010 Wien", "by": "Tamariska", "dur": 105, "cat": "makan"}, {"id": "i08", "title": "Rumah Beethoven (Pasqualatihaus)", "tag": "berbayar", "price": null, "desc": "Rumah Beethoven, dekat Votivkirche.", "hours": "• Sel–Min: 10:00–13:00 & 14:00–17:00\n• 23 Des: buka\n• 24 Des: hanya sampai siang\n• 25 Des: TUTUP", "src": "wienmuseum.at · wien.info", "place": "Beethoven Pasqualatihaus, Mölker Bastei 8, 1010 Wien", "by": "Tamariska", "dur": 55, "cat": "atraksi", "time": "16:05", "leg": {"from": "s107", "walk": "10 mnt ke Mölker Bastei"}, "warn": "Tutup 17:00."}, {"id": "i07", "title": "Naturhistorisches Museum", "tag": "berbayar", "price": null, "desc": "Museum sejarah alam.", "hours": "• Rabu 23 Des: 09:00–20:00, masuk terakhir 19:30\n• 24 Des: 09:00–15:00\n• 25 Des: TUTUP\n• 26 Des: 09:00–18:00", "src": "nhm.at", "place": "Naturhistorisches Museum, Burgring 7, 1010 Wien", "wiki": "Natural History Museum, Vienna", "by": "Tamariska", "dur": 60, "cat": "atraksi", "time": "16:15", "leg": {"from": "s106", "walk": "3 mnt"}, "priceNote": "tanya harga mahasiswa di loket"}, {"id": "s104", "title": "Belanja di Graben & Kärntner Straße", "tag": "gratis", "price": 0, "desc": "• Jalan belanja utama\n• Belanja hari ini: 24 Des toko tutup cepat, 25 Des tutup", "hours": "• 23 Des: jam normal, beda per toko\n• 24 Des: toko tutup 13:00\n• 25–26 Des: toko TUTUP", "src": "wko.at", "place": "Kärntner Straße, 1010 Wien", "wiki": "Kärntner Straße", "dur": 75, "cat": "atraksi", "time": "19:45", "leg": {"from": "i03", "transit": "Tram D Schloss Belvedere → Oper; ±14 mnt (dicek di Google Maps 20 Des)"}}, {"id": "s206", "title": "Kaisergruft", "tag": "berbayar", "price": 15, "desc": "• Makam keluarga Habsburg (Sisi, Franz Joseph)\n• Gereja di atasnya gratis", "hours": "• 25 Des: 10:00–16:00, masuk terakhir 15:30\n• 24 Des: 10:00–16:00\n• Hari biasa: 10:00–18:00", "src": "kaisergruft.com", "place": "Kapuzinergruft, Tegetthoffstraße 2, 1010 Wien", "wiki": "Imperial Crypt", "dur": 40, "cat": "atraksi", "time": "13:45", "leg": {"from": "s203", "walk": "4 mnt"}, "priceNote": "mahasiswa \u003c27 th: ±13"}, {"tag": "berbayar", "price": 20.9, "desc": "• Ruang istana Habsburg\n• Koleksi Monet sampai Picasso", "hours": "• 25 Des (Jumat): 10:00–21:00\n• 24 Des: 10:00–14:00\n• 26 Des: 10:00–18:00", "src": "albertina.at · wien.info", "place": "Albertina, Albertinaplatz 1, 1010 Wien", "dur": 75, "cat": "atraksi", "id": "k322", "time": "14:35", "title": "Albertina", "priceNote": "\u003c26 th: 17,50 (bawa ID)", "wiki": "Albertina", "leg": {"from": "s206", "walk": "4 mnt"}}, {"id": "s207", "title": "Gerstner (kue Austria)", "tag": "berbayar", "price": 12, "priceNote": "perkiraan", "desc": "• Kafe & toko kue kerajaan\n• Bagus untuk oleh-oleh", "warn": "", "hours": "• 25–26 Des: toko 08:00–22:00, kafe-resto 08:00–20:00\n• 24 Des: 08:00–16:00", "src": "gerstner.at", "place": "Gerstner, Kärntner Straße 51, 1010 Wien", "by": "Tamariska", "dur": 45, "cat": "makan", "time": "16:45", "leg": {"from": "k322", "walk": "3 mnt"}}, {"id": "smxwa6vep37gh", "time": "09:30", "dur": 30, "title": "Bounce Luggage Store /titip koper", "tag": "berbayar", "price": 3.5, "cat": "perjalanan", "desc": "", "hours": "", "place": "https://maps.app.goo.gl/fHFpERENMEJC6soq6", "note": "", "by": "Kevin & Josephine"}, {"id": "s102", "title": "Pasar Natal Stephansplatz", "tag": "gratis", "price": 0, "desc": "Pasar di sekeliling katedral.", "hours": "• 23 Des: 11:00–21:00\n• 24 Des: 11:00–16:00\n• 25–26 Des: 11:00–19:00", "src": "wien.info", "place": "Stephansdom, Stephansplatz 3, 1010 Wien", "wiki": "St. Stephen's Cathedral, Vienna", "dur": 45, "cat": "pasar", "time": "11:40"}, {"id": "s103", "title": "St.Peter's Church", "tag": "gratis", "price": 0, "desc": "Gereja barok kecil dekat Graben.", "hours": "• Sen–Jum: 08:00–19:00\n• Sab, Min, libur: 09:00–19:00", "src": "wien.info", "place": "Peterskirche, Petersplatz, 1010 Wien", "wiki": "St. Peter's Church, Vienna", "by": "Tamariska", "dur": 45, "cat": "atraksi", "time": "12:30", "note": ""}, {"id": "smxw8n5thw5vr", "time": "13:15", "dur": 60, "title": "Demel Cafe", "tag": "berbayar", "price": 0, "cat": "makan", "desc": "Graceful 1888 salon serving specialties such as cream cakes, scones & strudels, with shady terrace.", "hours": "10AM - 7 PM", "place": "https://maps.app.goo.gl/BRqaKXgHHwZpbbyG6", "note": "", "by": "Kevin & Josephine"}, {"id": "s107", "title": "Parlament (luar)", "tag": "gratis", "price": 0, "desc": "Gedung parlemen, lihat dari luar.", "hours": "", "src": "", "place": "Parlament Österreich, Dr.-Karl-Renner-Ring 3, 1010 Wien", "wiki": "Austrian Parliament Building", "by": "Tamariska", "dur": 30, "cat": "atraksi", "time": "17:30", "note": ""}, {"id": "s210", "time": "19:45", "title": "Jalan malam: lampu Natal Graben & Kärntner Straße", "tag": "gratis", "price": 0, "desc": "Jalan santai lihat lampu Natal. Toko sudah tutup, bagus untuk foto.\nSEKALIAN AMBIL KOPER", "hours": "", "src": "", "place": "Graben, 1010 Wien", "dur": 60, "cat": "atraksi", "note": "", "by": "Kevin & Josephine"}, {"id": "smxwd40hap9e3", "time": "13:00", "dur": 60, "title": "Brasserie Palmenhaus Wien", "tag": "gratis", "price": 0, "cat": "atraksi", "desc": "", "hours": "Sunday 9 am–11 pm\nMonday 10 am–11 pm\nTuesday 10 am–11 pm\nWednesday 10 am–11 pm\nThursday Closed\nFriday (Christmas Day) Closed Holiday hours \nSaturday (St. Stephen's Day) Closed Holiday hourss", "place": "https://maps.app.goo.gl/HvdGKpzb9eFdDsqz9", "note": "", "by": "Kevin & Josephine"}, {"tag": "cek", "price": null, "desc": "Tram hias Natal keliling kota, ada minuman hangat di dalam.", "hours": "2024: 12:00–20:00 di hari libur. Jam libur 2026 belum diumumkan; angka ini dari 2024.", "src": "loudavymkrokem.cz.", "place": "Bratislava Old Town", "dur": 45, "by": "Kevin", "id": "b02", "title": "Bratislava: Christmas Tram", "cat": "bebas"}, {"tag": "berbayar", "price": null, "desc": "Galeri seni modern di semenanjung Danube, Čunovo. Jauh (±30 mnt bus), salah satu dari sedikit galeri yang buka 26 Des.", "hours": "2024: 26 Des 10:00–18:00. Jam libur 2026 belum diumumkan; angka ini dari 2024.", "src": "loudavymkrokem.cz.", "place": "Danubiana Meulensteen Art Museum", "dur": 120, "by": "Kevin", "id": "b04", "title": "Bratislava: Danubiana Art Museum", "wiki": "Danubiana Meulensteen Art Museum", "cat": "atraksi"}, {"tag": "berbayar", "price": null, "desc": "Kalau mau aktivitas santai di luar kota tua.", "hours": "2024: 09:00–16:00 di hari libur. Jam libur 2026 belum diumumkan; angka ini dari 2024.", "src": "loudavymkrokem.cz.", "place": "Zoo Bratislava", "dur": 120, "by": "Kevin", "id": "b05", "title": "Bratislava: Zoo", "cat": "atraksi"}, {"tag": "cek", "price": null, "desc": "Reruntuhan kastil di atas pertemuan Danube dan Morava. Pemandangannya bagus, tapi tutup 24–26 Des 2024.", "hours": "", "src": "loudavymkrokem.cz.", "place": "Devín Castle", "dur": 150, "by": "Kevin", "id": "b06", "title": "Bratislava: Devín Castle", "warn": "Kemungkinan besar tutup 26 Des.", "wiki": "Devín Castle", "cat": "atraksi"}, {"tag": "cek", "price": null, "desc": "Menara gerbang kota dengan view kota tua.", "hours": "", "src": "loudavymkrokem.cz.", "place": "Michael's Gate, Bratislava", "dur": 30, "by": "Kevin", "id": "b07", "title": "Bratislava: Michael's Tower (naik menara)", "warn": "Tutup 24–26 Des 2024; cek lagi.", "cat": "atraksi"}, {"tag": "cek", "price": null, "desc": "Istana neoklasik merah muda dengan Hall of Mirrors dan permadani Inggris abad 17.", "hours": "", "src": "", "place": "Primate's Palace, Bratislava", "dur": 45, "by": "Kevin", "id": "b08", "title": "Bratislava: Primate's Palace (Hall of Mirrors)", "warn": "Jam buka hari libur belum dicek.", "wiki": "Primate's Palace", "cat": "atraksi"}, {"tag": "cek", "price": null, "desc": "Kalau tiba masih lapar: cari restoran yang buka malam Natal dekat hotel, atau pesan di hotel.", "hours": "", "src": "", "place": "", "dur": 60, "by": "Kevin", "id": "b09", "title": "Bratislava: makan malam restoran Slovakia (25 Des)", "warn": "Jam buka 25 Des terbatas, pesan dulu.", "cat": "makan"}, {"tag": "berbayar", "price": null, "desc": "Pengganti makan di pasar: makan hangat dengan view 360°. Mahal (±€50/orang menurut Restaurant Guru). Bisa digabung dengan naik dek UFO.", "hours": "Restoran 12:00–23:00; buka semua hari libur kecuali 24 Des.", "src": "Situs resmi u-f-o.sk.", "place": "UFO, Most SNP, Bratislava", "dur": 75, "by": "Kevin", "id": "b10", "title": "Bratislava: makan siang di restoran UFO", "cat": "makan"}, {"tag": "cek", "price": null, "desc": "Alternatif UFO: menara TV di bukit hutan, naik lift gratis tapi harus beli sesuatu di kafe/restoran untuk tinggal. Ada restoran berputar. Perlu taksi/bus, ±20–30 mnt dari kota.", "hours": "Restoran biasanya 11:00–22:00. Jam libur 2026 belum diumumkan.", "src": "Sygic, visitbratislava.com.", "place": "Kamzík TV Tower, Bratislava", "dur": 90, "by": "Kevin", "id": "b11", "title": "Bratislava: Kamzík TV Tower (view gratis)", "wiki": "Kamzík TV Tower", "cat": "atraksi"}, {"tag": "gratis", "price": 0, "desc": "Taman umum tertua di Eropa Tengah, di sisi Petržalka dekat UFO. Cocok kalau datang lebih pagi sebelum UFO buka jam 10.", "hours": "", "src": "", "place": "Sad Janka Kráľa, Bratislava", "dur": 30, "by": "Kevin", "id": "b13", "title": "Bratislava: taman Sad Janka Kráľa", "wiki": "Sad Janka Kráľa", "cat": "bebas"}, {"tag": "berbayar", "price": null, "desc": "Brewery-restaurant populer di Old Town, masakan Slovakia dan bir sendiri. Pengganti makan siang di pasar.", "hours": "", "src": "", "place": "Bratislavský meštiansky pivovar, Drevená 8, Bratislava", "dur": 75, "by": "Kevin", "id": "b15", "title": "Bratislava: Meštiansky pivovar (makan Slovakia + bir)", "warn": "Pada libur Natal 2024 kemungkinan tutup 25–26 Des. Cek/telepon dulu.", "cat": "makan"}]}], "votes": {}, "deleted": []}</script>
+<script>
+// Fungsi render murni (tanpa DOM) — dipakai di browser dan untuk pre-render statis
+var STAY = {
+  name: "Cozy & New with Balcony View",
+  address: "Martinstraße 19, 1180 Wien (Währing)",
+  place: "Martinstraße 19, 1180 Wien",
+  checkin: "Rab 23 Des, mulai 15:00",
+  checkout: "Jum 25 Des, paling lambat 10:00",
+  guests: 5,
+  total: 305.40
+};
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function eur(n) {
+  if (n == null || isNaN(n)) return "";
+  var r = Math.round(n * 100) / 100;
+  return new Intl.NumberFormat("id-ID", { minimumFractionDigits: r % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 }).format(r) + " EUR";
+}
+function mapsUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+var PHOTOS_DATA = {"byid": {"s100": "Graben (Vienna)", "s104": "Kärntner Straße", "s101": "Anker Clock", "s102": "St. Stephen's Cathedral, Vienna", "s103": "St. Peter's Church, Vienna", "s104b": "Graben (Vienna)", "s105": "Maria-Theresien-Platz", "s106": "Palace of Justice, Vienna", "s107": "Austrian Parliament Building", "s108": "Vienna City Hall", "s109": "Freyung", "s110": "Votivkirche", "s303": "Schönbrunn Palace", "s304": "Schönbrunn Palace", "s221": "Neuer Markt (Vienna)", "s206": "Imperial Crypt", "s203": "Augustinian Church, Vienna", "s204": "Austrian National Library", "s208": "Vienna City Hall", "s209": "Figlmüller", "s210": "Graben (Vienna)", "s211": "St. Stephen's Cathedral, Vienna", "s302": "Wien Westbahnhof", "s202": "Hofburg", "s320": "Vienna City Hall", "s306": "Wien Westbahnhof", "s201": "Jesuit Church, Vienna", "i03": "Belvedere, Vienna", "i07": "Natural History Museum, Vienna", "i10": "Albertina", "i11": "Haus der Musik", "i12": "Café Central", "i13": "Demel", "i14": "St. Stephen's Cathedral, Vienna", "k320": "Imperial Treasury, Vienna", "k321": "Maria-Theresien-Platz", "k322": "Albertina", "k323": "Karlskirche", "k310": "Wien Hauptbahnhof", "k301": "Wien Hauptbahnhof", "k407": "Most SNP", "i06": "Maria-Theresien-Platz", "i04": "Schönbrunn Palace"}, "meta": {"Albertina": {"f": "../img/albertina.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Albertina.JPG"}, "Augustinian Church, Vienna": {"f": "../img/augustinian-church-vienna.jpg", "by": "Bede735c", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Augustinian_Church_Vienna.jpg"}, "Austrian National Library": {"f": "../img/austrian-national-library.jpg", "by": "Richard Hopkins", "lic": "CC BY 2.0", "src": "https://commons.wikimedia.org/wiki/File:State_Hall_of_the_Austrian_National_Library_NightFall404_1.jpg"}, "Austrian Parliament Building": {"f": "../img/austrian-parliament-building.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Parlamentsgeb%C3%A4ude.JPG"}, "Belvedere, Vienna": {"f": "../img/belvedere-vienna.jpg", "by": "Diego Delso", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Palacio_Belvedere,_Viena,_Austria,_2020-02-01,_DD_93-95_HDR.jpg"}, "Café Central": {"f": "../img/caf-central.jpg", "by": "User:Florian Prischl", "lic": "Public domain", "src": "https://commons.wikimedia.org/wiki/File:Palais_Ferstel.jpg"}, "Demel": {"f": "../img/demel.jpg", "by": "Johann Werfring", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Demel_aussen.jpg"}, "Graben (Vienna)": {"f": "../img/graben-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Graben_(2).JPG"}, "Haus der Musik": {"f": "../img/haus-der-musik.jpg", "by": "Clemens PFEIFFER, A-1190 Wien", "lic": "Attribution", "src": "https://commons.wikimedia.org/wiki/File:Haus-Der-Musik-Wien.jpg"}, "Hofburg": {"f": "../img/hofburg.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 3.0 at", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Neue_Hofburg.JPG"}, "Imperial Crypt": {"f": "../img/imperial-crypt.jpg", "by": "Robert Heilinger", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kapuzinerkirche_77198_in_A-1010_Wien.jpg"}, "Imperial Treasury, Vienna": {"f": "../img/imperial-treasury-vienna.jpg", "by": "Bede735c", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Imperial_Crown_Orb_and_Sceptre_of_Austria_(Imperial_Treasury).jpg"}, "Jesuit Church, Vienna": {"f": "../img/jesuit-church-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Universit%C3%A4tskirche_(1).JPG"}, "Karlskirche": {"f": "../img/karlskirche.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Karlskirche_Abendsonne_1.jpg"}, "Kärntner Straße": {"f": "../img/k-rntner-stra-e.jpg", "by": "reivax from Washington, DC, USA", "lic": "CC BY-SA 2.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Kaerntner_Strasse.jpg"}, "Maria-Theresien-Platz": {"f": "../img/maria-theresien-platz.jpg", "by": "Manfred Werner - Tsui", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Maria-Theresien-Platz_Kunsthistorisches_Museum_Wien_2010.jpg"}, "Most SNP": {"f": "../img/most-snp.jpg", "by": "Pudelek (Marcin Szala)", "lic": "CC BY-SA 3.0", "src": "https://commons.wikimedia.org/wiki/File:Most_SNP,_Bratislava_(by_Pudelek).JPG"}, "Natural History Museum, Vienna": {"f": "../img/natural-history-museum-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Naturhistorisches_Museum_(4).JPG"}, "Palace of Justice, Vienna": {"f": "../img/palace-of-justice-vienna.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Justizpalast_a.jpg"}, "Schönbrunn Palace": {"f": "../img/sch-nbrunn-palace.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Schloss_Sch%C3%B6nbrunn.JPG"}, "St. Peter's Church, Vienna": {"f": "../img/st-peter-s-church-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Peterskirche_(1).JPG"}, "St. Stephen's Cathedral, Vienna": {"f": "../img/st-stephen-s-cathedral-vienna.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Stephansdom_(1).JPG"}, "Vienna City Hall": {"f": "../img/vienna-city-hall.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Rathaus_hochaufl%C3%B6send.jpg"}, "Votivkirche": {"f": "../img/votivkirche.jpg", "by": "C.Stadler/Bwag", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_-_Votivkirche_(a).JPG"}, "Wien Hauptbahnhof": {"f": "../img/wien-hauptbahnhof.jpg", "by": "Bahnfrend", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Wien_Hauptbahnhof,_2019_(01).jpg"}, "Wien Westbahnhof": {"f": "../img/wien-westbahnhof.jpg", "by": "Sven Gross-Selbeck", "lic": "CC BY 3.0", "src": "https://commons.wikimedia.org/wiki/File:Westbahnhof_Wien._Au%C3%9Fenansicht_von_Nordosten_(2012).jpg"}, "Anker Clock": {"f": "../img/anker-clock.jpg", "by": "Thomas Ledl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Ankeruhr%2C_Hoher_Markt%2C_Vienna.jpg"}, "Figlmüller": {"f": "../img/figlm-ller.jpg", "by": "Brücke-Osteuropa", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller_Wollzeile_Wien.JPG"}, "Freyung": {"f": "../img/freyung.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Freyung_a.jpg"}, "Neuer Markt (Vienna)": {"f": "../img/neuer-markt-vienna.jpg", "by": "Gugerell", "lic": "CC0", "src": "https://commons.wikimedia.org/wiki/File:Wien_01_Neuer_Markt_a.jpg"}}};
+var PHOTOS = typeof PHOTOS_DATA !== "undefined" ? PHOTOS_DATA : { byid: {}, meta: {} };
+function photoOf(s) {
+  var t = PHOTOS.byid[s.id] || s.wiki;
+  return t ? PHOTOS.meta[t] || null : null;
+}
+function photoHTML(s) {
+  var p = photoOf(s);
+  if (!p) return "";
+  return '<figure class="photo"><img src="' + esc(p.f) + '" alt="' + esc(s.title) + '" loading="lazy">' +
+    '<figcaption><a href="' + esc(p.src) + '" target="_blank" rel="noopener">© ' + esc(p.by || "Wikimedia Commons") + (p.lic ? " · " + esc(p.lic) : "") + "</a></figcaption></figure>";
+}
+function timedStops(day) {
+  return day.stops.filter(function (s) { return toMin(s.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
+}
+function routeUrl(day) {
+  var pts = timedStops(day).filter(function (s) { return s.place && !/^https?:/i.test(s.place); }).map(function (s) { return s.place; });
+  var uniq = [];
+  pts.forEach(function (p) { if (uniq[uniq.length - 1] !== p) uniq.push(p); });
+  if (uniq.length < 2) return null;
+  return "https://www.google.com/maps/dir/" + uniq.slice(0, 10).map(encodeURIComponent).join("/") + "/data=!4m2!4m1!3e2";
+}
+function walkUrl(a, b) {
+  return "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b);
+}
+function dayLegs(day) {
+  var out = [], prev = null;
+  timedStops(day).forEach(function (s) {
+    if (!s.place) return;
+    var from = (s.leg && s.leg.origin) || (prev ? prev.place : (s.leg && s.leg.from === "home" ? STAY.place : null));
+    var lg = s.leg || {}, known = lg.origin || lg.from === "home" || (prev && lg.from === prev.id);
+    var tr = !!(known && lg.transit);
+    if (from && from !== s.place) out.push({ from: prev ? prev.title : "Apartemen", to: s.title, time: s.time, tr: tr, url: tr ? transitUrl(from, s.place) : walkUrl(from, s.place), est: known ? (tr ? lg.transit : lg.walk) || "" : "" });
+    prev = s;
+  });
+  return out;
+}
+function dayRoutesHTML(day) {
+  var legs = dayLegs(day), w = routeUrl(day);
+  if (!legs.length) return "";
+  var h = '<details class="legs" open><summary>Rute hari ini (' + legs.length + " perjalanan)</summary><ol>";
+  legs.forEach(function (l) {
+    h += '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><b>' + esc(l.time) + "</b> " + (l.tr ? "🚇 " : "🚶 ") + esc(l.from) + " → " + esc(l.to) + "</a>" +
+      (l.est ? '<span class="est">' + esc(l.est) + "</span>" : "") + "</li>";
+  });
+  h += "</ol>";
+  if (w) h += '<a class="walkall" href="' + esc(w) + '" target="_blank" rel="noopener">Lihat semua titik di peta (jalan kaki)</a>';
+  return h + "</details>";
+}
+var TAGS = { gratis: "Gratis", berbayar: "Berbayar", cek: "Cek dulu" };
+
+function dayCost(day) {
+  var t = 0, unknown = 0;
+  day.stops.forEach(function (s) {
+    if (s.tag === "berbayar" && (s.price == null || s.price === "")) unknown++;
+    else t += Number(s.price) || 0;
+  });
+  return { total: t, unknown: unknown };
+}
+function versionCost(v) {
+  var t = 0, unknown = 0;
+  v.days.forEach(function (d) { var c = dayCost(d); t += c.total; unknown += c.unknown; });
+  return { total: t, unknown: unknown, stay: STAY.total / STAY.guests };
+}
+function stopCount(v) { return v.days.reduce(function (a, d) { return a + d.stops.length; }, 0); }
+
+function stopCard(s, o) {
+  o = o || {};
+  var edit = o.edit, isIdea = o.idea;
+  var h = '<article class="stop' + (isIdea ? " idea" : "") + '" data-id="' + esc(s.id) + '">';
+  if (!isIdea) h += '<div class="time">' + esc(s.time || "–") + "</div>";
+  h += '<div class="card">';
+  h += photoHTML(s);
+  h += '<div class="body"><div class="head"><h3>' + esc(s.title) + '</h3><span class="tag ' + esc(s.tag || "cek") + '">' +
+    esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></div>";
+  if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
+  if (s.desc) h += "<p>" + esc(s.desc) + "</p>";
+  if (s.warn) h += '<p class="warn">' + esc(s.warn) + "</p>";
+  if (s.hours) h += '<p class="hours">' + esc(s.hours) + "</p>";
+  var holiday = /2[45]\.? ?Des|24\.12|25\.12/i.test(s.hours || "");
+  if (holiday || (s.tag === "berbayar" && s.price)) h += '<p class="recheck">⚠ ' +
+    (holiday ? "Jam libur Natal: cek lagi di situs resmi sebelum datang." : "") +
+    (holiday && s.tag === "berbayar" && s.price ? " " : "") +
+    (s.tag === "berbayar" && s.price ? "Harga perkiraan, bisa berubah." : "") + "</p>";
+  if (s.src) h += '<p class="src">' + esc(s.src) + "</p>";
+  if (s.note) h += '<p class="note"><b>Catatan:</b> ' + esc(s.note) + "</p>";
+  h += '<div class="actions">';
+  if (s.place) h += '<a class="btn primary" href="' + esc(mapsUrl(s.place)) + '" target="_blank" rel="noopener">Google Maps</a>';
+  if (isIdea && !edit && !o.static && o.days && o.days.length) {
+    h += '<select class="btn pick" data-act="move-stop" data-id="' + esc(s.id) + '" aria-label="Masukkan ke hari">' +
+      '<option value="">+ Masukkan ke hari…</option>';
+    o.days.forEach(function (d) { h += '<option value="' + esc(d.id) + '">' + esc(d.label) + "</option>"; });
+    h += "</select>";
+  }
+  if (edit) {
+    h += '<button class="btn" data-act="edit-stop" data-id="' + esc(s.id) + '">Ubah</button>';
+    if (o.days && o.days.length) {
+      h += '<select class="btn" data-act="move-stop" data-id="' + esc(s.id) + '" aria-label="Pindahkan">' +
+        '<option value="">' + (isIdea ? "+ Masukkan ke hari…" : "Pindah ke…") + "</option>";
+      o.days.forEach(function (d) { if (d.id !== o.dayId) h += '<option value="' + esc(d.id) + '">' + esc(d.label) + "</option>"; });
+      if (!isIdea) h += '<option value="ideas">Daftar ide</option>';
+      h += "</select>";
+    }
+    h += '<button class="btn danger" data-act="del-stop" data-id="' + esc(s.id) + '">Hapus</button>';
+  }
+  h += "</div></div></div></article>";
+  return h;
+}
+
+function transitUrl(a, b) {
+  return "https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=" + encodeURIComponent(a) + "&destination=" + encodeURIComponent(b);
+}
+function legRow(prev, s) {
+  if (!s.place) return "";
+  var leg = s.leg || {};
+  var fromHome = !prev && leg.from === "home";
+  var origin = leg.origin || (fromHome ? STAY.place : (prev && prev.place));
+  if (!origin || origin === s.place) return "";
+  var valid = fromHome || (prev && leg.from === prev.id);
+  var parts = [];
+  if (valid && leg.walk) parts.push("🚶 " + esc(leg.walk));
+  if (valid && leg.transit) parts.push("🚇 " + esc(leg.transit));
+  return '<div class="leg">' + (parts.length ? parts.join("<br>") + " · " : "") +
+    (valid && leg.transit || leg.origin ? '<a href="' + esc(transitUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute transportasi umum</a>'
+      : '<a href="' + esc(walkUrl(origin, s.place)) + '" target="_blank" rel="noopener">Rute jalan kaki</a>') + "</div>";
+}
+
+function dayPanel(v, day, o) {
+  o = o || {};
+  var c = dayCost(day);
+  var h = '<header class="dayhead"><h2>' + esc(day.title) + "</h2>";
+  if (day.sub) h += '<p class="sub">' + esc(day.sub) + "</p>";
+  if (day.tip) h += '<p class="tip">' + esc(day.tip) + "</p>";
+  h += '<div class="actions">';
+  if (o.edit) h += '<button class="btn" data-act="edit-day" data-day="' + esc(day.id) + '">Ubah judul & catatan hari</button>';
+  h += '</div><p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" +
+    (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p>" + dayRoutesHTML(day) + "</header>";
+  h += '<div class="stops">';
+  if (!day.stops.length) h += '<p class="empty">Belum ada tempat.</p>';
+  day.stops.forEach(function (s, i) {
+    h += legRow(i ? day.stops[i - 1] : null, s);
+    h += stopCard(s, { edit: o.edit, days: v.days, dayId: day.id });
+  });
+  h += "</div>";
+  if (!o.static) {
+    h += '<div class="addrow">';
+    if (v.ideas.length) h += '<button class="btn add" data-act="pick-idea" data-day="' + esc(day.id) + '">+ Pilih dari daftar ide</button>';
+    if (o.edit) h += '<button class="btn add" data-act="add-stop" data-day="' + esc(day.id) + '">+ Tambah tempat baru</button>';
+    h += "</div>";
+  }
+  return h;
+}
+
+function ideasPanel(v, o) {
+  o = o || {};
+  var h = '<header class="dayhead"><h2>Daftar ide</h2><p class="sub">Tempat cadangan. ' +
+    (o.static ? "" : "Pilih “+ Masukkan ke hari…” untuk memasukkan ke jadwal versi kamu, atau tambah ide baru.") + "</p></header>";
+  h += '<div class="stops">';
+  if (!v.ideas.length) h += '<p class="empty">Daftar ide kosong.</p>';
+  v.ideas.forEach(function (s) { h += stopCard(s, { edit: o.edit, idea: true, days: v.days, dayId: "ideas", static: o.static }); });
+  h += "</div>";
+  if (!o.static) h += '<button class="btn add" data-act="add-stop" data-day="ideas">+ Tambah ide baru</button>';
+  return h;
+}
+
+function stayCard() {
+  var S = [
+    ["Wina · 23–25 Des", "Cozy & New with Balcony View", "Martinstraße 19, 1180 Wien", "Check-in 23 Des mulai 15:00 · check-out 25 Des paling lambat 10:00 · kabari host jam kedatangan"],
+    ["Bratislava · 25–26 Des", "Hotel Viktor", "Kremnická 26, 851 01 Bratislava", "Check-in setelah 22:00 kena biaya 5 EUR"],
+    ["Praha · 26–28 Des", "Beautiful Apartments in Prague", "Moskevská 22, 101 00 Praha", ""]
+  ];
+  return '<details class="stay"><summary><b>Penginapan:</b> Wina, Bratislava, Praha</summary><ul>' + S.map(function (s) {
+    return "<li><b>" + esc(s[0]) + ":</b> " + esc(s[1]) + ", " + esc(s[2]) + (s[3] ? ". " + esc(s[3]) : "") +
+      ' · <a href="' + esc(mapsUrl(s[1] + ", " + s[2])) + '" target="_blank" rel="noopener">Google Maps</a></li>';
+  }).join("") + "</ul></details>";
+}
+
+function staticPage(v) {
+  var h = '<div class="static-note">Mode lihat saja. Untuk mengedit dan membandingkan versi, buka file ini di browser (Chrome/Safari) atau laptop.</div>';
+  h += stayCard();
+  v.days.forEach(function (d) { h += '<section class="panel">' + dayPanel(v, d, { static: true }) + "</section>"; });
+  h += '<section class="panel">' + ideasPanel(v, { static: true }) + "</section>";
+  return h;
+}
+
+if (typeof module !== "undefined") module.exports = { staticPage: staticPage };
+
+// ---------- Kalender (gaya Google Calendar) ----------
+var CAL = { start: 7 * 60, end: 24 * 60, px: 1.25 }; // px per menit
+function toMin(t) { if (!t || !/^\d{1,2}:\d{2}$/.test(t)) return null; var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+function fromMin(m) { m = Math.max(0, Math.min(m, 24 * 60 - 1)); var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
+var CATS = [["atraksi", "Atraksi"], ["makan", "Makan & kopi"], ["pasar", "Pasar Natal"], ["perjalanan", "Perjalanan"], ["acara", "Acara"], ["bebas", "Bebas / opsional"]];
+function catOf(s) {
+  if (s.cat && CATS.some(function (c) { return c[0] === s.cat; })) return s.cat;
+  var t = s.title || "";
+  if (/tiba|koper|check-?out|check-?in|berangkat|pulang|bandara|stasiun/i.test(t)) return "perjalanan";
+  if (/makan|sarapan|kopi|caf[eé]|kue|brunch|dinner|lunch|schnitzel|restoran/i.test(t)) return "makan";
+  if (/pasar|markt|christkindl|weihnachts/i.test(t)) return "pasar";
+  if (/bebas|opsional|santai/i.test(t)) return "bebas";
+  return "atraksi";
+}
+function legendHTML() {
+  return '<div class="legend">' + CATS.map(function (c) { return '<span class="lg c-' + c[0] + '">' + c[1] + "</span>"; }).join("") + "</div>";
+}
+var DAYNAME = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+function dayName(d) {
+  var p = (d.date || "").split("-");
+  if (p.length !== 3) return { name: d.label, date: "" };
+  var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return { name: DAYNAME[dt.getUTCDay()], date: p[2] + "." + p[1] + "." };
+}
+function durOf(s) { return Math.max(15, Number(s.dur) || 60); }
+
+var MAXOPT = 3, FULL_MSG = "Jam itu sudah penuh. Satu jam maksimal 3 pilihan.";
+function clusters(stops) {
+  var out = [], g = null, end = -1;
+  layoutDay(stops).forEach(function (e) {
+    if (!g || e.a >= end) { g = []; out.push(g); end = e.b; } else end = Math.max(end, e.b);
+    g.push(e);
+  });
+  return out;
+}
+function maxLanes(stops) { var m = 0; layoutDay(stops).forEach(function (e) { m = Math.max(m, e.lanes); }); return m; }
+function fitsDay(v, dayId, s) {
+  var d = v.days.find(function (x) { return x.id === dayId; });
+  if (!d) return true;
+  var rest = d.stops.filter(function (x) { return x.id !== s.id; });
+  var after = maxLanes(rest.concat([s]));
+  return after <= MAXOPT || after <= maxLanes(rest);
+}
+function layoutDay(stops) {
+  var ev = stops.filter(function (s) { return toMin(s.time) != null; })
+    .map(function (s) { var a = toMin(s.time); return { s: s, a: a, b: a + durOf(s) }; })
+    .sort(function (x, y) { return x.a - y.a || y.b - x.b; });
+  var groups = [], g = null, gEnd = -1;
+  ev.forEach(function (e) {
+    if (!g || e.a >= gEnd) { g = []; groups.push(g); gEnd = e.b; } else gEnd = Math.max(gEnd, e.b);
+    g.push(e);
+  });
+  groups.forEach(function (grp) {
+    var lanes = [];
+    grp.forEach(function (e) {
+      var i = 0; while (lanes[i] != null && lanes[i] > e.a) i++;
+      lanes[i] = e.b; e.lane = i;
+    });
+    grp.forEach(function (e) { e.lanes = lanes.length; });
+  });
+  return ev;
+}
+
+function evHTML(e, prev) {
+  var s = e.s, top = (e.a - CAL.start) * CAL.px, h = Math.max(18, (Math.min(e.b, CAL.end) - e.a) * CAL.px - 2);
+  var w = 100 / e.lanes, left = e.lane * w;
+  var small = h < 40;
+  var leg = s.leg && prev && s.leg.from === prev.id && s.leg.transit ? " 🚇" : "";
+  var big = h >= 58;
+  var price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
+  var ph = h >= 120 ? photoOf(s) : null, thH = ph ? Math.min(90, h - 70) : 0, thumb = ph ? '<img class="evimg" src="' + esc(ph.f) + '" alt="" loading="lazy" style="height:' + thH + 'px">' : "";
+  return '<div class="ev c-' + catOf(s) + (small ? " small" : "") + '" data-id="' + esc(s.id) + '" tabindex="0" role="button"' +
+    ' style="top:' + (top + 1) + 'px;height:' + (h - 2) + 'px;left:calc(' + left + '% + 3px);width:calc(' + w + '% - 6px)"' +
+    ' title="' + esc(s.time + "–" + fromMin(e.b) + " " + s.title) + '">' +
+    (small ? '<div class="evt"><span class="evtime">' + esc(s.time) + "</span> " + esc(s.title) + leg + "</div>"
+      : (function () {
+          var avail = (h - 2) - 12 - 15 - (thH ? thH + 6 : 0), lines = Math.max(1, Math.floor(avail / 16.5));
+          var showP = price && big && (avail - 16) / 16.5 >= 1.5;
+          if (showP) lines = Math.max(1, Math.floor((avail - 16) / 16.5));
+          return '<div class="evtime">' + esc(s.time) + "–" + fromMin(e.b) + leg + '</div><div class="evt" style="-webkit-line-clamp:' + lines + '">' + esc(s.title) + "</div>" +
+            (showP ? '<div class="evp">' + price + "</div>" : "");
+        })()) +
+    thumb + '<div class="rs" title="Tarik untuk ubah durasi"></div></div>';
+}
+
+function calRange(v) {
+  var lo = 7 * 60, hi = 24 * 60;
+  v.days.forEach(function (d) { d.stops.forEach(function (s) {
+    var a = toMin(s.time); if (a == null) return;
+    lo = Math.min(lo, Math.floor(a / 60) * 60);
+  }); });
+  CAL.start = lo; CAL.end = hi;
+}
+function calendarHTML(v) {
+  calRange(v);
+  var H = (CAL.end - CAL.start) * CAL.px;
+  var h = legendHTML() + '<div class="planner"><div class="cal"><div class="calhead"><div class="gut"></div>';
+  v.days.forEach(function (d) {
+    var untimed = d.stops.filter(function (s) { return toMin(s.time) == null; });
+    var dn = dayName(d);
+    h += '<div class="dh" data-col="' + esc(d.id) + '"><div class="dhl"><span class="dname">' + esc(dn.name) + '</span> <button class="link" data-act="day-info" data-day="' + esc(d.id) + '">info</button></div>' +
+      '<div class="ddate">' + esc(dn.date) + "</div>" +
+      '<div class="dhs">' + esc(d.sub || "") + "</div>" +
+      (untimed.length ? '<div class="untimed">' + untimed.map(function (s) {
+        return '<div class="ev chip c-' + catOf(s) + '" data-id="' + esc(s.id) + '" role="button" tabindex="0">' + esc(s.title) + "</div>";
+      }).join("") + "</div>" : "") + "</div>";
+  });
+  h += '</div><div class="calbody"><div class="hours" style="height:' + H + 'px">';
+  for (var m = CAL.start; m < CAL.end; m += 60) h += '<div class="hr" style="top:' + (m - CAL.start) * CAL.px + 'px">' + fromMin(m) + "</div>";
+  h += "</div>";
+  v.days.forEach(function (d) {
+    h += '<div class="daycol" data-col="' + esc(d.id) + '" style="height:' + H + 'px;background-size:100% ' + 60 * CAL.px + 'px">';
+    var ev = layoutDay(d.stops), byStart = ev.slice().sort(function (x, y) { return x.a - y.a; });
+    byStart.forEach(function (e, i) { h += evHTML(e, i ? byStart[i - 1].s : null); });
+    h += "</div>";
+  });
+  h += "</div></div>";
+  h += '<aside class="ideas" data-col="ideas"><div class="ideahead"><h3>Ide</h3><button class="btn" data-act="add-idea">+ Tambah ide</button></div>' +
+    '<p class="hint">Tarik ide ke kalender. Tarik blok dari kalender ke sini untuk menyimpannya sebagai ide.</p><div class="idealist">';
+  if (!v.ideas.length) h += '<p class="empty">Belum ada ide.</p>';
+  v.ideas.forEach(function (s) {
+    var ip = photoOf(s);
+    h += '<div class="idea c-' + catOf(s) + (ip ? " hasimg" : "") + '" data-id="' + esc(s.id) + '" role="button" tabindex="0">' + (ip ? '<img class="ideaimg" src="' + esc(ip.f) + '" alt="" loading="lazy">' : "") + "<b>" + esc(s.title) + "</b>" +
+      (s.price ? ' <span class="evp">' + eur(Number(s.price)) + "</span>" : "") + (s.by ? '<span class="by"> · ' + esc(s.by) + "</span>" : "") + "</div>";
+  });
+  h += "</div></aside></div>";
+  return h;
+}
+
+function detailHTML(v, s) {
+  var day = null, prev = null;
+  v.days.forEach(function (d) {
+    var arr = d.stops.filter(function (x) { return toMin(x.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
+    var i = arr.indexOf(s); if (i >= 0) { day = d; prev = i ? arr[i - 1] : null; }
+  });
+  var a = toMin(s.time);
+  var h = '<p class="sub">' + (day ? esc(day.title) + " · " : "Daftar ide · ") + (a != null ? esc(s.time) + "–" + fromMin(a + durOf(s)) : "tanpa jam") +
+    ' · <span class="lg c-' + catOf(s) + '">' + esc((CATS.find(function (c) { return c[0] === catOf(s); }) || [0, ""])[1]) + '</span> · <span class="tag ' + esc(s.tag || "cek") + '">' + esc(TAGS[s.tag] || "Cek dulu") + (s.price ? " · " + (s.priceNote ? "±" : "") + eur(Number(s.price)) : "") + "</span></p>";
+  h = photoHTML(s) + h;
+  if (s.by) h += '<p class="by">Usulan ' + esc(s.by) + "</p>";
+  if (s.desc) h += "<p>" + esc(s.desc) + "</p>";
+  if (s.warn) h += '<p class="warn">' + esc(s.warn) + "</p>";
+  if (s.hours) h += '<p class="hours">' + esc(s.hours) + "</p>";
+  var holiday = /2[45]\.? ?Des|24\.12|25\.12/i.test(s.hours || "");
+  if (holiday || (s.tag === "berbayar" && s.price)) h += '<p class="recheck">⚠ ' + (holiday ? "Jam libur Natal: cek lagi di situs resmi sebelum datang. " : "") +
+    (s.tag === "berbayar" && s.price ? "Harga perkiraan, bisa berubah." : "") + "</p>";
+  if (s.src) h += '<p class="src">' + esc(s.src) + "</p>";
+  if (s.note) h += '<p class="note"><b>Catatan:</b> ' + esc(s.note) + "</p>";
+  if (day) h += legRow(prev, s).replace('class="leg"', 'class="leg inline"');
+  h += '<div class="actions">';
+  if (s.place) h += '<a class="btn primary" href="' + esc(mapsUrl(s.place)) + '" target="_blank" rel="noopener">Google Maps</a>';
+  h += '<button type="button" class="btn" data-act="edit-stop" data-id="' + esc(s.id) + '">Ubah</button>';
+  if (day) h += '<button type="button" class="btn" data-act="to-ideas" data-id="' + esc(s.id) + '">Pindah ke Ide</button>';
+  h += '<button type="button" class="btn danger" data-act="del-stop" data-id="' + esc(s.id) + '">Hapus</button></div>';
+  return h;
+}
+
+function dayInfoHTML(v, d) {
+  var c = dayCost(d);
+  return (d.sub ? '<p class="sub">' + esc(d.sub) + "</p>" : "") + (d.tip ? '<p class="tip">' + esc(d.tip) + "</p>" : "") +
+    '<p class="daycost">Tiket hari ini: ' + eur(c.total) + " / orang" + (c.unknown ? " + " + c.unknown + " tempat belum ada harga" : "") + "</p>" +
+    dayRoutesHTML(d) + '<div class="actions">' +
+    '<button type="button" class="btn" data-act="edit-day" data-day="' + esc(d.id) + '">Ubah judul & catatan</button></div>';
+}
+
+</script>
+<script>
+(function () {
+  var KEY = "itinerary-kevin-2328", ME_KEY = "vienna-trip-2026-me";
+  var ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  var canStore = true;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { canStore = false; return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { canStore = false; } }
+
+  var seed = JSON.parse(document.getElementById("seed").textContent);
+  var store = { versions: {}, votes: {}, deleted: [] };
+  var me = lsGet(ME_KEY) || "";
+  var ui = { vid: null, tab: "board", cmp: null };
+
+  function now() { return new Date().toISOString(); }
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function merge(payload) {
+    var added = 0, updated = 0;
+    (payload.deleted || []).forEach(function (id) {
+      if (store.deleted.indexOf(id) < 0) store.deleted.push(id);
+      delete store.versions[id];
+    });
+    var incoming = payload.versions || [];
+    if (!Array.isArray(incoming)) incoming = Object.keys(incoming).map(function (k) { return incoming[k]; });
+    incoming.forEach(function (v) {
+      if (!v || !v.id || !v.days || store.deleted.indexOf(v.id) >= 0) return;
+      var cur = store.versions[v.id];
+      if (!cur) { store.versions[v.id] = v; added++; }
+      else if ((v.updated || "") > (cur.updated || "")) { store.versions[v.id] = v; updated++; }
+    });
+    var votes = payload.votes || {};
+    Object.keys(votes).forEach(function (vid) {
+      var a = store.votes[vid] || (store.votes[vid] = []);
+      votes[vid].forEach(function (n) { if (a.indexOf(n) < 0) a.push(n); });
+    });
+    return { added: added, updated: updated };
+  }
+  function save() { lsSet(KEY, JSON.stringify(store)); if (typeof schedulePush === "function") schedulePush(); }
+  function payload(onlyVid) {
+    return {
+      app: "vienna-trip-2026", v: 1,
+      versions: onlyVid ? [store.versions[onlyVid]] : list(),
+      votes: store.votes, deleted: store.deleted
+    };
+  }
+  function list() {
+    return Object.keys(store.versions).map(function (k) { return store.versions[k]; })
+      .sort(function (a, b) { return a.id === "kv-2328" ? -1 : b.id === "kv-2328" ? 1 : (a.created < b.created ? -1 : 1); });
+  }
+  function cur() { return store.versions[ui.vid]; }
+  function touch(v) { v.updated = now(); save(); }
+  function sortStops(day) {
+    day.stops.sort(function (a, b) { return (a.time || "99") < (b.time || "99") ? -1 : (a.time || "99") > (b.time || "99") ? 1 : 0; });
+  }
+  function findStop(v, id) {
+    for (var i = 0; i < v.days.length; i++) {
+      var j = v.days[i].stops.findIndex(function (s) { return s.id === id; });
+      if (j >= 0) return { arr: v.days[i].stops, idx: j, day: v.days[i] };
+    }
+    var k = v.ideas.findIndex(function (s) { return s.id === id; });
+    return k >= 0 ? { arr: v.ideas, idx: k, day: null } : null;
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+    catch (e) { return iso; }
+  }
+
+  // ---------- nama ----------
+  function ensureName(cb) {
+    if (me) return cb();
+    askText("Nama kamu", "Nama (dipakai untuk nama versi)", "", function (n) {
+      me = n.slice(0, 30); lsSet(ME_KEY, me); cb();
+    });
+  }
+  function askText(title, label, def, cb) {
+    openDialog(title, '<label>' + esc(label) + '<input name="ask" value="' + esc(def) + '" autocomplete="off"></label><p id="dlgerr" class="warnt" role="alert"></p>',
+      function () { var n = formVals().ask; if (!n) { $("#dlgerr").textContent = "Wajib diisi."; return false; } cb(n); });
+  }
+  function askConfirm(title, msg, label, cb) {
+    openDialog(title, "<p>" + esc(msg) + "</p>", function () { cb(); }, label);
+  }
+
+  // ---------- hape: agenda per hari ----------
+  var phoneMQ = window.matchMedia ? window.matchMedia("(max-width:720px), (pointer:coarse) and (max-width:1100px)") : { matches: false };
+  function isPhone() { return phoneMQ.matches; }
+  if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", function () { safeRender(); });
+
+  function freeSlot(day) {
+    var end = 0;
+    day.stops.forEach(function (x) { var a = toMin(x.time); if (a != null) end = Math.max(end, a + durOf(x)); });
+    return end ? fromMin(Math.min(end, 22 * 60)) : "10:00";
+  }
+  function mrowHTML(s, btn, opt) {
+    var a = toMin(s.time), price = s.price ? (s.priceNote ? "±" : "") + eur(Number(s.price)) : (s.tag === "gratis" ? "Gratis" : "");
+    return '<li class="mrow"><div class="mtime">' + (a != null ? esc(s.time) + "<small>" + fromMin(a + durOf(s)) + "</small>" : "–") + "</div>" +
+      '<div class="mcard c-' + catOf(s) + '" data-act="m-detail" data-id="' + esc(s.id) + '">' +
+      '<div class="top"><b>' + (opt ? '<span class="opt">' + opt + "</span> " : "") + '<button type="button" class="mtitle" data-act="m-detail" data-id="' + esc(s.id) + '">' + esc(s.title) + "</button></b>" + (price ? '<span class="evp">' + price + "</span>" : "") + "</div>" +
+      (s.by ? '<span class="by">Usulan ' + esc(s.by) + "</span>" : "") +
+      '<div class="mbtns"><button type="button" data-act="m-sheet" data-id="' + esc(s.id) + '">' + btn + "</button></div></div></li>";
+  }
+  function mobileBoardHTML(v, mine) {
+    if (ui.mday !== "ideas" && !v.days.some(function (d) { return d.id === ui.mday; })) ui.mday = v.days[0].id;
+    var h = '<p class="calhint">' + 
+      "Ketuk tempat untuk detail. Ketuk Atur jadwal untuk pindah hari atau geser jam.</p>" + legendHTML();
+    h += '<div class="mdays" role="tablist" aria-label="Hari">' + v.days.map(function (d) {
+      var n = dayName(d);
+      return '<button type="button" role="tab" aria-selected="' + (d.id === ui.mday) + '" data-act="m-tab" data-day="' + esc(d.id) + '">' + esc(n.name) + "<small>" + esc(n.date) + "</small></button>";
+    }).join("") + '<button type="button" role="tab" aria-selected="' + (ui.mday === "ideas") + '" data-act="m-tab" data-day="ideas">Ide<small>' + v.ideas.length + "</small></button></div>";
+    if (ui.mday === "ideas") {
+      h += '<p class="mhead">Tempat cadangan. Ketuk Atur jadwal untuk memasukkannya ke sebuah hari.</p><ul class="mag">';
+      if (!v.ideas.length) h += '<li class="empty">Belum ada ide.</li>';
+      v.ideas.forEach(function (x) { h += mrowHTML(x, "Masukkan ke hari"); });
+      return h + '</ul><button type="button" class="btn add" data-act="add-idea">+ Tambah ide</button>';
+    }
+    var d = v.days.find(function (x) { return x.id === ui.mday; }), dn = dayName(d);
+    var timed = d.stops.filter(function (x) { return toMin(x.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
+    var untimed = d.stops.filter(function (x) { return toMin(x.time) == null; });
+    h += '<div class="mdh"><span class="dname">' + esc(dn.name) + '</span> <span class="ddate">' + esc(dn.date) + "</span>" +
+      '<div class="dhs">' + esc(d.sub || "") + '</div><button type="button" class="link" data-act="day-info" data-day="' + esc(d.id) + '">Info hari ini &amp; rute</button></div><ul class="mag">';
+    if (!timed.length && !untimed.length) h += '<li class="empty">Belum ada tempat di hari ini.</li>';
+    clusters(timed).forEach(function (grp) {
+      if (grp.length === 1) { h += mrowHTML(grp[0].s, "Atur jadwal"); return; }
+      var a0 = Math.min.apply(null, grp.map(function (e) { return e.a; })), b0 = Math.max.apply(null, grp.map(function (e) { return e.b; }));
+      h += '<li class="mslot"><div class="mslothead"><b>' + fromMin(a0) + "–" + fromMin(b0) + "</b> <span>" + (grp.length === grp[0].lanes ? "Pilih salah satu · " + grp.length + " dari " + MAXOPT + " opsi" : "Jamnya saling beririsan · " + grp.length + " tempat") + '</span></div><ul class="mag">';
+      grp.forEach(function (e) { h += mrowHTML(e.s, "Atur jadwal", "Opsi " + String.fromCharCode(65 + e.lane)); });
+      h += "</ul>" + (maxLanes(grp.map(function (e) { return e.s; })) < MAXOPT ?
+        '<button type="button" class="btn add" data-act="m-addopt" data-day="' + esc(d.id) + '" data-time="' + fromMin(a0) + '">+ Tambah opsi di jam ini</button>' : "") + "</li>";
+    });
+    h += "</ul>";
+    if (untimed.length) { h += '<p class="mhead">Tanpa jam</p><ul class="mag">'; untimed.forEach(function (x) { h += mrowHTML(x, "Atur jadwal"); }); h += "</ul>"; }
+    return h + '<button type="button" class="btn add" data-act="m-add" data-day="' + esc(d.id) + '">+ Tambah tempat</button>';
+  }
+  function sheetHTML(v, id) {
+    var f = findStop(v, id); if (!f) return "<p>Tempat tidak ditemukan.</p>";
+    var s = f.arr[f.idx], curDay = f.day ? f.day.id : "ideas", a = toMin(s.time);
+    var h = '<p class="sub">' + (f.day ? (a != null ? esc(s.time) + "–" + fromMin(a + durOf(s)) : "Belum ada jam") + " · " + durOf(s) + " menit" : "Ada di daftar ide") + "</p>";
+    h += '<p class="slabel">Pindah ke</p><div class="schips">' + v.days.map(function (d) {
+      var n = dayName(d);
+      return '<button type="button" class="' + (d.id === curDay ? "on" : "") + '" data-act="m-move" data-id="' + esc(id) + '" data-day="' + esc(d.id) + '">' + esc(n.name.slice(0, 3)) + " " + esc(n.date.slice(0, 2)) + "</button>";
+    }).join("") + '<button type="button" class="' + (curDay === "ideas" ? "on" : "") + '" data-act="m-move" data-id="' + esc(id) + '" data-day="ideas">Ide</button></div>';
+    if (f.day) {
+      h += '<p class="slabel">Jam mulai</p><div class="step">' +
+        [-30, -15].map(function (n) { return '<button type="button" data-act="m-shift" data-id="' + esc(id) + '" data-d="' + n + '">' + n + "</button>"; }).join("") +
+        '<input type="time" step="900" value="' + esc(a != null ? s.time : "") + '" data-act="m-time" data-id="' + esc(id) + '" aria-label="Jam mulai">' +
+        [15, 30].map(function (n) { return '<button type="button" data-act="m-shift" data-id="' + esc(id) + '" data-d="' + n + '">+' + n + "</button>"; }).join("") + "</div>";
+      h += '<p class="slabel">Durasi</p><div class="step"><button type="button" data-act="m-dur" data-id="' + esc(id) + '" data-d="-15">−15</button>' +
+        '<span class="val">' + durOf(s) + ' menit</span><button type="button" data-act="m-dur" data-id="' + esc(id) + '" data-d="15">+15</button></div>';
+    }
+    h += '<div class="actions" style="margin-top:16px"><button type="button" class="btn" data-act="m-detail" data-id="' + esc(id) + '">Lihat detail</button>' +
+      '<button type="button" class="btn danger" data-act="del-stop" data-id="' + esc(id) + '">Hapus</button></div>';
+    return h;
+  }
+  function sheetRefresh(id, msg) { var f = findStop(cur(), id); if (!f) return closeDialog(); $("#dlgbody").innerHTML = (msg ? '<p class="warnt">' + esc(msg) + "</p>" : "") + sheetHTML(cur(), id); }
+  function mOverflow(id, fn) {
+    var snap = JSON.parse(JSON.stringify(cur())), f = findStop(snap, id);
+    if (!f) return false;
+    var before = snap.days.map(function (d) { return maxLanes(d.stops); });
+    fn(f.arr[f.idx], f, snap);
+    return snap.days.some(function (d, i) { var m = maxLanes(d.stops); return m > MAXOPT && m > before[i]; });
+  }
+  function mTry(id, fn) { if (mOverflow(id, fn)) return sheetRefresh(id, FULL_MSG); mEdit(id, fn); }
+  function mEdit(id, fn) { mutate(function (vv) { var f = findStop(vv, id); if (f) fn(f.arr[f.idx], f, vv); }); sheetRefresh(id); }
+
+  var alertsEl = document.getElementById("alerts");
+  if (alertsEl && isPhone()) alertsEl.open = false;
+
+  function renderBoard(v) {
+    var el = $("#board"); if (!el) return;
+    el.innerHTML = v.days.map(function (d) {
+      var n = dayName(d);
+      return '<li><button type="button" data-act="goto-day" data-day="' + esc(d.id) + '"><span class="bd">' + esc(n.name.slice(0, 3)) + " " + esc(n.date.slice(0, 2)) +
+        '</span><span class="bt">' + esc(d.sub || d.title) + "</span></button></li>";
+    }).join("");
+  }
+
+  // ---------- render ----------
+  var $ = function (s) { return document.querySelector(s); };
+  function render() {
+    var v = cur();
+    if (!v) { ui.vid = list()[0].id; v = cur(); }
+    var mine = v.author === me;
+    // bar
+    var opts = list().map(function (x) {
+      var n = (store.votes[x.id] || []).length;
+      return '<option value="' + esc(x.id) + '"' + (x.id === ui.vid ? " selected" : "") + ">" +
+        esc(x.name) + " — " + esc(x.author) + "</option>";
+    }).join("");
+    $("#bar").innerHTML =
+      '<div class="bartop"><label class="vsel">Versi <select data-act="pick">' + opts + "</select></label>" +
+      '<div class="barbtns">' +
+      '<button class="btn" data-act="new-version">Buat versi baru</button>' +
+      '<button class="btn ' + (cloud.on ? "" : "primary") + '" data-act="share-html">' + (cloud.on ? "Unduh cadangan" : "Kirim file") + "</button></div></div>" +
+      '<div class="barmeta"><span class="pill" id="syncst" role="status" aria-live="polite">' + statusText() + "</span>" +
+      '<p class="who">Kamu: <b>' + (me ? esc(me) : "belum isi nama") + '</b> <button class="link" data-act="rename-me">ganti</button>' +
+      (canStore ? "" : ' · <span class="warnt">Browser ini tidak bisa menyimpan. Tekan “Kirim file” sebelum menutup.</span>') + "</p></div>";
+
+    renderBoard(v);
+    $("#vinfo").innerHTML =
+      '<div class="vhead"><div><h2>' + esc(v.name) + '</h2><p class="sub">oleh ' + esc(v.author) +
+      " · diubah " + esc(fmtDate(v.updated)) + "</p>" + (v.note ? '<p class="vnote">' + esc(v.note) + "</p>" : "") + "</div>" +
+      '<div class="actions">' + (mine ? '<button class="btn" data-act="edit-version">Ubah nama</button>' : "") +
+        '<button class="btn" data-act="clear-all">Kosongkan jadwal</button>' +
+        (v.id !== "kv-2328" ? '<button class="btn danger" data-act="del-version">Hapus versi</button>' : "") + "</div></div>";
+
+    var tabs = [["board", "Itinerary"], ["help", "Cara pakai"]];
+    if (!tabs.some(function (t) { return t[0] === ui.tab; })) ui.tab = "board";
+    $("#tabs2").innerHTML = '<div class="trow sec">' + tabs.map(function (t) {
+      return '<button role="tab" aria-selected="' + (t[0] === ui.tab) + '" data-act="tab" data-tab="' + t[0] + '">' + esc(t[1]) + "</button>";
+    }).join("") + "</div>";
+
+    var html;
+    if (ui.tab === "board" && isPhone()) html = mobileBoardHTML(v, mine);
+    else if (ui.tab === "board") html = '<p class="calhint">' + 
+      "Tarik blok untuk pindah jam/hari · tarik ujung bawah untuk ubah durasi · klik slot kosong untuk tambah · klik blok untuk detail.</p>" + calendarHTML(v);
+    else if (ui.tab === "compare") html = compareHTML();
+    else html = $("#helptpl").innerHTML;
+    $("#panel").innerHTML = html;
+    document.body.classList.toggle("wide", ui.tab === "board");
+
+    var c = versionCost(v);
+    $("#cost").innerHTML = "<h2>Perkiraan biaya per orang (versi ini)</h2><table>" +
+      "<tr><td>Tiket & makan yang diberi harga</td><td>" + eur(c.total) + "</td></tr>" +
+      "<tr><td>Apartemen (305,40 EUR ÷ 5)</td><td>" + eur(c.stay) + "</td></tr>" +
+      "<tr><td>Total</td><td>≈ " + eur(c.total + c.stay) + "</td></tr></table>" +
+      '<p class="sub">' + (c.unknown ? c.unknown + " tempat berbayar belum ada harga. " : "") +
+      "Harga hasil pencarian Google dan situs lain, bisa berubah. Tanpa transport. Alternatif: Sisi Pass 60 EUR (Schönbrunn + Hofburg + Möbelmuseum), lebih murah dari tiket terpisah kalau ke keduanya.</p>";
+  }
+
+  function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function compareHTML() {
+    var all = list();
+    if (!ui.cmp) ui.cmp = all.slice(0, 4).map(function (v) { return v.id; });
+    var sel = all.filter(function (v) { return ui.cmp.indexOf(v.id) >= 0; });
+    var h = '<header class="dayhead"><h2>Bandingkan versi</h2><p class="sub">Pilih sampai 4 versi. Tempat bertanda ★ hanya ada di satu versi.</p></header>';
+    h += '<div class="checks">' + all.map(function (v) {
+      return '<label><input type="checkbox" data-act="cmp" value="' + esc(v.id) + '"' + (ui.cmp.indexOf(v.id) >= 0 ? " checked" : "") + "> " +
+        esc(v.name) + " — " + esc(v.author) + "</label>";
+    }).join("") + "</div>";
+    if (!sel.length) return h + '<p class="empty">Pilih minimal satu versi.</p>';
+    if (all.length < 2) h += '<p class="tip">Baru ada satu versi. Tekan “Buat versi baru” untuk membuat alternatif.</p>';
+    // ringkasan
+    var cg = '<colgroup><col class="c0">' + sel.map(function () { return "<col>"; }).join("") + "</colgroup>";
+    var tw = ' style="min-width:' + (112 + sel.length * 190) + 'px"';
+    h += '<div class="cmpwrap"><table class="cmp"' + tw + ">" + cg + '<tr><th class="rowh"></th>' + sel.map(function (v) { return "<th>" + esc(v.name) + "<br><small>" + esc(v.author) + "</small></th>"; }).join("") + "</tr>";
+    h += '<tr><td class="rowh">Jumlah tempat</td>' + sel.map(function (v) { return "<td>" + stopCount(v) + "</td>"; }).join("") + "</tr>";
+    h += '<tr><td class="rowh">Biaya / orang</td>' + sel.map(function (v) { var c = versionCost(v); return "<td>≈ " + eur(c.total + c.stay) + (c.unknown ? "<br><small>+" + c.unknown + " tanpa harga</small>" : "") + "</td>"; }).join("") + "</tr>";
+    h += "</table></div>";
+    // per hari
+    var days = sel[0].days;
+    days.forEach(function (d0, i) {
+      h += '<h3 class="cmpday">' + esc(d0.title) + '</h3><div class="cmpwrap"><table class="cmp"' + tw + ">" + cg + '<tr><td class="rowh">' + esc(d0.label || d0.title) + "</td>";
+      var cols = sel.map(function (v) { return v.days[i] ? v.days[i].stops : []; });
+      var counts = {};
+      cols.forEach(function (st) { var seen = {}; st.forEach(function (s) { var k = norm(s.title); if (!seen[k]) { seen[k] = 1; counts[k] = (counts[k] || 0) + 1; } }); });
+      cols.forEach(function (st) {
+        h += "<td><ol>" + st.map(function (s) {
+          var uniq = sel.length > 1 && counts[norm(s.title)] === 1;
+          return '<li class="' + (uniq ? "uniq" : "") + '"><b>' + esc(s.time || "–") + "</b> " + esc(s.title) + (uniq ? " ★" : "") + "</li>";
+        }).join("") + "</ol>" + (st.length ? "" : '<p class="empty">Kosong</p>') + "</td>";
+      });
+      h += "</tr></table></div>";
+    });
+    return h;
+  }
+
+  // ---------- foto Wikipedia ----------
+  var photoCache = {};
+  function loadPhotos() {
+    document.querySelectorAll(".photo[data-wiki]").forEach(function (fig) {
+      var t = fig.getAttribute("data-wiki");
+      var p = photoCache[t] || (photoCache[t] = fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && j.thumbnail ? j.thumbnail.source.replace(/[0-9]+px-/, "640px-") : null; })
+        .catch(function () { return null; }));
+      p.then(function (src) {
+        if (!src || !fig.isConnected) return;
+        var img = new Image(); img.alt = fig.getAttribute("data-alt") || ""; img.loading = "lazy";
+        img.onload = function () { fig.innerHTML = ""; fig.appendChild(img); var c = document.createElement("figcaption"); c.textContent = "Wikipedia"; fig.appendChild(c); fig.hidden = false; };
+        img.src = src;
+      });
+    });
+  }
+
+  // ---------- aksi ----------
+  function normName(t) { return String(t || "").trim().replace(/\s+/g, " ").toLowerCase(); }
+  function nameTaken(name, exceptId) {
+    var k = normName(name);
+    return list().some(function (x) { return x.id !== exceptId && normName(x.name) === k; });
+  }
+  function freeName(base) {
+    if (!nameTaken(base)) return base;
+    for (var i = 2; ; i++) if (!nameTaken(base + " " + i)) return base + " " + i;
+  }
+  function startOwnCopy(fromV, cb) {
+    ensureName(function () {
+    var n = clone(fromV);
+    n.id = uid("v-"); n.author = me; n.created = n.updated = now();
+    n.name = freeName("Versi " + me);
+    n.note = "Disalin dari “" + fromV.name + "” (" + fromV.author + ").";
+    store.versions[n.id] = n; ui.vid = n.id; save();
+    cb(n);
+    });
+  }
+  function needOwn(cb) {
+    var v = cur();
+    ensureName(function () {
+      return cb();
+      askConfirm("Buat salinan?", "Versi ini milik " + v.author + ". Buat salinan atas nama kamu supaya bisa diedit?", "Buat salinan", function () { startOwnCopy(v, cb); });
+    });
+  }
+
+  var dlg = $("#dlg"), dlgForm = $("#dlgform");
+  var dlgDone = null, dlgCount = 0;
+  function openDialog(title, bodyHTML, onSave, saveLabel) {
+    dlg.classList.remove("sheet");
+    $("#dlgtitle").textContent = title;
+    $("#dlgbody").innerHTML = bodyHTML;
+    $("#dlgsave").textContent = saveLabel || "Simpan";
+    $("#dlgsave").hidden = !onSave;
+    dlgDone = onSave; dlgCount++;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  function closeDialog() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); dlgDone = null; }
+  dlg.addEventListener("cancel", function () { setTimeout(render, 0); });
+  dlgForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fn = dlgDone, before = dlgCount;
+    if (!fn) return closeDialog();
+    var ok = fn();
+    if (ok === false) return;
+    if (dlgCount === before) closeDialog();
+    render();
+  });
+  function field(name, label, val, type, extra) {
+    if (type === "textarea") return '<label>' + label + '<textarea name="' + name + '" rows="3">' + esc(val) + "</textarea></label>";
+    if (type === "select") return '<label>' + label + '<select name="' + name + '">' + extra.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === val ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select></label>";
+    return '<label>' + label + '<input name="' + name + '" type="' + (type || "text") + '" value="' + esc(val == null ? "" : val) + '"' + (extra || "") + (/autocomplete/.test(extra || "") ? "" : ' autocomplete="off"') + "></label>";
+  }
+  function formVals() {
+    var o = {}; new FormData(dlgForm).forEach(function (v, k) { o[k] = String(v).trim(); }); return o;
+  }
+
+  function stopDialog(s, onSave, opts) {
+    openDialog(s.title ? "Ubah tempat" : "Tempat baru",
+      (opts && opts.dayField ? field("day", "Hari", opts.dayField, "select", cur().days.map(function (d) { return [d.id, dayName(d).name + " " + dayName(d).date]; }).concat([["ideas", "Daftar ide"]])) : "") +
+      field("time", "Jam mulai (kosongkan = tanpa jam)", s.time, "time") +
+      field("dur", "Durasi (menit)", s.dur || 60, "number", ' min="15" step="15" inputmode="numeric"') +
+      field("title", "Nama tempat / kegiatan", s.title, "text", ' autocomplete="off"') +
+      field("cat", "Kategori (warna)", catOf(s), "select", CATS) +
+      field("tag", "Tiket", s.tag || "gratis", "select", [["gratis", "Gratis"], ["berbayar", "Berbayar"], ["cek", "Cek dulu"]]) +
+      field("price", "Harga per orang (EUR, kosongkan kalau belum tahu)", s.price == null ? "" : String(s.price).replace(".", ","), "text", ' inputmode="decimal" autocomplete="off"') +
+      field("desc", "Deskripsi", s.desc, "textarea") +
+      field("hours", "Jam buka / info", s.hours, "textarea") +
+      field("place", "Alamat untuk Google Maps", s.place) +
+      field("note", "Catatan untuk grup", s.note, "textarea") + '<p id="dlgerr" class="warnt" role="alert"></p>',
+      function () {
+        var f = formVals();
+        if (!f.title) { $("#dlgerr").textContent = "Nama tempat wajib diisi."; return false; }
+        var pr = f.price.replace(/eur|€|\s/gi, "").replace(",", ".");
+        var p = pr === "" ? null : Number(pr);
+        if (p != null && (isNaN(p) || p < 0)) { $("#dlgerr").textContent = "Harga harus angka, contoh 12,5"; return false; }
+        var did = f.day || (opts && opts.dayId), pd = parseInt(f.dur, 10);
+        pd = isNaN(pd) ? 60 : Math.max(15, Math.min(pd, 600));
+        if (did && did !== "ideas" && toMin(f.time) != null && !fitsDay(cur(), did, { id: s.id, time: f.time, dur: pd })) { $("#dlgerr").textContent = FULL_MSG; return false; }
+        var du = parseInt(f.dur, 10); s.dur = isNaN(du) ? 60 : Math.max(15, Math.min(du, 600));
+        s.time = f.time; s.title = f.title; s.tag = f.tag; s.cat = f.cat; s.desc = f.desc; s.hours = f.hours; s.place = f.place; s.note = f.note;
+        if (p !== s.price) { s.price = p; delete s.priceNote; }
+        if (!s.by && me) s.by = me;
+        onSave(s, f.day);
+      });
+  }
+
+  function shareFile(name, text, mime, title) {
+    var blob = new Blob([text], { type: mime });
+    var file;
+    try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: title }).catch(function () { download(blob, name); });
+    }
+    download(blob, name);
+  }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function htmlExport() {
+    var json = JSON.stringify(payload()).replace(/</g, "\\u003c");
+    return ORIGINAL.replace(/(<script type="application\/json" id="seed">)[\s\S]*?(<\/script>)/, function (m, a, b) { return a + json + b; });
+  }
+  function toCode(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj)), bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return "VIENNA1:" + btoa(bin);
+  }
+  function parseAny(text) {
+    text = String(text || "").trim();
+    if (!text) throw new Error("kosong");
+    if (text.indexOf("VIENNA1:") === 0) {
+      var bin = atob(text.slice(8).replace(/\s/g, "")), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(arr));
+    }
+    if (text[0] === "{") return JSON.parse(text);
+    var m = text.match(/<script type="application\/json" id="seed">([\s\S]*?)<\/script>/);
+    if (m) return JSON.parse(m[1]);
+    throw new Error("format");
+  }
+  function doImport(text) {
+    try {
+      var p = parseAny(text);
+      if (!p.versions) throw new Error("format");
+      var r = merge(p); save(); render();
+      return "Berhasil: " + r.added + " versi baru, " + r.updated + " versi diperbarui. Vote ikut digabung.";
+    } catch (e) { return "Gagal membaca. Pastikan itu file HTML/JSON itinerary ini atau kode yang diawali VIENNA1:"; }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (!b || b.tagName === "SELECT" || b.type === "checkbox") return;
+    var act = b.getAttribute("data-act"), v = cur();
+    if (act === "tab") { ui.tab = b.getAttribute("data-tab"); render(); }
+    else if (act === "close-dlg") { closeDialog(); render(); }
+    else if (act === "new-version") { startOwnCopy(v, function () { render(); }); }
+    else if (act === "rename-me") {
+      askText("Ganti nama", "Nama kamu", me, function (n) {
+        var old = me; me = n.slice(0, 30); lsSet(ME_KEY, me);
+        if (old && old !== me) list().forEach(function (x) { if (x.author === old) { x.author = me; x.updated = now(); } });
+        save();
+      });
+    }
+    else if (act === "vote") {
+      if (!me) return;
+      var vid = b.getAttribute("data-vid"), a = store.votes[vid] || (store.votes[vid] = []), i = a.indexOf(me);
+      if (i >= 0) a.splice(i, 1); else a.push(me);
+      save(); render();
+    }
+    else if (act === "edit-stop") {
+      var eid = b.getAttribute("data-id");
+      mutateDialog(function (vv) {
+        var f = findStop(vv, eid); if (!f) return;
+        var cur0 = f.day ? f.day.id : "ideas";
+        stopDialog(f.arr[f.idx], function (s, nd) {
+          if (nd && nd !== cur0) {
+            var g = findStop(vv, eid); var x = g.arr.splice(g.idx, 1)[0];
+            if (nd === "ideas") vv.ideas.push(x); else vv.days.find(function (d) { return d.id === nd; }).stops.push(x);
+          }
+          vv.days.forEach(sortStops); touch(vv);
+        }, { dayField: cur0 });
+      });
+    }
+    else if (act === "del-stop") {
+      var did0 = b.getAttribute("data-id");
+      mutateDialog(function (vv) {
+        var g = findStop(vv, did0); if (!g) return;
+        askConfirm("Hapus tempat?", "Hapus “" + g.arr[g.idx].title + "”?", "Hapus", function () { g.arr.splice(g.idx, 1); touch(vv); });
+      });
+    }
+    else if (act === "to-ideas") {
+      var tid = b.getAttribute("data-id"); closeDialog();
+      mutate(function (vv) { var g = findStop(vv, tid); if (g) vv.ideas.push(g.arr.splice(g.idx, 1)[0]); });
+    }
+    else if (act === "add-idea") {
+      mutateDialog(function (vv) {
+        var s = { id: uid("s"), time: "", dur: 60, title: "", tag: "gratis", price: 0 };
+        stopDialog(s, function () { s.time = ""; vv.ideas.push(s); touch(vv); });
+      });
+    }
+    else if (act === "clear-all") {
+      mutateDialog(function (vv) {
+        var n = vv.days.reduce(function (a, d) { return a + d.stops.length; }, 0);
+        if (!n) return openDialog("Jadwal sudah kosong", "<p>Tidak ada tempat di Rabu sampai Jumat. Semua tempat ada di daftar Ide.</p>", null);
+        askConfirm("Kosongkan jadwal?", n + " tempat di semua hari dipindah ke daftar Ide dan jamnya dikosongkan. Tidak ada yang dihapus, jadi kamu bisa menyusunnya lagi dari awal.", "Kosongkan", function () {
+          vv.days.forEach(function (d) { d.stops.forEach(function (x) { x.time = ""; vv.ideas.push(x); }); d.stops = []; });
+          touch(vv);
+        });
+      });
+    }
+    else if (act === "goto-day") {
+      ui.tab = "board"; if (isPhone()) ui.mday = b.getAttribute("data-day");
+      render();
+      var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      $("#tabs2").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    }
+    else if (act === "m-tab") { ui.mday = b.getAttribute("data-day"); render(); }
+    else if (act === "m-detail") { openDetail(b.getAttribute("data-id")); }
+    else if (act === "m-sheet") {
+      var sid = b.getAttribute("data-id");
+      mutateDialog(function (vv) { var f = findStop(vv, sid); if (f) { openDialog(f.arr[f.idx].title, sheetHTML(vv, sid), function () {}, "Simpan perubahan"); dlg.classList.add("sheet"); } });
+    }
+    else if (act === "m-move") {
+      var mid = b.getAttribute("data-id"), to = b.getAttribute("data-day");
+      ui.mday = to;
+      mTry(mid, function (st, f, vv) {
+        if ((f.day ? f.day.id : "ideas") === to) return;
+        f.arr.splice(f.idx, 1);
+        if (to === "ideas") { vv.ideas.push(st); return; }
+        var day = vv.days.find(function (d) { return d.id === to; });
+        if (toMin(st.time) == null) st.time = freeSlot(day);
+        if (!st.dur) st.dur = 60;
+        day.stops.push(st);
+      });
+    }
+    else if (act === "m-shift") {
+      var sh = parseInt(b.getAttribute("data-d"), 10);
+      mTry(b.getAttribute("data-id"), function (st) {
+        var a0 = toMin(st.time); if (a0 == null) a0 = 10 * 60;
+        st.time = fromMin(Math.max(0, Math.min(a0 + sh, 24 * 60 - durOf(st))));
+      });
+    }
+    else if (act === "m-dur") {
+      var dd = parseInt(b.getAttribute("data-d"), 10);
+      mTry(b.getAttribute("data-id"), function (st) { st.dur = Math.max(15, Math.min(durOf(st) + dd, 600)); });
+    }
+    else if (act === "m-addopt") {
+      var oday = b.getAttribute("data-day"), otime = b.getAttribute("data-time");
+      mutateDialog(function (vv) {
+        var day = vv.days.find(function (x) { return x.id === oday; });
+        var s = { id: uid("s"), time: otime, dur: 60, title: "", tag: "gratis", price: 0 };
+        stopDialog(s, function () { day.stops.push(s); sortStops(day); touch(vv); }, { dayId: oday });
+      });
+    }
+    else if (act === "m-add") {
+      var mday = b.getAttribute("data-day");
+      mutateDialog(function (vv) {
+        var day = vv.days.find(function (x) { return x.id === mday; });
+        var s = { id: uid("s"), time: freeSlot(day), dur: 60, title: "", tag: "gratis", price: 0 };
+        stopDialog(s, function () { day.stops.push(s); sortStops(day); touch(vv); }, { dayId: mday });
+      });
+    }
+    else if (act === "day-info") {
+      var di = v.days.find(function (x) { return x.id === b.getAttribute("data-day"); });
+      openDialog(di.title, dayInfoHTML(v, di), null);
+    }
+    else if (act === "edit-day") {
+      var dd = b.getAttribute("data-day");
+      mutateDialog(function (vv) {
+        var d = vv.days.find(function (x) { return x.id === dd; });
+        openDialog("Ubah hari", field("title", "Judul", d.title) + field("sub", "Tema", d.sub) + field("tip", "Catatan hari", d.tip, "textarea"),
+          function () { var f = formVals(); d.title = f.title || d.title; d.sub = f.sub; d.tip = f.tip; touch(vv); });
+      });
+    }
+    else if (act === "edit-version") {
+      openDialog("Ubah versi", field("name", "Nama versi", v.name) + field("note", "Catatan (alasan / ide utama versi ini)", v.note, "textarea") + '<p id="dlgerr" class="warnt" role="alert"></p>',
+        function () {
+          var f = formVals(), nm = (f.name || "").trim() || v.name;
+          if (nameTaken(nm, v.id)) { $("#dlgerr").textContent = "Nama versi itu sudah dipakai. Pakai nama lain."; return false; }
+          v.name = nm; v.note = f.note; touch(v);
+        });
+    }
+    else if (act === "del-version") {
+      askConfirm("Hapus versi?", "Hapus versi “" + v.name + "”" + (v.author === me ? "" : " milik " + v.author) + "? Versi ini akan hilang untuk semua orang dan tidak bisa dibatalkan.", "Ya, hapus", function () {
+        store.deleted.push(v.id); delete store.versions[v.id]; delete store.votes[v.id];
+        ui.vid = "kv-2328"; save();
+      });
+    }
+    else if (act === "open-share") {
+      openDialog("Bagikan ke grup",
+        '<p>Pilih salah satu:</p>' +
+        '<button type="button" class="btn primary wide" data-act="share-html">Kirim file HTML (semua versi)</button>' +
+        '<p class="sub">Paling gampang. File berisi semua versi dan vote yang ada di HP kamu. Teman cukup buka file terbaru, atau impor ke file mereka.</p>' +
+        '<button type="button" class="btn wide" data-act="copy-code">Salin kode versi ini</button>' +
+        '<p class="sub">Kode teks untuk ditempel di chat WhatsApp. Teman menempelnya di “Impor”.</p>' +
+        '<p id="sharemsg" class="ok"></p>', null);
+    }
+    else if (act === "share-html") {
+      var d8 = new Date().toISOString().slice(0, 10);
+      shareFile("Itinerary_Wina_Natal_2026_" + d8 + ".html", htmlExport(), "text/html", "Itinerary Wina");
+    }
+    else if (act === "copy-code") {
+      var code = toCode(payload(ui.vid));
+      var msg = $("#sharemsg");
+      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject())
+        .then(function () { msg.textContent = "Kode disalin. Tempel di chat grup."; })
+        .catch(function () { msg.innerHTML = 'Salin manual:<textarea rows="4" readonly>' + esc(code) + "</textarea>"; });
+    }
+    else if (act === "open-import") {
+      openDialog("Impor versi teman",
+        '<label>Pilih file dari teman (.html atau .json)<input type="file" id="impfile" accept=".html,.htm,.json,.txt,text/html,application/json"></label>' +
+        '<label>atau tempel kode (VIENNA1:…)<textarea id="impcode" rows="4"></textarea></label>' +
+        '<button type="button" class="btn primary wide" data-act="do-import">Gabungkan</button><p id="impmsg" class="ok"></p>' +
+        '<p class="sub">Versi yang sama akan diambil yang paling baru. Tidak ada yang tertimpa versi lama.</p>', null);
+    }
+    else if (act === "do-import") {
+      var fi = $("#impfile"), out = $("#impmsg");
+      if (fi.files && fi.files[0]) fi.files[0].text().then(function (t) { out.textContent = doImport(t); });
+      else out.textContent = doImport($("#impcode").value);
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target, act = t.getAttribute && t.getAttribute("data-act");
+    if (act === "pick") { ui.vid = t.value; render(); }
+    else if (act === "m-time") {
+      var mtid = t.getAttribute("data-id");
+      var setT = function (st) { st.time = t.value; };
+      if (toMin(t.value) != null && mOverflow(mtid, setT)) sheetRefresh(mtid, FULL_MSG);
+      else if (toMin(t.value) != null) {
+        mutate(function (vv) { var f = findStop(vv, mtid); if (f) f.arr[f.idx].time = t.value; });
+        var tmp = document.createElement("div"); tmp.innerHTML = sheetHTML(cur(), mtid);
+        var sb = $("#dlgbody .sub"), nb = tmp.querySelector(".sub");
+        if (sb && nb) sb.textContent = nb.textContent;
+      }
+    }
+    else if (act === "cmp") {
+      var id = t.value;
+      if (t.checked) { if (ui.cmp.length >= 4) { t.checked = false; return; } ui.cmp.push(id); }
+      else ui.cmp = ui.cmp.filter(function (x) { return x !== id; });
+      render();
+    }
+  });
+
+  // ---------- ubah data (otomatis salin kalau versi orang lain) ----------
+  function mutate(fn) { needOwn(function () { var vv = cur(); fn(vv); vv.days.forEach(sortStops); touch(vv); render(); }); }
+  function mutateDialog(fn) { needOwn(function () { fn(cur()); }); }
+  function openDetail(id) {
+    var v = cur(), f = findStop(v, id); if (!f) return;
+    openDialog(f.arr[f.idx].title, detailHTML(v, f.arr[f.idx]), null);
+  }
+
+  // ---------- drag & drop (pointer: mouse + sentuh) ----------
+  var drag = null;
+  function snap(m) { return Math.round(m / 15) * 15; }
+  function colAt(x, y) {
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].classList.contains("daycol")) return els[i];
+      if (els[i].classList.contains("ideas")) return els[i];
+      if (els[i].classList.contains("dh")) return document.querySelector('.daycol[data-col="' + els[i].getAttribute("data-col") + '"]');
+    }
+    return null;
+  }
+  function clearPreview() { document.querySelectorAll(".preview").forEach(function (p) { p.remove(); }); document.querySelectorAll(".ideas.over").forEach(function (p) { p.classList.remove("over"); }); }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    var el = e.target.closest(".ev, .idea");
+    if (el && e.pointerType === "touch") { drag = { touch: true, id: el.getAttribute("data-id"), x: e.clientX, y: e.clientY, el: el }; return; }
+    if (!el || e.target.closest("button, a, select, input")) return;
+    var v = cur(), f = findStop(v, el.getAttribute("data-id")); if (!f) return;
+    var s = f.arr[f.idx], r = el.getBoundingClientRect();
+    var timed = el.classList.contains("ev") && !el.classList.contains("chip");
+    drag = { id: s.id, el: el, x: e.clientY !== undefined ? e.clientX : 0, y: e.clientY, moved: false,
+      resize: !!e.target.closest(".rs"), dur: durOf(s), start: toMin(s.time), offMin: timed ? (e.clientY - r.top) / CAL.px : 0, title: s.title };
+    try { el.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  function autoScroll() {
+    if (!drag || !drag.moved) return;
+    var y = drag.cy, edge = 70, sp = 0;
+    if (drag.overIdeas) return requestAnimationFrame(autoScroll);
+    if (y < edge) sp = -Math.ceil((edge - y) / 4);
+    else if (y > window.innerHeight - edge) sp = Math.ceil((y - (window.innerHeight - edge)) / 4);
+    if (sp) {
+      var body = document.querySelector(".calbody");
+      if (body) {
+        var r = body.getBoundingClientRect();
+        if (sp < 0 && r.top > 90) sp = 0;                       // jangan lewat atas kalender
+        if (sp > 0 && r.bottom < window.innerHeight - 20) sp = 0; // jangan lewat bawah kalender
+      }
+      if (sp) { window.scrollBy(0, sp); update(drag.cx, drag.cy); }
+    }
+    requestAnimationFrame(autoScroll);
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (drag.touch) { if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 10) drag = null; return; }
+    if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true; drag.el.classList.add("dragging");
+      if (!drag.resize) { drag.ghost = document.createElement("div"); drag.ghost.className = "ghost"; drag.ghost.textContent = drag.title; document.body.appendChild(drag.ghost); }
+      requestAnimationFrame(autoScroll);
+    }
+    e.preventDefault();
+    drag.cx = e.clientX; drag.cy = e.clientY;
+    update(e.clientX, e.clientY);
+  });
+  function update(cx, cy) {
+    var e = { clientX: cx, clientY: cy };
+    if (drag.resize) {
+      var col = drag.el.parentElement.getBoundingClientRect();
+      var end = snap((e.clientY - col.top) / CAL.px + CAL.start);
+      drag.newDur = Math.max(15, Math.min(end, CAL.end) - drag.start);
+      drag.el.style.height = (drag.newDur * CAL.px - 2) + "px";
+      drag.el.querySelector(".evtime").textContent = fromMin(drag.start) + "–" + fromMin(drag.start + drag.newDur);
+      return;
+    }
+    drag.ghost.style.left = (e.clientX + 12) + "px"; drag.ghost.style.top = (e.clientY + 8) + "px";
+    clearPreview(); drag.target = null;
+    var c = colAt(e.clientX, e.clientY);
+    drag.overIdeas = !!(c && c.classList.contains("ideas")) || !!document.elementsFromPoint(e.clientX, e.clientY).some(function (x) { return x.classList && x.classList.contains("ideas"); });
+    if (!c) return;
+    if (c.classList.contains("ideas")) { c.classList.add("over"); drag.target = { col: "ideas" }; return; }
+    var rr = c.getBoundingClientRect();
+    var st = snap((e.clientY - rr.top) / CAL.px - drag.offMin + CAL.start);
+    st = Math.max(CAL.start, Math.min(st, CAL.end - drag.dur));
+    var p = document.createElement("div"); p.className = "preview";
+    p.style.top = ((st - CAL.start) * CAL.px) + "px"; p.style.height = (drag.dur * CAL.px - 2) + "px";
+    p.textContent = fromMin(st) + "–" + fromMin(st + drag.dur);
+    c.appendChild(p);
+    drag.target = { col: c.getAttribute("data-col"), time: fromMin(st) };
+  }
+  function endDrag(e, cancel) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.touch) { if (!cancel) openDetail(d.id); return; }
+    if (d.ghost) d.ghost.remove();
+    clearPreview(); d.el.classList.remove("dragging");
+    if (cancel) return render();
+    if (!d.moved) return openDetail(d.id);
+    if (d.resize) {
+      if (!d.newDur || d.newDur === d.dur) return render();
+      var rf = findStop(cur(), d.id);
+      if (rf && rf.day && !fitsDay(cur(), rf.day.id, { id: d.id, time: rf.arr[rf.idx].time, dur: d.newDur })) { openDialog("Jam penuh", "<p>" + esc(FULL_MSG) + "</p>", null); return render(); }
+      return mutate(function (vv) { var f = findStop(vv, d.id); if (f) f.arr[f.idx].dur = d.newDur; });
+    }
+    if (!d.target) return render();
+    var df = findStop(cur(), d.id);
+    if (df && d.target.col !== "ideas" && !fitsDay(cur(), d.target.col, { id: d.id, time: d.target.time, dur: durOf(df.arr[df.idx]) })) { openDialog("Jam penuh", "<p>" + esc(FULL_MSG) + "</p>", null); return render(); }
+    mutate(function (vv) {
+      var f = findStop(vv, d.id); if (!f) return;
+      var s = f.arr.splice(f.idx, 1)[0];
+      if (d.target.col === "ideas") { vv.ideas.push(s); return; }
+      var day = vv.days.find(function (x) { return x.id === d.target.col; });
+      s.time = d.target.time; if (!s.dur) s.dur = 60;
+      day.stops.push(s);
+    });
+  }
+  document.addEventListener("pointerup", function (e) { endDrag(e, false); if (cloud.pending) { cloud.pending = false; render(); } });
+  document.addEventListener("pointercancel", function (e) { endDrag(e, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drag) return endDrag(e, true);
+    var el = e.target.closest && e.target.closest(".ev, .idea");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(el.getAttribute("data-id")); }
+  });
+  // klik slot kosong = tambah tempat
+  document.addEventListener("click", function (e) {
+    var c = e.target.classList && e.target.classList.contains("daycol") ? e.target : null;
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    var st = Math.max(CAL.start, Math.min(Math.floor(((e.clientY - r.top) / CAL.px + CAL.start) / 30) * 30, CAL.end - 60));
+    var col = c.getAttribute("data-col");
+    mutateDialog(function (vv) {
+      var s = { id: uid("s"), time: fromMin(st), dur: 60, title: "", tag: "gratis", price: 0 };
+      stopDialog(s, function () { var day = vv.days.find(function (x) { return x.id === col; }); day.stops.push(s); sortStops(day); touch(vv); }, { dayId: col });
+    });
+  });
+
+  // ---------- sinkron online (Firebase) ----------
+  var cloud = { on: false, ready: false, status: "lokal", remote: {}, timer: null, pending: false, db: null, F: null, trip: window.TRIP_ID || "wina2026" };
+  function statusText() {
+    return { lokal: "💾 Tersimpan di perangkat ini", conn: "⏳ Menyambung ke server…", ok: "☁️ Tersimpan online, semua orang bisa lihat",
+      saving: "⏳ Menyimpan…", offline: "⚠️ Offline: perubahan disimpan di perangkat dan dikirim saat online lagi",
+      err: "⚠️ Gagal menyimpan online. Perubahan aman di perangkat ini, coba muat ulang halaman." }[cloud.status] || "";
+  }
+  function setStatus(s) { cloud.status = s; var el = document.getElementById("syncst"); if (el) el.textContent = statusText(); }
+  function safeRender() { if (drag) cloud.pending = true; else render(); }
+  function applyRemote(snap) {
+    var changed = false;
+    snap.docs.forEach(function (d) {
+      var x = d.data() || {}; if (d.id !== "kv-2328") return; x.deleted = false;
+      cloud.remote[d.id] = { updated: x.updated || "", deleted: !!x.deleted };
+      if (x.deleted) {
+        if (store.versions[d.id] || store.deleted.indexOf(d.id) < 0) {
+          delete store.versions[d.id]; if (store.deleted.indexOf(d.id) < 0) store.deleted.push(d.id); changed = true;
+        }
+        return;
+      }
+      if (store.deleted.indexOf(d.id) >= 0) return;
+      try {
+        var v = JSON.parse(x.json), cv = store.versions[d.id];
+        if (v && v.id && v.days && (!cv || (v.updated || "") > (cv.updated || ""))) { store.versions[d.id] = v; changed = true; }
+      } catch (e) {}
+    });
+    if (changed) {
+      lsSet(KEY, JSON.stringify(store));
+      if (!store.versions[ui.vid]) ui.vid = list()[0].id;
+      safeRender();
+    }
+    cloud.ready = true;
+    schedulePush();
+    if (!navigator.onLine) setStatus("offline");
+    else if (cloud.status !== "saving") setStatus("ok");
+  }
+  function schedulePush() {
+    if (!cloud.on || !cloud.ready) return;
+    clearTimeout(cloud.timer); cloud.timer = setTimeout(push, 400);
+  }
+  function push() {
+    var F = cloud.F, writes = [];
+    list().forEach(function (v) {
+      var r = cloud.remote[v.id];
+      var allowed = v.id === "kv-2328";
+      if (allowed && (!r || r.deleted === false && (v.updated || "") > r.updated)) {
+        writes.push([v.id, { json: JSON.stringify(v), updated: v.updated || now(), author: v.author || "", name: v.name || "", deleted: true }]);
+      }
+    });
+    store.deleted.forEach(function (id) {
+      var r = cloud.remote[id];
+      if (r && !r.deleted) writes.push([id, { json: "", updated: now(), author: me || "", name: "", deleted: true }]);
+    });
+    if (!writes.length) return;
+    setStatus(navigator.onLine ? "saving" : "offline");
+    Promise.all(writes.map(function (w) {
+      cloud.remote[w[0]] = { updated: w[1].updated, deleted: false };
+      return F.setDoc(F.doc(cloud.db, "trips", cloud.trip, "versions", w[0]), w[1]);
+    })).then(function () { setStatus("ok"); }).catch(function (e) {
+      writes.forEach(function (w) { delete cloud.remote[w[0]]; });
+      setStatus("err"); if (window.console) console.warn("sync", e);
+    });
+  }
+  function startCloud() {
+    var cfg = window.FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || location.protocol === "file:") return;
+    cloud.on = true; document.body.classList.add("cloud"); setStatus("conn"); render();
+    import("../firebase-sdk.js").then(function (F) {
+      cloud.F = F;
+      var app = F.initializeApp(cfg), auth = F.getAuth(app);
+      cloud.db = F.getFirestore(app);
+      if (cfg.useEmulator) {
+        F.connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+        F.connectFirestoreEmulator(cloud.db, "127.0.0.1", 8085);
+      }
+      return F.signInAnonymously(auth).then(function () {
+        F.onSnapshot(F.collection(cloud.db, "trips", cloud.trip, "versions"), applyRemote, function (e) { setStatus("err"); if (window.console) console.warn("snapshot", e); });
+      });
+    }).catch(function (e) { setStatus("err"); if (window.console) console.warn("cloud", e); });
+    window.addEventListener("offline", function () { setStatus("offline"); });
+    window.addEventListener("online", function () { setStatus("ok"); schedulePush(); });
+  }
+
+  // ---------- mulai ----------
+  merge(seed);
+  var saved = lsGet(KEY);
+  var loadFailed = false;
+  if (saved) { try { merge(JSON.parse(saved)); } catch (e) { loadFailed = true; lsSet(KEY + "-backup-" + Date.now(), saved); } }
+  if (!loadFailed) save();
+  ui.vid = list().some(function (v) { return v.author === me; }) ? list().filter(function (v) { return v.author === me; }).pop().id : list()[0].id;
+  document.body.classList.add("js");
+  $("#app").hidden = false; document.getElementById("stays").innerHTML = stayCard(); $("#static").remove();
+  render();
+  startCloud();
+})();
+
+</script>
+</body>
+</html>
