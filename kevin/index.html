@@ -402,7 +402,7 @@ function timedStops(day) {
   return day.stops.filter(function (s) { return toMin(s.time) != null; }).sort(function (a, b) { return toMin(a.time) - toMin(b.time); });
 }
 function routeUrl(day) {
-  var pts = timedStops(day).filter(function (s) { return s.place && !/^https?:/i.test(s.place); }).map(function (s) { return s.place; });
+  var pts = timedStops(day).filter(function (s) { return s.place && !s.nomap && !/^https?:/i.test(s.place); }).map(function (s) { return s.place; });
   var uniq = [];
   pts.forEach(function (p) { if (uniq[uniq.length - 1] !== p) uniq.push(p); });
   if (uniq.length < 2) return null;
