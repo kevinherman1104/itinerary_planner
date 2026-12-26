@@ -1,0 +1,735 @@
+[
+ {
+  "id": "d1",
+  "date": "2026-12-23",
+  "label": "Rab 23",
+  "title": "Rabu 23 Des",
+  "sub": "(belum diisi)",
+  "tip": "",
+  "stops": [
+   {
+    "id": "s099",
+    "title": "Tiba di Wina",
+    "tag": "gratis",
+    "price": null,
+    "desc": "• Kumpul: pintu keluar terminal VIB Erdberg (atas stasiun U3)\n• U3 → Westbahnhof, ganti U6 → Alser Straße (±30 mnt)\n• Titip koper di Bounce dekat stasiun Alser Straße\n• Malam: ambil koper, jalan ±8 mnt ke apartemen",
+    "warn": "Pesan Bounce sekarang. Kabari host jam kedatangan.",
+    "hours": "• Bounce: 24 jam, ±€3,50/koper, pesan online dulu\n• Alternatif: loker Westbahnhof (lantai E0), 24 jam, €2–4,50",
+    "src": "bounce.com/stores/vienna/TU_9h6",
+    "place": "Vienna International Busterminal (VIB), Erdbergstraße 200A, 1030 Wien",
+    "dur": 30,
+    "cat": "perjalanan",
+    "time": "09:00",
+    "note": "",
+    "by": "Kevin & Josephine"
+   },
+   {
+    "id": "vr03",
+    "time": "10:00",
+    "dur": 30,
+    "title": "Wiener Staatsoper",
+    "cat": "atraksi",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "",
+    "hours": "Lihat dari luar",
+    "src": "Dari Verio",
+    "place": "Wiener Staatsoper, Opernring 2, 1010 Wien",
+    "by": "Verio"
+   },
+   {
+    "id": "vr04",
+    "time": "10:30",
+    "dur": 60,
+    "title": "SiL (makan)",
+    "cat": "makan",
+    "tag": "cek",
+    "price": null,
+    "desc": "",
+    "hours": "",
+    "src": "Dari Verio",
+    "place": "",
+    "by": "Verio",
+    "warn": "Alamat & jam buka belum dicek."
+   },
+   {
+    "id": "i06",
+    "title": "Kunsthistorisches Museum",
+    "tag": "berbayar",
+    "price": 22,
+    "desc": "Lewat Maria-Theresien-Denkmal dulu.",
+    "hours": "23 Des: 10:00–18:00",
+    "src": "Dicek: situs resmi.",
+    "place": "Kunsthistorisches Museum, Maria-Theresien-Platz, 1010 Wien",
+    "wiki": "Kunsthistorisches Museum",
+    "by": "Tamariska",
+    "dur": 150,
+    "cat": "atraksi",
+    "time": "11:30",
+    "warn": "Wajib booking slot waktu."
+   },
+   {
+    "id": "s106",
+    "title": "Justizpalast (aula)",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "• Aula megah, gratis\n• Ada pemeriksaan keamanan",
+    "warn": "Masuk terakhir sebelum 15:30. Ada pemeriksaan keamanan.",
+    "hours": "Sen–Jum 09:30–15:30",
+    "src": "justizcafe.at · justiz.gv.at",
+    "place": "Justizpalast, Schmerlingplatz 11, 1010 Wien",
+    "wiki": "Palace of Justice, Vienna",
+    "by": "Tamariska",
+    "dur": 30,
+    "cat": "atraksi",
+    "time": "14:00",
+    "note": ""
+   },
+   {
+    "id": "i13",
+    "title": "Demel",
+    "tag": "berbayar",
+    "price": null,
+    "desc": "Toko kue kerajaan klasik.",
+    "hours": "Setiap hari 10:00–19:00",
+    "src": "",
+    "place": "Demel, Kohlmarkt 14, 1010 Wien",
+    "dur": 60,
+    "cat": "makan",
+    "time": "14:30",
+    "warn": "Tidak bisa reservasi, bisa antre."
+   },
+   {
+    "tag": "berbayar",
+    "price": 16,
+    "desc": "• Mahkota & perhiasan Habsburg\n• Di kompleks Hofburg (Schweizerhof)",
+    "hours": "23 Des: 09:00–17:30 (masuk terakhir 17:00)",
+    "src": "kaiserliche-schatzkammer.at · wien.info",
+    "place": "Kaiserliche Schatzkammer Wien, Hofburg Schweizerhof",
+    "dur": 60,
+    "cat": "atraksi",
+    "id": "k320",
+    "time": "15:30",
+    "title": "Schatzkammer (Kaiserliche Schatzkammer)",
+    "priceNote": "online; diskon mahasiswa hanya <25 th",
+    "wiki": "Imperial Treasury, Vienna",
+    "warn": "Wajib booking slot waktu."
+   },
+   {
+    "id": "s204",
+    "title": "State Hall",
+    "tag": "berbayar",
+    "price": 12,
+    "priceNote": "tanya harga mahasiswa di loket",
+    "desc": "Aula perpustakaan barok di Josefsplatz.",
+    "hours": "Rabu 09:00–18:00",
+    "src": "onb.ac.at · wien.info",
+    "place": "Prunksaal Österreichische Nationalbibliothek, Josefsplatz 1, 1010 Wien",
+    "wiki": "Austrian National Library",
+    "by": "Tamariska",
+    "dur": 45,
+    "cat": "atraksi",
+    "time": "16:30",
+    "note": ""
+   },
+   {
+    "id": "s203",
+    "title": "Augustinerkirche",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Gereja tempat Sisi & Franz Joseph menikah.",
+    "hours": "Rabu 08:00–18:00",
+    "src": "augustinerkirche.at",
+    "place": "Augustinerkirche, Augustinerstraße 3, 1010 Wien",
+    "wiki": "Augustinian Church, Vienna",
+    "by": "Tamariska",
+    "dur": 30,
+    "cat": "atraksi",
+    "time": "17:15",
+    "warn": "Tutup 18:00, jadi hanya ±15 menit di dalam."
+   },
+   {
+    "id": "s201",
+    "title": "Jesuitenkirche",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "• Gereja barok, langit-langit ilusi\n• Gratis",
+    "hours": "Setiap hari 08:00–21:00, gratis",
+    "src": "jesuitenkirche-wien.at",
+    "place": "Jesuitenkirche, Dr.-Ignaz-Seipel-Platz 1, 1010 Wien",
+    "wiki": "Jesuit Church, Vienna",
+    "by": "Tamariska",
+    "dur": 40,
+    "cat": "atraksi",
+    "time": "17:45"
+   },
+   {
+    "id": "k101",
+    "title": "Stephansplatz, Stephansdom, Graben, Peterskirche",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "• Area utama gratis\n• Masuk sekarang, jam turis pagi habis 11:30",
+    "hours": "• Stephansdom jam turis: sampai 16:30\n• Peterskirche: sampai 19:00\n• Pasar Stephansplatz: sampai 21:00",
+    "src": "stephanskirche.at",
+    "place": "Stephansdom, Stephansplatz 3, 1010 Wien",
+    "wiki": "St. Stephen's Cathedral, Vienna",
+    "dur": 120,
+    "cat": "atraksi",
+    "time": "18:30",
+    "note": "",
+    "by": "Kevin & Josephine",
+    "warn": "Jam turis Stephansdom habis 16:30. Peterskirche tutup 19:00."
+   },
+   {
+    "id": "s112",
+    "title": "Pulang",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Check-in di apartemen (dibuka mulai 15:00). Pastikan host tahu kalian datang malam.",
+    "hours": "",
+    "src": "",
+    "place": "Martinstraße 19, 1180 Wien",
+    "dur": 30,
+    "cat": "perjalanan",
+    "time": "20:30"
+   }
+  ]
+ },
+ {
+  "id": "d2",
+  "date": "2026-12-24",
+  "label": "Kam 24",
+  "title": "Kamis 24 Des",
+  "sub": "Malam Natal: seharian di Schönbrunn",
+  "tip": "• Booking slot istana 08:30 dan Figlmüller dari sekarang\n• Toko tutup ±13:00, pasar tutup 16:00–18:30",
+  "stops": [
+   {
+    "id": "s220",
+    "time": "08:30",
+    "title": "Berangkat ke Schönbrunn",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Berangkat pagi untuk slot pertama.",
+    "hours": "",
+    "src": "",
+    "place": "Martinstraße 19, 1180 Wien",
+    "dur": 30,
+    "cat": "perjalanan"
+   },
+   {
+    "id": "s303",
+    "leg": {
+     "from": "s220",
+     "transit": "U6 Alser Straße → Längenfeldgasse, U4 → Schönbrunn, lalu jalan 5 mnt; ±30 mnt"
+    },
+    "time": "09:00",
+    "title": "Istana Schönbrunn (Sisi Pass, slot 08:30)",
+    "tag": "berbayar",
+    "price": 69,
+    "desc": "• Beli Sisi Pass di imperialtickets.com\n• Pilih slot 24 Des 08:30\n• Telat = tiket istana hangus\n• Tur 40 ruangan + audio guide, ±75 mnt",
+    "hours": "24 Des: 08:30–17:00, masuk terakhir 16:15",
+    "src": "schoenbrunn.at",
+    "place": "Schloss Schönbrunn, Schönbrunner Schloßstraße 47, 1130 Wien",
+    "wiki": "Schönbrunn Palace",
+    "by": "Josephine",
+    "dur": 180,
+    "cat": "atraksi",
+    "priceNote": "per orang, tidak ada harga mahasiswa",
+    "note": ""
+   },
+   {
+    "tag": "berbayar",
+    "price": null,
+    "desc": "• Café Residenz sekarang bernama Gerstner (lokasi sama, Kavalierstrakt)\n• Ada show apfelstrudel\n• Alternatif: kios pasar Natal",
+    "hours": "24 Des: 10:00–16:00, dapur tutup 15:00",
+    "src": "gerstner.at",
+    "place": "Gerstner K. u. K. Hofzuckerbäcker, Schloss Schönbrunn, 1130 Wien",
+    "dur": 60,
+    "id": "k202",
+    "time": "12:00",
+    "title": "Makan siang di area Schönbrunn (Café Residenz / strudel)",
+    "warn": "Pesan makanan sebelum 15:00.",
+    "leg": {
+     "from": "i04",
+     "walk": "15 mnt turun"
+    },
+    "cat": "makan"
+   },
+   {
+    "id": "i04",
+    "title": "Taman Schönbrunn & bukit Gloriette",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "• Taman barok, naik ke bukit Gloriette\n• View kota gratis\n• Teras Gloriette tutup di musim dingin",
+    "hours": "Taman 06:30–17:30, gratis",
+    "src": "schoenbrunn.at",
+    "place": "Schönbrunn Palace Park, 1130 Wien",
+    "wiki": "Schönbrunn Palace Gardens",
+    "time": "13:00",
+    "leg": {
+     "from": "s303",
+     "walk": "10–15 mnt naik ke Gloriette"
+    },
+    "dur": 120,
+    "cat": "atraksi",
+    "note": "",
+    "by": "Kevin & Josephine"
+   },
+   {
+    "id": "s304",
+    "leg": {
+     "from": "k202",
+     "walk": "2 mnt (depan istana)"
+    },
+    "time": "15:00",
+    "title": "Pasar Natal Schönbrunn",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "±90 kios di depan istana.",
+    "hours": "• 24 Des: 10:00–16:00\n• 25–26 Des: 10:00–19:00",
+    "src": "wien.info",
+    "place": "Schönbrunn Palace Christmas Market, Schönbrunner Schloßstraße 47, 1130 Wien",
+    "wiki": "Schönbrunn Palace",
+    "dur": 60,
+    "cat": "pasar",
+    "note": "",
+    "by": "Kevin & Josephine"
+   },
+   {
+    "id": "s208",
+    "leg": {
+     "from": "s304",
+     "transit": "U4 Schönbrunn → Karlsplatz, U2 → Rathaus; ±34 mnt (dicek di Google Maps 20 Des)"
+    },
+    "time": "16:30",
+    "title": "Pasar Natal Rathausplatz",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Pasar Natal terbesar di Wina.",
+    "hours": "• Harian: 10:00–22:00\n• 24 Des: 10:00–18:30\n• Hari terakhir: 26 Des",
+    "src": "wien.info",
+    "place": "Rathausplatz, 1010 Wien",
+    "wiki": "Vienna City Hall",
+    "dur": 90,
+    "cat": "pasar"
+   }
+  ]
+ },
+ {
+  "id": "d3",
+  "date": "2026-12-25",
+  "label": "Jum 25",
+  "title": "Jumat 25 Des",
+  "sub": "Hari Natal maksimal: Hofburg, Schatzkammer, Albertina, lalu malam di Bratislava",
+  "tip": "• Libur nasional, toko tutup\n• Koper di loker Hauptbahnhof, Flixbus 19:10 dari sana\n• Schatzkammer wajib booking slot",
+  "stops": [
+   {
+    "id": "s301",
+    "time": "08:45",
+    "title": "Check-out apartemen",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Check-out pagi.",
+    "hours": "Paling lambat 10:00",
+    "src": "",
+    "place": "Martinstraße 19, 1180 Wien",
+    "dur": 30,
+    "cat": "perjalanan"
+   },
+   {
+    "id": "s202",
+    "leg": {
+     "from": "s302",
+     "transit": "U1 Südtiroler Platz/Hauptbahnhof → Stephansplatz, lalu jalan; ±18 mnt (dicek di Google Maps 20 Des)"
+    },
+    "time": "10:30",
+    "title": "Hofburg: Sisi Museum + Imperial Apartments (Sisi Pass)",
+    "tag": "berbayar",
+    "price": 0,
+    "priceNote": "sudah termasuk Sisi Pass",
+    "desc": "• Pakai Sisi Pass, tanpa booking jam\n• Sisi Museum + kamar asli Franz Joseph & Sisi\n• Kalau ramai, tunggu sebentar",
+    "warn": "",
+    "hours": "• Setiap hari termasuk libur: 09:00–17:30\n• Masuk terakhir 16:30\n• Daftar wien.info menulis 10:00–16:30",
+    "src": "sisimuseum-hofburg.at",
+    "place": "Kaiserappartements Hofburg, Michaelerkuppel, 1010 Wien",
+    "wiki": "Hofburg",
+    "by": "Josephine",
+    "dur": 90,
+    "cat": "atraksi"
+   },
+   {
+    "id": "s101",
+    "title": "Ankeruhr (Hoher Markt)",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Jam Art Nouveau di atas jembatan gedung. Datang sedikit sebelum jam 12 siang, saat semua figurnya berparade.",
+    "hours": "Parade figur setiap hari 12:00.",
+    "src": "Belum dicek ulang untuk Desember.",
+    "place": "Ankeruhr, Hoher Markt 10-11, 1010 Wien",
+    "wiki": "Anker Clock",
+    "by": "Tamariska",
+    "dur": 30,
+    "cat": "atraksi",
+    "time": "12:00"
+   },
+   {
+    "tag": "berbayar",
+    "price": 15,
+    "desc": "Pasar di antara dua museum, 7 mnt dari Hofburg.",
+    "hours": "• 25–26 Des: 11:00–19:00\n• 24 Des: 11:00–16:00",
+    "src": "wko.at",
+    "place": "Maria-Theresien-Platz, 1010 Wien",
+    "dur": 50,
+    "cat": "makan",
+    "id": "k321",
+    "time": "14:00",
+    "title": "Makan siang di pasar Natal Maria-Theresien-Platz",
+    "priceNote": "perkiraan",
+    "leg": {
+     "from": "k320",
+     "walk": "7 mnt lewat Heldenplatz"
+    }
+   },
+   {
+    "id": "s110",
+    "title": "Votivkirche (luar, malam)",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Gereja neo-gotik, bagus saat lampu menyala. Lihat dari luar.",
+    "hours": "",
+    "src": "Usulan Tamariska",
+    "place": "Votivkirche, Rooseveltplatz, 1090 Wien",
+    "wiki": "Votivkirche",
+    "by": "Tamariska",
+    "dur": 60,
+    "cat": "atraksi",
+    "time": "15:00",
+    "leg": {
+     "from": "i08",
+     "walk": "6 mnt"
+    },
+    "note": ""
+   },
+   {
+    "tag": "cek",
+    "price": null,
+    "desc": "• Gereja barok berkubah di Karlsplatz\n• Kalau misa, lihat dari luar",
+    "hours": "• Sen–Sab: 09:00–18:00\n• Minggu & libur (25–26 Des): 11:45–19:15\n• 24 Des: misa Natal 16:00",
+    "src": "karlskirche.at",
+    "place": "Karlskirche, Karlsplatz, 1040 Wien",
+    "dur": 60,
+    "cat": "atraksi",
+    "id": "k323",
+    "time": "16:00",
+    "title": "Karlskirche",
+    "wiki": "Karlskirche"
+   },
+   {
+    "id": "i03",
+    "title": "Belvedere + Christmas Village",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "• Pasar Natal di depan istana\n• Taman & pasar gratis, museum berbayar",
+    "hours": "• Pasar 23 Des: 11:00–21:00\n• Pasar 24 Des: 11:00–17:00\n• Pasar 25–26 Des: 10:00–21:00\n• Museum: 09:00–18:00 (24 Des sampai 14:00)",
+    "src": "wien.info · belvedere.at",
+    "place": "Schloss Belvedere, Prinz-Eugen-Straße 27, 1030 Wien",
+    "wiki": "Belvedere, Vienna",
+    "by": "Tamariska",
+    "dur": 60,
+    "cat": "atraksi",
+    "time": "17:00",
+    "leg": {
+     "from": "s110",
+     "transit": "Tram D Schottentor → Belvedere, tanpa ganti; ±22 mnt (dicek di Google Maps 20 Des)"
+    },
+    "warn": "Jam 17:55 museum sudah tutup, hanya pasar & taman."
+   },
+   {
+    "id": "s306",
+    "leg": {
+     "from": "k310",
+     "walk": "5 mnt"
+    },
+    "time": "18:15",
+    "title": "Ambil koper di loker Hauptbahnhof",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Sudah di halte Flixbus ±18:50.",
+    "hours": "",
+    "src": "",
+    "place": "Wien Hauptbahnhof",
+    "dur": 20,
+    "cat": "perjalanan"
+   },
+   {
+    "tag": "berbayar",
+    "price": null,
+    "desc": "• Dari Wien Hbf\n• Tiba 20:21 di Bratislava Einsteinova",
+    "hours": "",
+    "src": "Tiket Flixbus",
+    "place": "Wien Hauptbahnhof",
+    "dur": 71,
+    "id": "k301",
+    "time": "19:10",
+    "title": "Flixbus Wina → Bratislava",
+    "priceNote": "sudah dibeli",
+    "cat": "perjalanan",
+    "leg": {
+     "from": "s306",
+     "walk": "di Hauptbahnhof"
+    }
+   },
+   {
+    "id": "k302",
+    "time": "20:50",
+    "dur": 25,
+    "title": "Check-in Hotel Viktor & taruh koper",
+    "tag": "berbayar",
+    "price": 60.18,
+    "priceNote": "total 2 orang, sudah dibayar",
+    "desc": "• Kremnická 26, Bratislava\n• Kabari hotel tiba ±21:00",
+    "hours": "",
+    "src": "Booking.com",
+    "place": "Hotel Viktor, Kremnická 26, 851 01 Bratislava",
+    "leg": {
+     "from": "k301",
+     "origin": "Einsteinova, Bratislava",
+     "transit": "Bus 80 dari halte Einsteinova; ±24 mnt, bus tiap ±15 mnt (jadwal hari libur bisa beda) (dicek di Google Maps 20 Des)"
+    },
+    "cat": "perjalanan",
+    "nomap": true
+   }
+  ]
+ },
+ {
+  "id": "d4",
+  "date": "2026-12-26",
+  "label": "Sab 26",
+  "title": "Sabtu 26 Des",
+  "sub": "Bratislava, lalu bus ke Praha",
+  "tip": "Satu garis dari barat ke timur: Kastil → Katedral → Michael's Gate → makan siang → Main Square → Hviezdoslavovo → Blue Church → tepi sungai → terminal. Jalan kaki di kota ±4,4 km. Slavín dipindah ke Ide karena letaknya 1,5 km di utara dan memaksa balik arah. Toko tutup menurut hukum.",
+  "stops": [
+   {
+    "tag": "cek",
+    "price": null,
+    "desc": "Mulai pagi supaya waktu di Bratislava maksimal. Koper ikut dibawa (rute berakhir di terminal); kalau berat, tanya hotel atau loker di terminal Mlynské Nivy.",
+    "hours": "",
+    "src": "",
+    "place": "Hotel Viktor, Kremnická 26, 851 01 Bratislava",
+    "dur": 45,
+    "id": "k401",
+    "time": "08:30",
+    "title": "Sarapan & check-out Hotel Viktor",
+    "cat": "makan"
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Area dan terasnya gratis. Pagi masih sepi, view Danube dan UFO dari atas.",
+    "hours": "Area: 08:00–22:00 (jam umum; libur belum diumumkan).",
+    "src": "loudavymkrokem.cz, snm.sk.",
+    "place": "Bratislava Castle",
+    "dur": 50,
+    "id": "k402",
+    "time": "09:45",
+    "title": "Kastil Bratislava (area & teras)",
+    "wiki": "Bratislava Castle",
+    "leg": {
+     "from": "k401",
+     "transit": "Bus ke arah kastil; ±25 mnt (cek Google Maps)"
+    },
+    "cat": "atraksi"
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Gereja penobatan raja-raja Hungaria, tepat di bawah kastil.",
+    "hours": "Kunjungan turis: 09:00–11:30 & 13:00–18:00, tidak bisa saat misa. Nave gratis.",
+    "src": "visitbratislava.com.",
+    "place": "St. Martin's Cathedral, Bratislava",
+    "dur": 25,
+    "id": "k403",
+    "time": "10:45",
+    "title": "Katedral St. Martin",
+    "warn": "Jam turis pagi sampai 11:30, jadi jangan telat dari kastil.",
+    "wiki": "St. Martin's Cathedral, Bratislava",
+    "leg": {
+     "from": "k402",
+     "walk": "7 mnt, turun"
+    },
+    "cat": "atraksi"
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Gerbang kota tua yang tersisa. Dari sini jalan Michalská langsung ke Main Square.",
+    "hours": "",
+    "src": "",
+    "place": "Michael's Gate, Bratislava",
+    "dur": 15,
+    "id": "k404",
+    "time": "11:20",
+    "title": "Michael's Gate",
+    "wiki": "Michael's Gate",
+    "leg": {
+     "from": "k403",
+     "walk": "8 mnt"
+    },
+    "cat": "atraksi"
+   },
+   {
+    "id": "b16gm",
+    "time": "11:40",
+    "dur": 60,
+    "title": "Makan siang: Grand Mother's Restaurant",
+    "cat": "makan",
+    "tag": "cek",
+    "price": null,
+    "desc": "• Masakan Slovakia rumahan (gulai, sup bawang putih dalam roti)\n• 2 menit dari Michael's Gate, searah ke Main Square",
+    "hours": "Setiap hari 10:30–23:00 (situs resmi). Jam khusus 26 Des tidak diumumkan.",
+    "warn": "Belum ada konfirmasi buka 26 Des. Telepon dulu: +421 254 777 222. Cadangan: makan di pasar Natal Main Square (buka 10:00–22:00).",
+    "src": "grandmothers.sk/kontakt",
+    "place": "Grand Mother's restaurant, Michalská 2, 811 01 Bratislava",
+    "leg": {
+     "from": "k404",
+     "walk": "2 mnt"
+    }
+   },
+   {
+    "id": "b14x",
+    "time": "12:45",
+    "dur": 10,
+    "title": "Františkánske námestie (panggung pasar)",
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Panggung utama pasar Natal, 1 menit dari Main Square.",
+    "place": "Františkánske námestie, Bratislava",
+    "leg": {
+     "from": "b16gm",
+     "walk": "3 mnt"
+    },
+    "cat": "pasar"
+   },
+   {
+    "tag": "berbayar",
+    "price": 15,
+    "desc": "Pasar Natal utama. Patung Čumil di pojok Panská/Rybárska brána, 2 menit dari sini. Coba lokše dan kapustnica.",
+    "hours": "26 Des: 10:00–22:00 (tutup hanya 24–25 Des).",
+    "src": "visitbratislava.com dan beberapa panduan 2026.",
+    "place": "Hlavné námestie, Bratislava",
+    "dur": 40,
+    "id": "k405",
+    "time": "12:55",
+    "title": "Main Square: pasar Natal & Čumil",
+    "priceNote": "perkiraan",
+    "leg": {
+     "from": "b14x",
+     "walk": "1 mnt"
+    },
+    "cat": "pasar"
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Pasar kedua dekat gedung teater nasional lama, 5 menit dari Main Square.",
+    "hours": "26 Des: 10:00–22:00 (tutup hanya 24–25 Des).",
+    "src": "visitbratislava.com dan beberapa panduan 2026.",
+    "place": "Hviezdoslavovo námestie, Bratislava",
+    "dur": 35,
+    "id": "b01",
+    "title": "Pasar Natal Hviezdoslavovo námestie",
+    "cat": "pasar",
+    "time": "13:45",
+    "leg": {
+     "from": "k405",
+     "walk": "5 mnt"
+    }
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Gereja art nouveau serba biru. Cukup lihat dari luar kalau tutup.",
+    "hours": "",
+    "src": "",
+    "place": "Blue Church, Bezručova 2, Bratislava",
+    "dur": 15,
+    "id": "k406",
+    "time": "14:35",
+    "title": "Blue Church (Gereja St. Elisabeth)",
+    "wiki": "Church of St. Elizabeth (Bratislava)",
+    "leg": {
+     "from": "b01",
+     "walk": "±12 mnt"
+    },
+    "cat": "atraksi",
+    "warn": "Jam buka pendek dan belum dicek untuk 26 Des; bagian luarnya tetap bisa dilihat."
+   },
+   {
+    "tag": "gratis",
+    "price": 0,
+    "desc": "Promenade sungai, searah ke terminal. Mal-nya tutup (toko tutup menurut hukum), tapi promenadenya tetap bisa dinikmati.",
+    "hours": "",
+    "src": "",
+    "place": "Eurovea, Bratislava",
+    "dur": 60,
+    "id": "b03",
+    "title": "Jalan di tepi Danube (Eurovea)",
+    "cat": "bebas",
+    "time": "15:00",
+    "leg": {
+     "from": "k406",
+     "walk": "10 mnt"
+    }
+   },
+   {
+    "tag": "cek",
+    "price": null,
+    "desc": "Sampai sekitar 16:30, ada cadangan ±45 menit sebelum bus.",
+    "hours": "",
+    "src": "",
+    "place": "Autobusová stanica Mlynské Nivy, Bratislava",
+    "dur": 45,
+    "id": "k408",
+    "time": "16:15",
+    "title": "Ke terminal Mlynské Nivy",
+    "leg": {
+     "from": "b03",
+     "walk": "±12 mnt"
+    },
+    "cat": "perjalanan"
+   },
+   {
+    "tag": "berbayar",
+    "price": null,
+    "desc": "Dari terminal Mlynské Nivy, tiba 21:45 di Praha Florenc.",
+    "hours": "Berangkat 17:15, tiba 21:45.",
+    "src": "Dari tiket Flixbus.",
+    "place": "Autobusová stanica Mlynské Nivy, Bratislava",
+    "dur": 270,
+    "id": "k409",
+    "time": "17:15",
+    "title": "Flixbus Bratislava → Praha",
+    "priceNote": "sudah dibeli",
+    "cat": "perjalanan"
+   },
+   {
+    "tag": "berbayar",
+    "price": 170.4,
+    "desc": "Moskevská 22, Praha 10 (Vršovice). Check-in sampai 23:30, jadi kabari host jam kedatangan.",
+    "hours": "Check-in 15:00–23:30.",
+    "src": "Dari Booking.com.",
+    "place": "Moskevská 22, 101 00 Praha",
+    "dur": 30,
+    "id": "k410",
+    "time": "22:15",
+    "title": "Check-in Beautiful Apartments in Prague",
+    "priceNote": "total 2 malam, 2 orang",
+    "leg": {
+     "from": "k409",
+     "transit": "Tram/metro dari Florenc ke Vršovice; ±25 mnt (cek Google Maps)"
+    },
+    "cat": "perjalanan"
+   }
+  ]
+ }
+]
